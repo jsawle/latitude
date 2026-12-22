@@ -1,4 +1,4 @@
-// Question picker 1.1 and scoring 1.1
+// Question picker 1.1 and scoring 1.2
 import rows from './cities.js?v=1.3'
 export const cities=rows.map(([name,country,lat,lon,fact,pop,person,bio])=>({name,country,lat,lon,fact,pop,person,bio}))
 // Minutes between sunrise and sunset on 25 December, from latitude alone (sun 23.4° south, usual allowance for refraction)
@@ -84,8 +84,8 @@ export function plan(players,laps){
   seen=seen.slice(0,90);try{localStorage.setItem('latitude3d.seen',JSON.stringify(seen))}catch{}
   return deck
 }
-// Stakes reward knowing how sure you are: "Certain" only pays off if you are right more than 4 times in 5.
-export const STAKES=[{name:'Just a guess',win:10,lose:0},{name:'Fairly sure',win:20,lose:20},{name:'Certain!',win:30,lose:60}]
+// Stakes reward knowing how sure you are: on average "Certain" beats "Fairly sure" only if you are right more than 2 times in 3.
+export const STAKES=[{name:'Just a guess',win:10,lose:0},{name:'Fairly sure',win:20,lose:10},{name:'Certain!',win:30,lose:30}]
 export const START=100
 // Other cities close to the same line, favouring those far away around the world
 export const neighbours=(c,not)=>cities.filter(x=>x!==c&&x!==not&&Math.abs(x.lat-c.lat)<=1).sort((x,y)=>apart(y,c)-apart(x,c)).slice(0,3)
