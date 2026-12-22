@@ -182,7 +182,7 @@ main:has(#play:not([hidden])) #play{padding:10px;gap:7px}
 </div>
 <form class=panel id=setup>
 <div class=flex><button type=button id=solo aria-pressed=true onclick="mode(1)">1 player</button><button type=button id=duo aria-pressed=false onclick="mode(2)">2 players</button></div>
-<div class=flex><label>Player 1<input id=firstName placeholder="Your name" maxlength=18 autocomplete=off></label><label id=secondLabel hidden>Player 2<input id=secondName placeholder="Their name" maxlength=18 autocomplete=off></label></div>
+<div class=flex id=namesRow hidden><label>Player 1<input id=firstName placeholder="Your name" maxlength=18 autocomplete=off></label><label id=secondLabel hidden>Player 2<input id=secondName placeholder="Their name" maxlength=18 autocomplete=off></label></div>
 <label>Time per answer<select id=timing><option value=60>60 seconds · speed bonus</option><option value=0>Untimed · relaxed play</option></select></label>
 <p>120 cities. Three rounds of five. Go north, go south, then compare opposite sides of the equator.</p>
 <p id=multirules hidden>Share one screen. Look away while the other player answers. Both get the same question and their own clock.</p>
@@ -493,7 +493,7 @@ function totals(results=false,final=false){
 
 function mode(k){
  count=k;solo.setAttribute('aria-pressed',k===1);duo.setAttribute('aria-pressed',k===2)
- secondLabel.hidden=multirules.hidden=k===1
+ namesRow.hidden=secondLabel.hidden=multirules.hidden=k===1
 }
 const historyKey='latitude.draw.v1'
 let previous=[]
@@ -544,7 +544,7 @@ function home(){
 }
 setup.onsubmit=e=>{
  e.preventDefault();timed=+timing.value
- players=[firstName,secondName].slice(0,count).map((x,i)=>({name:x.value.trim()||'Player '+(i+1),score:0,hits:0}))
+ players=[firstName,secondName].slice(0,count).map((x,i)=>({name:count===1?'You':x.value.trim()||'Player '+(i+1),score:0,hits:0}))
  if(count===2&&players[0].name===players[1].name)players.forEach((x,i)=>x.name+=' '+(i+1))
  deck=plan();n=0;setup.hidden=brand.hidden=true;bar.hidden=play.hidden=false;ready()
 }
@@ -560,7 +560,7 @@ advance.onclick=()=>{if(action)action()}
 function ready(){
  serial++;shown=false;turn=0;answers=[];pair=deck[n];draw()
  if(n%5===0)cue([523,784],.13,.26)
- if(n%5===0)screen('Round '+(1+n/5)+' · '+rounds[n/5],rulesText[n/5]+' '+(n===10?'Compare latitude numbers and ignore N and S. ':'')+(timed?'100 points plus 10 per second left. Wrong answers and timeouts score zero.':'100 points per correct answer. Take your time.'),'Ready, '+players[0].name+'? →',ask)
+ if(n%5===0)screen('Round '+(1+n/5)+' · '+rounds[n/5],rulesText[n/5]+' '+(n===10?'Compare latitude numbers and ignore N and S. ':'')+(timed?'100 points plus 10 per second left. Wrong answers and timeouts score zero.':'100 points per correct answer. Take your time.'),count===1?'Ready? →':'Ready, '+players[0].name+'? →',ask)
  else if(count===2)pass()
  else ask()
 }
@@ -664,7 +664,7 @@ function zoomCity(c){
 function finish(){
  shown=false;serial++;draw()
  let [a,b]=players
- screen(!b?'Merry Christmas, '+a.name+'!':a.score===b.score?'A Christmas draw!':(a.score>b.score?a:b).name+' wins!',players.map(p=>p.name+' · '+p.hits+' of 15 correct').join(' • '),'Play again →',home)
+ screen(!b?'Merry Christmas!':a.score===b.score?'A Christmas draw!':(a.score>b.score?a:b).name+' wins!',players.map(p=>p.name+' · '+p.hits+' of 15 correct').join(' • '),'Play again →',home)
  progressText.textContent='Final scores';totals(false,true);cue([523,659,784,1047,1319],.14,.4)
 }
 const cityIndex=Number(location.hash.slice(6)),cityMode=/^#city-\d+$/.test(location.hash)&&!!cities[cityIndex]
