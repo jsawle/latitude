@@ -134,6 +134,46 @@ main:has(#setup:not([hidden])) #earth{width:min(62vw,32svh)}
 #advance{position:static}
 #score:has(.points:nth-child(2)) .points{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;align-content:start}
 @media(max-width:600px){#progressText{white-space:pre-line}#score:has(.points:nth-child(2)) .points strong{font-size:30px}}
+
+/* Keep gameplay controls inside the visible browser viewport, including iPad Safari. */
+main:has(#play:not([hidden])){height:100svh;height:100dvh;min-height:0;padding:8px 0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:5px;align-items:stretch}
+main:has(#play:not([hidden])) #bar{grid-row:1;grid-column:1/-1;min-width:0}
+main:has(#play:not([hidden])) #ornament{grid-row:2;grid-column:1;float:none;width:100%;min-height:0;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:center}
+main:has(#play:not([hidden])) #earth{width:min(68vw,24svh,320px);width:min(68vw,24dvh,320px);height:auto;flex:none}
+main:has(#play:not([hidden])) #ornament:after{margin:3px 0;font-size:12px;line-height:1.2}
+main:has(#play:not([hidden])) #play{grid-row:3;grid-column:1;width:100%;height:100%;min-height:0;min-width:0;margin:0 auto;display:flex;flex-direction:column;gap:8px;overflow:hidden;padding:clamp(10px,1.5vw,16px)}
+#playBody{flex:1 1 auto;min-height:0;min-width:0;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain}
+#playBody>#score,#playBody>#titleText,#playBody>#detail,#playBody>#options{flex:none}
+#playBody>#reveal{display:flex;flex-direction:column;flex:1 1 auto;min-height:130px}
+#switches{flex:none}
+#card{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin-bottom:0;scrollbar-width:thin}
+#advance{flex:none;min-height:46px;position:static;margin:0 0 4px;z-index:2}
+main:has(#play:not([hidden])) #credit{grid-row:4;grid-column:1/-1}
+main:has(#play:not([hidden])) footer{grid-row:5;grid-column:1/-1}
+main:has(#play:not([hidden])) :is(#credit,footer){margin:0 auto;font-size:10px;line-height:1.2;max-height:2.4em;overflow:auto}
+@media(min-width:650px) and (orientation:landscape){
+main:has(#play:not([hidden])){grid-template-columns:minmax(0,53fr) minmax(0,47fr);grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:12px}
+main:has(#play:not([hidden])) #ornament{grid-row:2;grid-column:1}
+main:has(#play:not([hidden])) #earth{width:min(100%,calc(100svh - 122px),590px);width:min(100%,calc(100dvh - 122px),590px);max-height:calc(100% - 21px);object-fit:contain}
+main:has(#play:not([hidden])) #play{grid-row:2;grid-column:2;max-width:none}
+main:has(#play:not([hidden])) #credit{grid-row:3}
+main:has(#play:not([hidden])) footer{grid-row:4}
+}
+@media(max-height:650px){
+main:has(#play:not([hidden])) #play{padding:10px;gap:7px}
+#play #titleText{font-size:clamp(21px,2.4vw,29px);margin:8px auto}
+#play #switches{margin-top:7px;gap:8px}
+#play #switches button{font-size:15px;padding:7px 4px}
+#play .points{padding:5px;gap:2px 9px}
+#play .points strong{font-size:clamp(28px,3.2vw,42px)}
+#play .gain{font-size:14px}
+#play #card{margin-top:8px;padding:12px 14px}
+#play #options{margin:10px 0 6px}
+#play #options button{min-height:64px}
+}
+@media(max-height:450px) and (orientation:landscape){
+#bar:before{font-size:19px}#bar button{min-height:38px;padding:5px 10px}#play #titleText{font-size:20px}#play #switches button{min-height:44px}#play #switches .badge{font-size:12px}#play .points strong{font-size:27px}
+}
 </style>
 <canvas aria-hidden=true id=sky></canvas><main>
 <div id=brand><small>✦ CHRISTMAS EDITION ✦</small><h1>Latitude</h1><div style="font:italic bold clamp(16px,4vw,22px) Georgia;color:#ffd47c">The Higher or Lower Geography Knowledge Game</div><button type=button class=sound aria-pressed=false>♫ Sound off</button></div>
@@ -148,14 +188,14 @@ main:has(#setup:not([hidden])) #earth{width:min(62vw,32svh)}
 <p id=multirules hidden>Share one screen. Look away while the other player answers. Both get the same question and their own clock.</p>
 <button class=primary>Start game →</button></form>
 <section class=panel hidden id=play>
-<div id=score></div><h1 id=titleText tabindex=-1></h1>
+<div id=playBody><div id=score></div><h1 id=titleText tabindex=-1></h1>
 <div id=detail></div>
 <div id=options hidden></div>
 <div hidden id=reveal>
 <div class=flex id=switches></div>
-<article id=card></article>
+<article id=card tabindex=0 aria-label="City information"></article>
 </div>
-<button id=advance class=primary></button></section>
+</div><button id=advance class=primary></button></section>
 <div aria-live=assertive id=message></div><div id=credit>Esri World Imagery</div>
 <footer>Weather estimates by <a href="https://open-meteo.com/">Open-Meteo</a> · Population from <a href="https://geonames.org/">GeoNames</a> (CC BY), dates and boundaries vary.</footer><dialog id=quit><h2>End this game?</h2><p>Scores will be lost. The clock keeps running.</p><button onclick="quit.close()">Keep playing</button><button onclick="quit.close();home()">End game</button></dialog>
 </main>
@@ -514,7 +554,7 @@ function screen(title,body,label,fn){
  progressText.textContent='Round '+(Math.floor(n/5)+1)+(innerWidth<=600?' / 3\nQuestion ':' / 3 · Question ')+(n%5+1)+' / 5'
  totals()
  titleText.textContent=title;detail.textContent=body;advance.hidden=!label;advance.textContent=label||'';action=fn
- titleText.focus({preventScroll:true});window.scrollTo(0,0)
+ document.querySelector('#playBody').scrollTop=0;titleText.focus({preventScroll:true});window.scrollTo(0,0)
 }
 advance.onclick=()=>{if(action)action()}
 function ready(){
@@ -601,7 +641,7 @@ function info(i){
  const [weather,person,fact,pop]=notes[idx]
  const cityURL='https://www.arcgis.com/home/webscene/viewer.html?center='+c.b+','+c.a+'&level=15'
  card.innerHTML='<h2>'+c.name+' · '+c.country+'</h2><p>'+fact+'</p><div class="stats"><span><small>Population ≈</small>'+Math.round(pop/1000).toLocaleString('en-GB')+',000</span><span role=status>Checking weather…</span></div><p><strong>'+person+'</strong> · '+bios[idx]+'</p><a href="#city-'+idx+'" target="_blank" rel="noopener">Explore '+c.name+' in 3D ↗</a>'
- conditions(c,card.querySelector('[role=status]'))
+ card.scrollTop=0;conditions(c,card.querySelector('[role=status]'))
 }
 function zoomCity(c){
  const id=++serial
