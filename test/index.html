@@ -108,7 +108,7 @@ dialog button{background:var(--red);color:#fff;font-weight:800;padding:0 24px;ma
 <section id=stage><canvas id=globe tabindex=0 role=application aria-label="3D globe. Arrow keys turn it, plus and minus zoom. Every answer is also given in words."></canvas><div id=labels aria-hidden=true></div><div id=forest aria-hidden=true><div id=trees></div></div>
 <button id=look hidden></button><div id=tools><button id=rec hidden>↺</button><button id=zin aria-label="Zoom in">＋</button><button id=zout aria-label="Zoom out">－</button></div></section>
 <main id=panel tabindex=-1><ul id=board hidden></ul><div id=body tabindex=0 role=region aria-label=Game></div><div id=foot></div></main>
-<footer><span><span id=credit>Loading imagery…</span> · v1.18</span><a id=by href="https://uk.linkedin.com/in/jason-sawle-68a7861a" target=_blank rel="noopener noreferrer"><span id=byText>Created by</span>&nbsp;Jason Sawle<span class=sr id=newTab></span></a></footer>
+<footer><span><span id=credit>Loading imagery…</span> · v1.19</span><a id=by href="https://uk.linkedin.com/in/jason-sawle-68a7861a" target=_blank rel="noopener noreferrer"><span id=byText>Created by</span>&nbsp;Jason Sawle<span class=sr id=newTab></span></a></footer>
 </div><div id=curtain hidden aria-hidden=true></div><div id=fx aria-hidden=true></div><div id=say class=sr aria-live=polite></div>
 <dialog id=about aria-labelledby=at><h2 id=at></h2>
 <p id=how1></p>
@@ -118,12 +118,12 @@ dialog button{background:var(--red);color:#fff;font-weight:800;padding:0 24px;ma
 <script type=module>
 import {S,lang,list,change} from './lang.js?v=1.17'
 import {createGlobe} from './globe.js?v=1.17'
-import {plan,winner,cities,neighbours,xmasDaylight,STAKES,START} from './picker.js?v=1.17'
+import {plan,winner,cities,neighbours,xmasDaylight,STAKES,START} from './picker.js?v=1.19'
 const $=i=>document.getElementById(i),body=$('body'),foot=$('foot'),say=t=>$('say').textContent=t
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
 const deg=c=>S.deg(c.lat)
 // Fill in the fixed text in the chosen language
-const VERSIONS=['1.18 (test)','1.5','1.3','1.2','1.2','1.3']
+const VERSIONS=['1.19 (test)','1.5','1.4','1.2','1.2','1.3']
 document.documentElement.lang=lang;document.title=S.title+' · '+S.tagline
 for(const [id,t] of Object.entries({skipLink:S.skipLink,brand:S.title,credit:S.loading,byText:S.by,newTab:S.newTab,at:S.how,how1:S.how1,how2:S.how2,sources:S.sources,aboutClose:S.close}))$(id).textContent=t
 for(const [id,t] of Object.entries({soundBtn:S.sound,motionBtn:S.motion,aboutBtn:S.about,stage:S.globe,globe:S.globeHelp,body:S.game,zin:S.zoomIn,zout:S.zoomOut,rec:S.recentre}))$(id).setAttribute('aria-label',t)
