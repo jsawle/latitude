@@ -199,6 +199,14 @@ main:has(#play:not([hidden])) #ornament #earth{--diameter:min(100cqw,calc(100cqh
 }
 #bar .sound,#brand .sound{width:44px;height:44px;min-height:44px;padding:0;display:inline-grid;place-items:center;font-size:20px;border-radius:50%;flex:none}
 #bar{position:relative;z-index:1}
+/* v1.1: keep the globe round in every layout (an older rule set its width alone on results). */
+main:has(#play:not([hidden])) #ornament #earth{width:var(--diameter)!important;height:var(--diameter)!important}
+@media(max-width:649px),(orientation:portrait){
+ main:has(#play:not([hidden])){grid-template-rows:auto calc(min(66vw,27dvh,380px) + 23px) minmax(0,1fr) auto auto}
+}
+main:has(#play:not([hidden])) #aboutBtn{display:none}
+footer #aboutBtn{min-height:24px;padding:2px 8px;font-size:12px;border-radius:8px;color:#ffda85}
+#about table{width:100%;border-collapse:collapse;text-align:left}#about th,#about td{padding:7px 4px;border-bottom:1px solid #477285}
 #creator{display:inline-block;color:#ffda85;white-space:nowrap;font-weight:600;font-size:12px}
 main:has(#play:not([hidden])) footer{max-height:none;overflow:visible}
 </style>
@@ -224,7 +232,7 @@ main:has(#play:not([hidden])) footer{max-height:none;overflow:visible}
 </div>
 </div><button id=advance class=primary></button></section>
 <div aria-live=assertive id=message></div><div id=credit>Esri World Imagery</div>
-<footer><a id=creator href="https://uk.linkedin.com/in/jason-sawle-68a7861a" target="_blank" rel="noopener noreferrer">Created by Jason Sawle</a> · Weather estimates by <a href="https://open-meteo.com/">Open-Meteo</a> · Population from <a href="https://geonames.org/">GeoNames</a> (CC BY), dates and boundaries vary.</footer><dialog id=quit><h2>End this game?</h2><p>Scores will be lost. The clock keeps running.</p><button onclick="quit.close()">Keep playing</button><button onclick="quit.close();home()">End game</button></dialog>
+<footer><a id=creator href="https://uk.linkedin.com/in/jason-sawle-68a7861a" target="_blank" rel="noopener noreferrer">Created by Jason Sawle</a> · Weather estimates by <a href="https://open-meteo.com/">Open-Meteo</a> · Population from <a href="https://geonames.org/">GeoNames</a> (CC BY), dates and boundaries vary. <button type=button id=aboutBtn onclick="about.showModal()">Version 1.1 · About</button></footer><dialog id=about aria-labelledby=aboutTitle><h2 id=aboutTitle>About Latitude</h2><table><tr><th scope=col>Part<th scope=col>Version<tr><td>App<td>1.1<tr><td>Globe<td>1.1<tr><td>Scoring<td>1.1<tr><td>Question picker<td>1.0<tr><td>City data (120 cities)<td>1.0</table><p>A right answer scores 100, plus 1 for each second left.</p><button onclick="about.close()">Close</button></dialog><dialog id=quit><h2>End this game?</h2><p>Scores will be lost. The clock keeps running.</p><button onclick="quit.close()">Keep playing</button><button onclick="quit.close();home()">End game</button></dialog>
 </main>
 <script>
 const sky=document.querySelector('#sky'),s=sky.getContext('2d')
@@ -587,7 +595,7 @@ advance.onclick=()=>{if(action)action()}
 function ready(){
  serial++;shown=false;turn=0;answers=[];pair=deck[n];draw()
  if(n%5===0)cue([523,784],.13,.26)
- if(n%5===0)screen('Round '+(1+n/5)+' · '+rounds[n/5],rulesText[n/5]+' '+(n===10?'Compare latitude numbers and ignore N and S. ':'')+(timed?'100 points plus 10 per second left. Wrong answers and timeouts score zero.':'100 points per correct answer. Take your time.'),count===1?'Ready? →':'Ready, '+players[0].name+'? →',ask)
+ if(n%5===0)screen('Round '+(1+n/5)+' · '+rounds[n/5],rulesText[n/5]+' '+(n===10?'Compare latitude numbers and ignore N and S. ':'')+(timed?'100 points, plus 1 for each second left. Wrong answers and timeouts score zero.':'100 points per correct answer. Take your time.'),count===1?'Ready? →':'Ready, '+players[0].name+'? →',ask)
  else if(count===2)pass()
  else ask()
 }
@@ -619,7 +627,7 @@ function answer(i){
  if(timed&&!left)i=-1
  const win=+(Math.abs(pair[1].a)>Math.abs(pair[0].a))
  if(i>=0)cue([480],0,.085)
- answers.push({i,bonus:i===win?100+10*left:0})
+ answers.push({i,bonus:i===win?100+left:0})
  if(++turn<count){pass();return}
 
  shown=true;centre=pair[0].b+diff(pair[1].b-pair[0].b)/2
