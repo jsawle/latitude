@@ -105,10 +105,39 @@ main:has(#setup:not([hidden])) #earth{width:min(62vw,32svh)}
 #titleText{font-size:24px}
 #advance{position:sticky;bottom:9px}
 }
-@media(orientation:portrait) and (min-width:650px){#advance{position:sticky;bottom:8px} #play{padding:12px} #card{margin:9px 0} #titleText{font-size:26px}} </style>
+@media(orientation:portrait) and (min-width:650px){#advance{position:sticky;bottom:8px} #play{padding:12px} #card{margin:9px 0} #titleText{font-size:26px}} body,button,input,select,#titleText,#card h2,#options button,#bar:before,#brand h1,#brand div,#counter,dialog h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;font-style:normal!important;letter-spacing:normal}
+#titleText{font-size:clamp(23px,2.5vw,33px);line-height:1.16;margin:13px auto 9px;text-wrap:balance}
+#card p{line-height:1.48}
+#bar{gap:8px}#progressText{flex:1}
+.sound{font-size:15px;font-weight:700;padding:9px 12px}
+#brand .sound{margin-top:8px}
+#score{display:flex;gap:8px;font-variant-numeric:tabular-nums}
+.points{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 13px;background:#102f49;border:1px solid #45647a;border-radius:16px;padding:8px;color:white}
+.points strong{font-size:clamp(30px,3.4vw,46px);line-height:1.1;color:#ffda82}
+.points strong:after{content:' pts';font-size:15px}
+.gain{width:100%;color:#ffc2b1;font-size:16px;line-height:1.3}
+.earned{background:#093e42;border-color:#51d8b4}
+.earned .gain{color:#90ffdb}
+#switches button{color:#fcfaf1;background:#10344e;line-height:1.3;font-size:17px}
+#switches button[aria-pressed=true]{box-shadow:inset 0 0 0 2px white}
+#switches button.won{background:#ffda82;color:#092337}
+#switches button.won[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff1c3}
+#switches .badge{display:block;font-size:14px;font-weight:700;margin-bottom:3px}
+#switches button[aria-pressed=true] .badge{text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+.earned strong,.won{animation:lift .5s ease-out}
+.gain{animation:rise .38s ease-out}
+@keyframes lift{0%{transform:scale(.92)}55%{transform:scale(1.055)}100%{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:600px){#bar button{font-size:14px;padding:7px}#progressText{font-size:13px}#bar{gap:5px}#switches button{font-size:16px}.points{font-size:15px}.gain{font-size:14px}#titleText{font-size:22px}}
+#advance{position:static}
+#score:has(.points:nth-child(2)) .points{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;align-content:start}
+@media(max-width:600px){#progressText{white-space:pre-line}#score:has(.points:nth-child(2)) .points strong{font-size:30px}}
+</style>
 <canvas aria-hidden=true id=sky></canvas><main>
-<div id=brand><small>✦ CHRISTMAS EDITION ✦</small><h1>Latitude</h1><div style="font:italic bold clamp(16px,4vw,22px) Georgia;color:#ffd47c">The Higher or Lower Geography Knowledge Game</div></div>
-<div id=bar hidden><span id=progressText></span><button onclick="quit.showModal()">End game</button></div>
+<div id=brand><small>✦ CHRISTMAS EDITION ✦</small><h1>Latitude</h1><div style="font:italic bold clamp(16px,4vw,22px) Georgia;color:#ffd47c">The Higher or Lower Geography Knowledge Game</div><button type=button class=sound aria-pressed=false>♫ Sound off</button></div>
+<div id=bar hidden><span id=progressText></span><button type=button class=sound aria-pressed=false>♫ Sound off</button><button onclick="quit.showModal()">End game</button></div>
 <div id=ornament><div class=cap></div><canvas id=earth width=600 height=600 aria-label="Earth with satellite imagery. City latitudes are also listed below." role=img></canvas><div id=clock hidden><div role=timer id=counter></div><progress max=60 id=meter aria-label="Seconds remaining"></progress></div>
 </div>
 <form class=panel id=setup>
@@ -291,6 +320,7 @@ function draw(){
 }
 function unveil(win,done){
  cancelAnimationFrame(motion)
+ let rung=0
  const start=performance.now(),origin=angle,delta=diff(centre-angle)
  winning=win;drag=null;goal=centre;elapsed=0
  complete=()=>{
@@ -300,6 +330,8 @@ function unveil(win,done){
  function step(now){
   elapsed=Math.max(0,now-start)
   if(elapsed>=1940||reduced.matches){complete();return}
+  if(elapsed>=760&&rung===0){cue([587]);rung++}
+  if(elapsed>=1170&&rung===1){cue([740]);rung++}
   const t=Math.min(1,elapsed/820)
   angle=origin+delta*(.5-.5*Math.cos(Math.PI*t))
   paint()
@@ -351,6 +383,74 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const rulesText=['Which city is further north?','Which city is further south?','Which city is farther from the equator?']
 const rounds=['Northern hemisphere','Southern hemisphere','Pole to pole']
 const fmt=c=>Math.abs(c.a).toFixed(2)+'° '+(c.a>0?'N':'S')
+let audioCtx,soundEnabled=false,master
+try{soundEnabled=localStorage.getItem('latitude.sound')==='yes'}catch{}
+const controls=document.querySelectorAll('.sound')
+function soundLabel(){
+ controls.forEach(b=>{b.textContent=soundEnabled?'♫ Sound on':'♫ Sound off';b.setAttribute('aria-pressed',soundEnabled)})
+}
+function arm(){
+ if(!soundEnabled)return
+ try{
+ if(!audioCtx){
+ audioCtx=new (window.AudioContext||window.webkitAudioContext)()
+ master=audioCtx.createGain();master.connect(audioCtx.destination)
+ }
+ if(audioCtx.state!=='running')audioCtx.resume().catch(()=>{})
+ }catch{soundEnabled=false;soundLabel()}
+}
+function cue(notes,step=.12,duration=.24){
+ if(!soundEnabled||!master||document.hidden)return
+ notes.forEach((hz,i)=>{
+ let time=audioCtx.currentTime+step*i, tone=audioCtx.createOscillator(),vol=audioCtx.createGain()
+ tone.frequency.value=hz;vol.gain.setValueAtTime(.0001,time);vol.gain.exponentialRampToValueAtTime(.085,time+.012)
+ vol.gain.exponentialRampToValueAtTime(.0001,time+duration)
+ tone.connect(vol);vol.connect(master);tone.start(time);tone.stop(time+duration+.01)
+ })
+}
+controls.forEach(b=>b.onclick=()=>{
+ soundEnabled=!soundEnabled;arm()
+ if(master)master.gain.value=soundEnabled?1:0
+ soundLabel();cue([659,988])
+ try{localStorage.setItem('latitude.sound',soundEnabled?'yes':'no')}catch{}
+})
+soundLabel()
+document.addEventListener('click',arm,true)
+function totals(results=false,final=false){
+ score.replaceChildren()
+ const top=Math.max(...players.map(p=>p.score))
+ players.forEach((p,j)=>{
+ const row=document.createElement('div'),name=document.createElement('span'),total=document.createElement('strong')
+ const a=results?answers[j]:null
+ row.className='points'
+ name.textContent=p.name
+ if(final&&count===2&&p.score===top)name.textContent+=(players.every(q=>q.score===top)?' · Draw':' · Winner')
+ total.textContent=p.score.toLocaleString('en-GB')
+ row.append(name,total)
+ if(a){
+ const gain=document.createElement('span')
+ gain.className='gain'
+ gain.textContent=(a.i<0?'Time’s up':(a.bonus?'✓ Correct':'✕ Missed')+' · '+pair[a.i].name)+'  +'+a.bonus
+ row.append(gain)
+ if(a.bonus){
+ row.classList.add('earned')
+ if(!reduced.matches){
+ const start=performance.now()
+ const update=t=>{
+ if(!total.isConnected)return
+ const f=Math.min(1,Math.max(0,(t-start)/620))
+ total.textContent=(p.score-Math.round(a.bonus*(1-f)**3)).toLocaleString('en-GB')
+ if(f<1)requestAnimationFrame(update)
+ }
+ update(start)
+ }
+ }
+ }
+ row.setAttribute('role','group');row.setAttribute('aria-label',p.name+', '+p.score+' points')
+ score.append(row)
+ })
+}
+
 function mode(k){
  count=k;solo.setAttribute('aria-pressed',k===1);duo.setAttribute('aria-pressed',k===2)
  secondLabel.hidden=multirules.hidden=k===1
@@ -411,14 +511,15 @@ setup.onsubmit=e=>{
 function screen(title,body,label,fn){
  phase='idle';clearInterval(timer);message.textContent=''
  options.hidden=clock.hidden=reveal.hidden=true;ornament.hidden=false
- progressText.textContent='Round '+(Math.floor(n/5)+1)+' / 3 · Question '+(n%5+1)+' / 5'
- score.textContent=players.map(p=>p.name+' ★ '+p.score).join('   ·   ')
+ progressText.textContent='Round '+(Math.floor(n/5)+1)+(innerWidth<=600?' / 3\nQuestion ':' / 3 · Question ')+(n%5+1)+' / 5'
+ totals()
  titleText.textContent=title;detail.textContent=body;advance.hidden=!label;advance.textContent=label||'';action=fn
  titleText.focus({preventScroll:true});window.scrollTo(0,0)
 }
 advance.onclick=()=>{if(action)action()}
 function ready(){
  serial++;shown=false;turn=0;answers=[];pair=deck[n];draw()
+ if(n%5===0)cue([523,784],.13,.26)
  if(n%5===0)screen('Round '+(1+n/5)+' · '+rounds[n/5],rulesText[n/5]+' '+(n===10?'Compare latitude numbers and ignore N and S. ':'')+(timed?'100 points plus 10 per second left. Wrong answers and timeouts score zero.':'100 points per correct answer. Take your time.'),'Ready, '+players[0].name+'? →',ask)
  else if(count===2)pass()
  else ask()
@@ -439,6 +540,7 @@ function ask(){
  const tick=()=>{let left=Math.max(0,Math.ceil((deadline-performance.now())/1000))
  if(left===last)return
  last=left;counter.textContent=left;clock.style.setProperty('--part',left/60*100+'%');clock.style.setProperty('--tone',left<=10?'#ff947e':'#ffdb81');meter.value=left
+ if(left<=5&&left>0)cue([660],0,.075)
  if([30,10,5].includes(left))message.textContent=left+' seconds left'
  if(!left)answer(-1)}
  tick();timer=setInterval(tick,100)}
@@ -449,22 +551,27 @@ function answer(i){
  const left=timed?Math.max(0,Math.ceil((deadline-performance.now())/1000)):0
  if(timed&&!left)i=-1
  const win=+(Math.abs(pair[1].a)>Math.abs(pair[0].a))
+ if(i>=0)cue([480],0,.085)
  answers.push({i,bonus:i===win?100+10*left:0})
  if(++turn<count){pass();return}
- answers.forEach(({bonus},j)=>{players[j].score+=bonus;if(bonus)players[j].hits++})
+
  shown=true;centre=pair[0].b+diff(pair[1].b-pair[0].b)/2
- const previousScore=score.textContent
+ 
  screen('Finding the cities…','A · '+pair[0].name+'     B · '+pair[1].name,'Skip reveal →',()=>complete?.())
- score.textContent=previousScore
+ 
  unveil(win,()=>showResult(win))
 }
 function showResult(win){
+ answers.forEach(({bonus},j)=>{players[j].score+=bonus;if(bonus)players[j].hits++})
+ cue(answers.every(a=>a.bonus)?[523,659,784,1047]:answers.some(a=>a.bonus)?[523,784]:[392,294],.105,.33)
  earth.setAttribute("aria-label",pair[win].name+" wins. "+pair.map(c=>c.name+" "+fmt(c)).join(", "))
  let km=Math.round(111*Math.abs(Math.abs(pair[0].a)-Math.abs(pair[1].a)))
  screen(pair[win].name+' · ≈ '+km.toLocaleString('en-GB')+' km '+(n<5?'further north':n<10?'further south':'farther from the equator'),'',n===14?'See results →':n%5===4?'Next round →':'Next question →',()=>{if(n===14)finish();else{n++;ready()}})
- answers.forEach(({i,bonus},j)=>{let p=document.createElement('p');p.textContent=players[j].name+' · '+(i<0?'Time’s up':(i===win?'Correct':'Missed')+' · '+pair[i].name)+' · +'+bonus;detail.append(p)})
+ totals(true)
+ message.textContent=answers.map((a,j)=>players[j].name+', '+a.bonus+' points earned, '+players[j].score+' total').join('. ')
  reveal.hidden=false;switches.replaceChildren()
- pair.forEach((c,i)=>{let b=document.createElement('button');b.innerHTML='<span style="display:inline-block;background:'+colors[i]+';color:#051831;border-radius:50%;width:24px;line-height:24px">'+ 'AB'[i]+'</span> '+c.name+'<br>'+fmt(c);if(i===win)b.innerHTML+=' ★';b.onclick=()=>info(i);switches.append(b)})
+ pair.forEach((c,i)=>{let b=document.createElement('button');b.innerHTML='<span style="display:inline-block;background:'+colors[i]+';color:#051831;border-radius:50%;width:24px;line-height:24px">'+ 'AB'[i]+'</span> '+c.name+'<br>'+fmt(c);if(i===win)b.classList.add('won')
+ b.innerHTML='<span class="badge">'+(i===win?'★ Correct city':'Other city')+'</span>'+b.innerHTML;b.onclick=()=>info(i);switches.append(b)})
  info(win)
 }
 const bios=["Born in Tottenham, the singer named several albums after her age when she wrote them.", "Born Erik Weisz in Budapest, he became famous for escaping from locked handcuffs and water tanks.", "The Edinburgh-born inventor helped develop the telephone and taught deaf students.", "The New York singer and actor co-wrote Shallow for A Star Is Born.", "The Vancouver-born actor also co-owns Wales’s Wrexham football club.", "The Paris-born painter gave Impressionism its name through his painting Impression, Sunrise.", "The Roman composer used whistles and electric guitars to give Western films a distinctive sound.", "Before releasing hit records, the Toronto rapper acted in the TV series Degrassi.", "A walk overlooking Oslo’s fjord inspired the artist’s best-known painting, The Scream.", "The Reykjavík singer combined music, science and interactive apps on her album Biophilia.", "The Helsinki-born author and illustrator invented the Moomins, a family of gentle trolls.", "The Dublin writer created the comedy The Importance of Being Earnest.", "Raised near Madrid, she won an Oscar for her role in Vicky Cristina Barcelona.", "The basketball player grew up in Athens and led Milwaukee to the 2021 NBA championship.", "The Tokyo-born animator directed Spirited Away, which won an Academy Award.", "The Seoul-born actor became an international star through the series Boys Over Flowers.", "The Beijing artist helped design the Bird’s Nest stadium for the 2008 Olympics.", "The actor grew up in Delhi and became one of Hindi cinema’s best-known stars.", "The Cairo novelist was the first Arabic-language writer to win the Nobel Prize in Literature.", "Dubai’s ruler is also a poet who writes in the traditional Nabati style.", "The Berlin-born singer and actor became famous in the film The Blue Angel.", "Born in Chicago, the animator helped make Snow White into a pioneering feature-length cartoon.", "The Rovaniemi musician designed monster costumes for his band, which won Eurovision in 2006.", "The Prague writer imagined a man waking up transformed into an insect in The Metamorphosis.", "Raised in Sydney, she won an Oscar for playing writer Virginia Woolf.", "The Auckland-born climber and Tenzing Norgay made the first confirmed ascent of Everest.", "The filmmaker grew up near Wellington and brought The Lord of the Rings to the screen.", "The Melbourne singer played Charlene in Neighbours before topping the pop charts.", "The Perth racing driver celebrated Formula One victories by drinking from his shoe.", "Born in Cape Town, the jazz pianist recorded Mannenberg, an anthem of the anti-apartheid movement.", "The Durban cricketer scored South Africa’s first triple century in Test cricket.", "She founded the Green Belt Movement in Kenya and won the Nobel Peace Prize for her environmental work.", "The novelist set The Time of the Hero in a military school in Lima.", "The poet’s Santiago home, La Chascona, is now a museum.", "The Buenos Aires writer imagined a library containing every possible book.", "The Rio composer helped create bossa nova and co-wrote The Girl from Ipanema.", "The São Paulo racing driver won three Formula One world championships.", "The missionary lived in Ushuaia and compiled a dictionary of the Yaghan language.", "The Hobart-born actor became famous playing Robin Hood on screen.", "The Brisbane-trained swimmer won Olympic relay gold for Australia at three different Games.", "The Darwin singer represented Australia at Eurovision in 2018.", "The Jakarta-born singer recorded Snow on the Sahara in English and French.", "The Harare swimmer won seven Olympic medals for Zimbabwe.", "The Windhoek sprinter won Namibia’s first Olympic medal in 1992.", "Born here when the city was called Lourenço Marques, he was top scorer at the 1966 football World Cup.", "The Lusaka-born economist wrote Dead Aid, a book about development in Africa.", "Born in La Paz, he taught advanced maths to students in East Los Angeles and inspired the film Stand and Deliver.", "The Uruguayan striker began his professional career with Nacional in Montevideo.", "The Lisbon poet invented several writers, each with a different life story and writing style.", "The architect designed Barcelona’s Sagrada Família and the mosaic-covered Park Güell.", "She wrote her diary while hiding from Nazi persecution in a secret annexe in Amsterdam.", "The Belgian painter lived in Brussels and painted a man whose face is hidden by a green apple.", "The composer wrote The Marriage of Figaro while living in Vienna.", "Born in Warsaw, she named the element polonium after Poland and won Nobels in two sciences.", "The Stockholm inventor left much of his fortune to fund the Nobel Prizes.", "The author moved to Copenhagen at 14 and later wrote The Little Mermaid.", "The Glasgow architect designed buildings, furniture and even the cutlery for tea rooms.", "The Cardiff singer recorded the theme songs for three James Bond films.", "The Manchester campaigner helped lead the fight for women’s right to vote in Britain.", "The Belfast-born writer created Narnia, a world reached through a wardrobe.", "The Venetian composer used violins to imitate birds and thunderstorms in The Four Seasons.", "The novelist wrote a memoir about growing up in Istanbul and won the Nobel Prize in Literature.", "The Mumbai batter scored 100 centuries in international cricket.", "The entrepreneur helped bring Thai silk to a worldwide audience. His Bangkok home is now a museum.", "The Singapore swimmer beat Michael Phelps in the 100 m butterfly to win his country’s first Olympic gold.", "The novelist challenged Spanish colonial rule. Manila’s Rizal Park honours his memory.", "The Vietnamese leader read a declaration of independence in Hanoi in 1945.", "He grew up in Hong Kong and developed a martial arts philosophy called Jeet Kune Do.", "Born in Osaka, the tennis player won four Grand Slam singles titles by age 23.", "The Kyoto-born novelist once ran a jazz bar and later wrote Norwegian Wood.", "The Boston-born printer and inventor helped develop the lightning rod.", "The Seattle musician changed how guitarists used distortion and feedback.", "In San Francisco the future poet worked as a teenage streetcar conductor.", "The Los Angeles singer recorded early hits at home with her brother Finneas.", "She grew up in Miami and helped bring Cuban rhythms to pop music with Miami Sound Machine.", "The New Orleans trumpeter made improvised solos a central part of jazz.", "The Montreal poet and singer wrote Hallelujah, later recorded by hundreds of artists.", "The Ottawa-born author has won the Booker Prize twice.", "The painter made many self-portraits. Her Blue House in Mexico City is now a museum.", "The Havana-born singer became known as the Queen of Salsa.", "The Colombian artist donated works to create a museum in Bogotá, known for figures with exaggerated proportions.", "He declared Ghana’s independence in Accra in 1957 and became its first president.", "The musician blended jazz, funk and West African rhythms into Afrobeat in Lagos.", "The Dakar singer brought Senegal’s mbalax music to an international audience.", "The physicist studied in Christchurch and later showed that atoms have a tiny, dense nucleus.", "The Dunedin-born novelist told her life story in three volumes, filmed as An Angel at My Table.", "He helped open a pioneering commercial bungy jump near Queenstown in 1988.", "The Adelaide singer wrote hits for other artists, including Diamonds for Rihanna.", "The architect won the competition to design Australia’s capital with drawings by Marion Mahony Griffin.", "The Cairns-born rider finished 20 consecutive Grand Tours, cycling’s three major stage races.", "The actor grew up on the Gold Coast and both produced and starred in Barbie.", "The Arrernte artist painted the ranges around Alice Springs in luminous watercolours.", "Born in Suva, he captained Fiji to two Rugby World Cup Sevens titles.", "He led Papua New Guinea to independence in 1975 and became its first prime minister.", "The Balinese independence fighter gave his name to the airport serving Denpasar.", "Born in Surabaya, he became Indonesia’s first president.", "Indonesia’s first president studied engineering in Bandung and later addressed the 1955 conference here.", "He and Oliver Tambo opened a pioneering Black law firm in Johannesburg during apartheid.", "Born in Pretoria, the entrepreneur founded the rocket company SpaceX.", "Raised in nearby Zwide, he captained South Africa to Rugby World Cup victories in 2019 and 2023.", "The author of The Hobbit was born in Bloemfontein and invented languages for Middle-earth.", "His detective stories follow Precious Ramotswe as she solves mysteries in Gaborone.", "In 1855 the Scottish explorer gave the falls their English name. They were already known locally as Mosi-oa-Tunya.", "He taught near Dar es Salaam before becoming Tanzania’s first president.", "He championed moving Tanzania’s capital inland to Dodoma in the 1970s.", "He led the Rwandan Patriotic Front, which took Kigali in 1994, and later became president.", "She ruled Madagascar from Antananarivo for more than three decades in the 1800s.", "Born in Port Louis, the singer blended Mauritian séga and reggae into a style called seggae.", "The physician and poet became Angola’s first president when independence was declared in Luanda.", "His band OK Jazz helped make Kinshasa a centre of Congolese rumba.", "The Quito painter used expressive faces and hands to tell stories of struggle across Latin America.", "The poet helped lead Guayaquil’s independence movement in 1820.", "The Inca ruler reshaped Cusco as an imperial capital in the 1400s and expanded the empire across the Andes.", "The Arequipa-born novelist won the Nobel Prize in Literature in 2010.", "The Paraguayan classical guitarist studied in Asunción and composed La Catedral.", "Born in Córdoba, the singer brought the city’s lively cuarteto music to national audiences.", "The Rosario footballer played for Newell’s Old Boys as a child and captained Argentina to the 2022 World Cup.", "He organised an army in Mendoza and led it across the Andes to help liberate Chile.", "The architect designed the capital’s cathedral with soaring curved concrete columns.", "He set many of his novels in Salvador, including Dona Flor and Her Two Husbands."]
@@ -518,7 +625,7 @@ function finish(){
  shown=false;serial++;draw()
  let [a,b]=players
  screen(!b?'Merry Christmas, '+a.name+'!':a.score===b.score?'A Christmas draw!':(a.score>b.score?a:b).name+' wins!',players.map(p=>p.name+' · '+p.hits+' of 15 correct').join(' • '),'Play again →',home)
- progressText.textContent='Final scores'
+ progressText.textContent='Final scores';totals(false,true);cue([523,659,784,1047,1319],.14,.4)
 }
 const cityIndex=Number(location.hash.slice(6)),cityMode=/^#city-\d+$/.test(location.hash)&&!!cities[cityIndex]
 if(cityMode){
