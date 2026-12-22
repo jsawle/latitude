@@ -45,11 +45,72 @@ p{margin:9px 0;font-size:16px;line-height:1.45}a{color:#acf5ff}
 @media(max-width:380px){.flex{gap:7px}button{padding:10px 8px}.panel{padding:12px}#options{grid-template-columns:1fr}#options button{min-height:74px}}
 @media(max-height:550px){#ornament{float:left;width:29%;margin-right:2%}#earth{width:95%}#play{overflow:hidden}#options button{min-height:80px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;transform:none!important}}
-</style><link rel=stylesheet href=https://js.arcgis.com/4.32/esri/themes/dark/main.css>
+body{background:radial-gradient(ellipse at 38% 42%,#154e68,#071e36 56%,#031325);font-weight:500}
+main{width:min(94vw,1250px);padding:14px 0}
+#bar{font-size:clamp(14px,2vw,18px);font-weight:700}
+#bar:before{content:'✦ Latitude';font:bold 27px Georgia;color:#ffdc8f}
+#ornament{position:relative;margin:10px auto;float:none;width:100%}
+.cap{display:none}
+#earth{width:min(78vw,48svh,570px);height:auto;box-shadow:0 0 2px white,0 0 40px #5fbdea44}
+#ornament:after{content:'↔  Drag to spin';display:block;color:#c9e6f1;font-size:13px;margin:10px auto}
+#clock{position:absolute;top:1%;right:4%;border-radius:50%;padding:7px;background:conic-gradient(var(--tone,#ffdb81) var(--part,100%),#2e4963 0);box-shadow:0 4px 25px #011526}
+#counter{background:#081e34;color:var(--tone,#ffdb81);border-radius:50%;width:clamp(72px,12vw,125px);aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column;font:bold clamp(34px,6vw,62px)/1 system-ui}
+#counter:after{content:'SEC';font:bold 12px system-ui;letter-spacing:2px}
+#meter{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+#play,#setup{max-width:640px;margin:auto}
+#play{background:#061d32f2;padding:16px;border:1px solid #44647b}
+#titleText{font:bold clamp(24px,3.1vw,40px)/1.07 Georgia;letter-spacing:-.6px;margin:8px auto}
+#titleText:focus{outline:none!important}
+#score{color:#ffdd96;font-weight:bold}
+#detail p{display:inline-block;margin:4px 6px;font-size:14px}
+#switches{margin-top:12px}
+#switches button{font-weight:bold;padding:10px 5px}
+#switches button:first-child{border-bottom:5px solid #ff6479}
+#switches button:last-child{border-bottom:5px solid #52ffcf}
+#card{padding:15px 18px;font-size:16px}
+#card h2{font-size:24px}
+#card p{font-size:inherit;margin:6px auto;line-height:1.38}
+#card strong{color:#095b61}
+.stats{display:grid;grid-template-columns:1fr 1.3fr;border-block:1px solid #c5c6b5;padding:9px 0;gap:9px;margin:10px 0}
+.stats span{font-weight:700}
+#card small{margin:0 0 4px;color:#38576b;letter-spacing:1px;font:700 11px system-ui;text-transform:uppercase}
+#card a{color:#075457;display:inline-block;padding:10px 0 2px}
+#advance{position:static;margin-top:5px}
+#credit,footer{font-size:12px;color:#c7deed;margin:12px auto;max-width:800px}
+#credit{max-height:3.2em;overflow:auto}
+#options{grid-template-columns:1fr 1fr;gap:12px}
+#options button{min-height:92px}
+@media(min-width:921px) and (orientation:landscape){
+main{display:grid;grid-template-columns:53% 47%;align-items:center}
+#brand,#bar,#credit,footer{grid-column:1/-1}
+#ornament{grid-column:1}
+#earth{width:min(45vw,72svh,590px)}
+#clock{right:2%}
+#play,#setup{width:100%;grid-column:2}
+}
+@media(max-width:920px),(orientation:portrait){
+main:has(#reveal:not([hidden])) #earth,main:has(#play:not([hidden]) #options[hidden]) #earth{width:min(75vw,36svh,500px)}
+#setup,#play{max-width:720px}
+#brand h1{font-size:40px}
+main:has(#setup:not([hidden])) #earth{width:min(62vw,32svh)}
+}
+@media(max-width:590px){
+#bar:before{display:none}
+#clock{right:0;padding:5px}
+#play{padding:12px}
+#card{padding:13px;font-size:15px}
+#ornament{margin:6px auto}
+#options button{font-size:18px}
+#ornament:after{margin:5px auto}
+#titleText{font-size:24px}
+#advance{position:sticky;bottom:9px}
+}
+@media(orientation:portrait) and (min-width:650px){#advance{position:sticky;bottom:8px} #play{padding:12px} #card{margin:9px 0} #titleText{font-size:26px}} </style>
 <canvas aria-hidden=true id=sky></canvas><main>
 <div id=brand><small>✦ CHRISTMAS EDITION ✦</small><h1>Latitude</h1><div style="font:italic bold clamp(16px,4vw,22px) Georgia;color:#ffd47c">The Higher or Lower Geography Knowledge Game</div></div>
 <div id=bar hidden><span id=progressText></span><button onclick="quit.showModal()">End game</button></div>
-<div id=ornament><div class=cap></div><canvas id=earth width=600 height=600 aria-label="Earth with satellite imagery. City latitudes are also listed below." role=img></canvas></div>
+<div id=ornament><div class=cap></div><canvas id=earth width=600 height=600 aria-label="Earth with satellite imagery. City latitudes are also listed below." role=img></canvas><div id=clock hidden><div role=timer id=counter></div><progress max=60 id=meter aria-label="Seconds remaining"></progress></div>
+</div>
 <form class=panel id=setup>
 <div class=flex><button type=button id=solo aria-pressed=true onclick="mode(1)">1 player</button><button type=button id=duo aria-pressed=false onclick="mode(2)">2 players</button></div>
 <div class=flex><label>Player 1<input id=firstName placeholder="Your name" maxlength=18 autocomplete=off></label><label id=secondLabel hidden>Player 2<input id=secondName placeholder="Their name" maxlength=18 autocomplete=off></label></div>
@@ -60,17 +121,14 @@ p{margin:9px 0;font-size:16px;line-height:1.45}a{color:#acf5ff}
 <section class=panel hidden id=play>
 <div id=score></div><h1 id=titleText tabindex=-1></h1>
 <div id=detail></div>
-<div id=clock hidden><div role=timer id=counter></div><progress max=60 id=meter aria-label="Seconds remaining"></progress></div>
 <div id=options hidden></div>
 <div hidden id=reveal>
 <div class=flex id=switches></div>
 <article id=card></article>
-<div id=cityView role=region aria-label="3D OpenStreetMap city map"></div>
-<p id=mapStatus role=status></p><a id=osmlink target=_blank rel=noopener>Explore on OpenStreetMap ↗</a>
-<p class=meta>© <a href=https://www.openstreetmap.org/copyright>OpenStreetMap contributors</a> · Population estimates rounded from <a href=https://www.geonames.org/>GeoNames</a> (CC BY). Dates and boundaries vary.</p></div>
+</div>
 <button id=advance class=primary></button></section>
 <div aria-live=assertive id=message></div><div id=credit>Esri World Imagery</div>
-<dialog id=quit><h2>End this game?</h2><p>Scores will be lost. The clock keeps running.</p><button onclick="quit.close()">Keep playing</button><button onclick="quit.close();home()">End game</button></dialog>
+<footer>Weather estimates by <a href="https://open-meteo.com/">Open-Meteo</a> · Population from <a href="https://geonames.org/">GeoNames</a> (CC BY), dates and boundaries vary.</footer><dialog id=quit><h2>End this game?</h2><p>Scores will be lost. The clock keeps running.</p><button onclick="quit.close()">Keep playing</button><button onclick="quit.close();home()">End game</button></dialog>
 </main>
 <script>
 const sky=document.querySelector('#sky'),s=sky.getContext('2d')
@@ -211,7 +269,7 @@ let deck,pair,n=0,shown=false,centre
 const diff=x=>((x%360+540)%360)-180
 let angle=0,drag=null,pixels,goal=0
 const g=earth.getContext('2d')
-function init(){sdk=true;window.require(["esri/Map","esri/views/SceneView"],()=>{});if(!reveal.hidden)zoomCity(activeCity);
+function init(){sdk=true;if(cityMode){zoomCity(cities[cityIndex]);return}
 window.require(['esri/layers/TileLayer'],TileLayer=>{
 const layer=new TileLayer({url:'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer'})
 const buffer=document.createElement('canvas')
@@ -224,9 +282,36 @@ let tile=await layer.fetchTile(2,row,col)
 ctx.drawImage(tile,col*256,row*256)
 } ))}).then(()=>{pixels=ctx.getImageData(0,0,1024,1024).data;paint()}).catch(failed)
 },failed)}
-function failed(){credit.textContent='Esri imagery unavailable. The latitude grid still works.'}
-function draw(){goal=shown?centre:n*32;angle=goal+(matchMedia('(prefers-reduced-motion: reduce)').matches?0:22);paint()}
+function failed(){if(cityMode){mapStatus.textContent='3D unavailable. Try the street map link.';return}credit.textContent='Esri imagery unavailable. The latitude grid still works.'}
+let motion=0,elapsed=2400,winning=-1,complete=null,texture,orientation
+function draw(){
+ earth.setAttribute("aria-label","Earth with satellite imagery");cancelAnimationFrame(motion);complete=null;elapsed=2400;drag=null
+ angle=goal=shown?centre:n*32
+ paint()
+}
+function unveil(win,done){
+ cancelAnimationFrame(motion)
+ const start=performance.now(),origin=angle,delta=diff(centre-angle)
+ winning=win;drag=null;goal=centre;elapsed=0
+ complete=()=>{
+  if(!complete)return
+  complete=null;cancelAnimationFrame(motion);elapsed=2400;angle=centre;paint();done()
+ }
+ function step(now){
+  elapsed=Math.max(0,now-start)
+  if(elapsed>=1940||reduced.matches){complete();return}
+  const t=Math.min(1,elapsed/820)
+  angle=origin+delta*(.5-.5*Math.cos(Math.PI*t))
+  paint()
+  motion=requestAnimationFrame(step)
+ }
+ if(reduced.matches)complete()
+ else{paint();motion=requestAnimationFrame(step)}
+}
+let lastPixels
 function paint(){
+if(!texture||orientation!==angle||lastPixels!==pixels){
+orientation=angle;lastPixels=pixels
 let frame=g.createImageData(600,600),data=frame.data
 for(let j=0;j<600;j++){
 let y=(299.5-j)/300,lat=Math.asin(y)/rad,r=Math.sqrt(1-y*y),row=Math.min(1023,Math.max(0,Math.floor(512-512/Math.PI*Math.asinh(Math.tan(lat*rad)))))*1024
@@ -237,23 +322,30 @@ if(Math.abs(lat%15)<.22||Math.abs(lon%15)<.22)t+=30
 for(let m=0;m<3;m++)data[k+m]=(pixels?pixels[u+m]:[9,71,117][m])*l+t
 data[k+3]=255
 }}
-g.putImageData(frame,0,0)
+texture=frame}
+g.putImageData(texture,0,0)
 if(!shown)return
-pair.forEach(({a},i)=>{
-let y=300-300*Math.sin(a*rad),r=300*Math.cos(a*rad)
-g.beginPath();g.moveTo(300-r,y);g.lineTo(300+r,y);g.strokeStyle='#062342';g.lineWidth=8;g.stroke();g.strokeStyle=colors[i];g.lineWidth=5;g.stroke()})
+const progress=i=>Math.max(0,Math.min(1,(elapsed-760-i*410)/380))
 pair.forEach(({a,b},i)=>{
-if(Math.abs(diff(b-angle))>90)return
+const f=progress(i);if(!f)return
+let y=300-300*Math.sin(a*rad),r=300*Math.cos(a*rad)
+const x=300+r*Math.sin(diff(b-angle)*rad)
+g.beginPath();g.moveTo(x+(300-r-x)*f,y);g.lineTo(x+(300+r-x)*f,y);g.strokeStyle='#062342';g.lineWidth=8;g.stroke();g.strokeStyle=colors[i];g.lineWidth=5;g.stroke()})
+pair.forEach(({a,b},i)=>{
+if(!progress(i)||Math.abs(diff(b-angle))>90)return
 let x=300+300*Math.cos(a*rad)*Math.sin((b-angle)*rad),y=300-300*Math.sin(a*rad)
+if(i===winning&&elapsed>=1560){
+ const u=Math.min(1,(elapsed-1560)/380)
+ g.save();g.shadowColor='#ffcb44';g.shadowBlur=15;g.strokeStyle='#ffda6a';g.lineWidth=6
+ g.beginPath();g.arc(x,y,26+10*Math.sin(u*Math.PI),0,7);g.stroke();g.restore()
+}
 g.beginPath();g.arc(x,y,19,0,7);g.fillStyle=colors[i];g.fill();g.lineWidth=4;g.strokeStyle='white';g.stroke();g.font='bold 25px Arial';g.textAlign='center';g.fillStyle='#051831';g.fillText('AB'[i],x,y+9)})
 }
 
-earth.onpointerdown=e=>{earth.setPointerCapture(e.pointerId);drag=e.clientX}
+earth.onpointerdown=e=>{if(complete)return;earth.setPointerCapture(e.pointerId);drag=e.clientX}
 earth.onpointermove=e=>{if(drag!==null){angle-=(e.clientX-drag)*160/earth.clientWidth;goal=angle;drag=e.clientX;paint()}}
 earth.onlostpointercapture=()=>drag=null
-setInterval(()=>{if(drag===null&&Math.abs(diff(goal-angle))>.1){angle+=diff(goal-angle)*.22;paint()}},45)
-
-const notes=[["Cool and often damp", "Adele", "The Prime Meridian runs through Greenwich in London.", 8961989], ["Cold with occasional snow", "Harry Houdini", "Buda and Pest sit on opposite banks of the Danube.", 1741041], ["Cold and breezy", "Alexander Graham Bell", "Arthur’s Seat is the remains of an ancient volcano.", 514990], ["Cold with possible snow", "Lady Gaga", "Central Park has a castle called Belvedere.", 8804190], ["Mild and rainy", "Ryan Reynolds", "Stanley Park has a seawall you can cycle around.", 662248], ["Chilly and cloudy", "Claude Monet", "The Eiffel Tower grows slightly taller in summer heat.", 2138551], ["Cool with rain showers", "Ennio Morricone", "The Pantheon has an open hole in its roof called the oculus.", 2318895], ["Cold with snow showers", "Drake", "The CN Tower has a glass floor above the city.", 2794356], ["Freezing with snow", "Edvard Munch", "Oslo sends London a Christmas tree each year.", 1082575], ["Cold, dark and windy", "Björk", "Geothermal water heats homes across the city.", 118918], ["Freezing with short days", "Tove Jansson", "You can take a ferry to a sea fortress called Suomenlinna.", 658864], ["Cool and wet", "Oscar Wilde", "The River Liffey splits the city into north and south.", 1024027], ["Cool with frosty nights", "Penélope Cruz", "A statue of a bear reaching up a tree stands in Puerta del Sol.", 3255944], ["Mild with winter rain", "Giannis Antetokounmpo", "The first modern Olympic Games took place here in 1896.", 664046], ["Cool and often sunny", "Hayao Miyazaki", "A bronze statue at Shibuya station honours a dog named Hachikō.", 9733276], ["Cold and dry", "Actor Lee Min-ho", "A stream called Cheonggyecheon once lay hidden under a road.", 10349312], ["Freezing and dry", "Ai Weiwei", "The Forbidden City is surrounded by a moat.", 18960744], ["Mild days and foggy mornings", "Shah Rukh Khan", "The Red Fort gets its colour from red sandstone.", 11034555], ["Mild and mostly dry", "Naguib Mahfouz", "The Nile flows north through Cairo on its way to the Mediterranean.", 9606916], ["Warm and sunny", "Sheikh Mohammed bin Rashid", "Wooden boats called abras ferry people across Dubai Creek.", 3790000], ["Cold and overcast", "Marlene Dietrich", "A bear appears on Berlin’s flag.", 3426354], ["Cold with possible snow", "Walt Disney", "Engineers reversed the flow of the Chicago River.", 2664452], ["Snowy with very little daylight", "Lordi’s Mr Lordi", "You can cross the Arctic Circle at Santa Claus Village.", 65670], ["Cold with frosty mornings", "Franz Kafka", "The Old Town astronomical clock dates back to 1410.", 1165581], ["Warm and sunny", "Nicole Kidman", "The Opera House roof is covered in over a million tiles.", 5638830], ["Warm with passing showers", "Edmund Hillary", "Auckland sits on a volcanic field.", 1547200], ["Mild and windy", "Peter Jackson", "A bright red cable car climbs from the city to Kelburn.", 381900], ["Warm and changeable", "Kylie Minogue", "Melbourne has a free tram zone in its centre.", 5435590], ["Hot and dry", "Daniel Ricciardo", "Locals call the cooling sea breeze the Fremantle Doctor.", 2384371], ["Warm, dry and windy", "Abdullah Ibrahim", "The cloud spilling over Table Mountain is called the tablecloth.", 4772846], ["Hot and humid", "Hashim Amla", "A local dish called bunny chow serves curry in a hollowed loaf.", 3338026], ["Mild with rain showers", "Wangari Maathai", "Wild giraffes roam a national park beside the city.", 4397073], ["Warm and mostly dry", "Mario Vargas Llosa", "Lima sits in a coastal desert beside the Pacific Ocean.", 7737002], ["Warm and dry", "Pablo Neruda", "A funicular climbs San Cristóbal Hill.", 4837295], ["Hot with thunderstorms", "Jorge Luis Borges", "The colourful Caminito street is in the La Boca neighbourhood.", 2891082], ["Hot with tropical showers", "Tom Jobim", "A cable car carries passengers to the top of Sugarloaf Mountain.", 6747815], ["Warm with heavy showers", "Ayrton Senna", "The MASP art museum hangs above an open plaza.", 12400232], ["Cool with long days", "Explorer Thomas Bridges", "Ships leave here for Antarctica across the Drake Passage.", 56825], ["Mild with long days", "Errol Flynn", "A mountain called kunanyi / Mount Wellington overlooks the city.", 254930], ["Hot with thunderstorms", "Swimmer Cate Campbell", "South Bank has a sandy swimming beach beside the river.", 2780063], ["Hot, humid and stormy", "Jessica Mauboy", "The city was named after naturalist Charles Darwin.", 139902], ["Hot with monsoon rain", "Anggun", "The Thousand Islands form part of Jakarta’s administrative region.", 8540121], ["Warm with summer rain", "Kirsty Coventry", "The city was once known as Salisbury.", 1542813], ["Hot with afternoon showers", "Frankie Fredericks", "Windhoek pioneered recycling treated wastewater for drinking.", 386219], ["Hot and humid", "Eusébio", "A bright red iron house stands near the botanical gardens.", 1254837], ["Warm and rainy", "Dambisa Moyo", "The city takes its name from a local village leader.", 2212301], ["Cool with summer rain", "Jaime Escalante", "Cable cars carry commuters between La Paz and El Alto.", 2004652], ["Warm and breezy", "Luis Suárez", "The first football World Cup final was played here in 1930.", 1270737], ["Mild and rainy", "Fernando Pessoa", "The Santa Justa lift connects streets at different heights.", 517802], ["Cool and sunny", "Antoni Gaudí", "Park Güell has a winding bench covered in colourful mosaics.", 1686208], ["Chilly and damp", "Anne Frank", "Some canal houses lean forward to help hoist furniture upstairs.", 741636], ["Cool and damp", "René Magritte", "The Atomium looks like a giant iron crystal.", 1019022], ["Cold and cloudy", "Wolfgang Amadeus Mozart", "The Spanish Riding School trains Lipizzaner horses.", 1691468], ["Cold with possible snow", "Marie Curie", "A mermaid carrying a sword and shield is the city’s symbol.", 1702139], ["Cold and dark", "Alfred Nobel", "The Vasa Museum houses a ship that sank on its maiden voyage.", 1515017], ["Cold and windy", "Hans Christian Andersen", "A bronze Little Mermaid watches over the harbour.", 1153615], ["Cold and wet", "Charles Rennie Mackintosh", "The subway runs in a circle beneath the River Clyde.", 626410], ["Cool and rainy", "Shirley Bassey", "The castle grounds hide the remains of a Roman fort.", 372089], ["Cool and wet", "Emmeline Pankhurst", "A worker bee is one of the city’s symbols.", 568996], ["Cool and wet", "C. S. Lewis", "The Titanic was built here beside the River Lagan.", 348005], ["Chilly and misty", "Antonio Vivaldi", "A vaporetto is a public bus that travels on water.", 51298], ["Cool and rainy", "Orhan Pamuk", "A train tunnel under the Bosporus links Europe and Asia.", 15701602], ["Warm and dry", "Sachin Tendulkar", "Dabbawalas deliver home-cooked lunches across the city.", 12691836], ["Hot and mostly dry", "Jim Thompson", "The Thai name for Bangkok begins with Krung Thep.", 5104476], ["Hot with monsoon rain", "Joseph Schooling", "The Merlion statue has a lion’s head and a fish’s body.", 5638700], ["Warm and humid", "José Rizal", "Intramuros means inside the walls.", 1600000], ["Cool and cloudy", "Hồ Chí Minh", "Water puppeteers perform behind a screen in a pool.", 8053663], ["Mild and dry", "Bruce Lee", "Double-decker trams are nicknamed ding dings.", 7396076], ["Chilly and dry", "Naomi Osaka", "Takoyaki are round snacks filled with pieces of octopus.", 2753862], ["Cold and mostly dry", "Haruki Murakami", "Thousands of red torii gates line paths at Fushimi Inari.", 1463723], ["Cold with possible snow", "Benjamin Franklin", "A red trail on the pavement links historic sites.", 653833], ["Cool and rainy", "Jimi Hendrix", "The Space Needle was built for the 1962 World’s Fair.", 780995], ["Cool with rain", "Maya Angelou", "Underground cables pull the city’s famous cable cars.", 827526], ["Mild with cool nights", "Billie Eilish", "The Hollywood sign originally read Hollywoodland.", 3820914], ["Warm and mostly dry", "Gloria Estefan", "Wynwood is famous for enormous outdoor murals.", 487014], ["Mild and changeable", "Louis Armstrong", "The city sits on a bend of the Mississippi River.", 362701], ["Freezing and snowy", "Leonard Cohen", "An underground network links shops, offices and train stations.", 1762949], ["Freezing and snowy", "Margaret Atwood", "Part of the Rideau Canal becomes a skating rink when ice allows.", 1017449], ["Dry with cool nights", "Frida Kahlo", "Colourful boats travel along the canals of Xochimilco.", 12294193], ["Warm and breezy", "Celia Cruz", "The Malecón is a long promenade beside the sea.", 2163824], ["Mild with cool nights", "Fernando Botero", "On Sundays many streets open to cyclists and walkers.", 7674366], ["Hot and mostly dry", "Kwame Nkrumah", "Jamestown has a red-and-white lighthouse.", 1963264], ["Hot and humid", "Fela Kuti", "The Third Mainland Bridge crosses Lagos Lagoon.", 15388000], ["Warm and dry", "Youssou N’Dour", "The city occupies the tip of the Cape Verde Peninsula.", 2646503], ["Warm and breezy", "Ernest Rutherford", "People go punting through the city on the Avon River.", 419200], ["Mild and changeable", "Janet Frame", "Baldwin Street is famous for its spectacular slope.", 132800], ["Mild with long days", "AJ Hackett", "The nearby Kawarau Bridge is a famous bungy jumping spot.", 10442], ["Hot and dry", "Sia", "A ring of parklands surrounds the city centre.", 1469163], ["Warm with cool nights", "Walter Burley Griffin", "A lake takes its name from the designer of the capital.", 367752], ["Hot with tropical rain", "Cyclist Adam Hansen", "Boats head out from here to the Great Barrier Reef.", 153075], ["Warm and humid", "Margot Robbie", "One of its suburbs is called Surfers Paradise.", 640778], ["Very hot and dry", "Albert Namatjira", "A boat race takes place on the usually dry Todd River.", 25912], ["Hot with heavy showers", "Waisale Serevi", "Fiji’s capital is on the island of Viti Levu.", 77366], ["Hot and humid", "Michael Somare", "The national parliament’s design draws on traditional meeting houses.", 283733], ["Hot and rainy", "I Gusti Ngurah Rai", "A monument in Renon looks like a ceremonial bell.", 670210], ["Hot and rainy", "Sukarno", "A shark and a crocodile appear on the city’s emblem.", 3018022], ["Warm with thunderstorms", "Sukarno", "The city hosted the Asian-African Conference in 1955.", 2528163], ["Warm with thunderstorms", "Nelson Mandela", "A gold rush helped the city grow.", 9418183], ["Hot with thunderstorms", "Elon Musk", "Jacaranda flowers turn streets purple in spring.", 2112693], ["Warm and windy", "Siya Kolisi", "This city on Algoa Bay was once called Port Elizabeth.", 1050078], ["Hot with summer rain", "J. R. R. Tolkien", "Its nickname is the City of Roses.", 556637], ["Hot with showers", "Alexander McCall Smith", "The No. 1 Ladies’ Detective Agency stories are set here.", 246325], ["Hot with thunderstorms", "David Livingstone", "Spray rising from the nearby waterfall can look like smoke.", 35215], ["Hot and humid", "Julius Nyerere", "Ferries cross from the harbour to Zanzibar.", 5383728], ["Warm with rain", "Julius Nyerere", "The surrounding region grows grapes for wine.", 765179], ["Mild with rain", "Paul Kagame", "A monthly community work day is called Umuganda.", 1132686], ["Warm and rainy", "Queen Ranavalona I", "The Rova royal complex stands high above the city.", 1349501], ["Hot and humid", "Musician Kaya", "A horse-racing track called Champ de Mars sits near the centre.", 155226], ["Hot and humid", "Agostinho Neto", "A long, narrow strip of land shelters the bay.", 2776168], ["Hot with thunderstorms", "Franco Luambo", "You can see another national capital, Brazzaville, across the river.", 16000000], ["Mild with showers", "Oswaldo Guayasamín", "The equator passes just north of the city.", 2781641], ["Hot and humid", "José Joaquín de Olmedo", "Iguanas roam freely around Parque Seminario.", 2723665], ["Cool with summer rain", "Pachacuti", "A famous Inca stone has twelve angles.", 428450], ["Mild with sunny mornings", "Mario Vargas Llosa", "Many buildings use pale volcanic stone called sillar.", 1195700], ["Hot and humid", "Agustín Barrios", "The city overlooks a bend in the Paraguay River.", 1482200], ["Hot with thunderstorms", "Rodrigo Bueno", "Its university was founded in 1613.", 2106734], ["Hot and sunny", "Lionel Messi", "Argentina’s flag was first raised here beside the Paraná River.", 948312], ["Hot and dry", "José de San Martín", "Small channels called acequias water trees along the streets.", 114893], ["Warm and rainy", "Oscar Niemeyer", "From above, the central street plan resembles an aeroplane.", 2207718], ["Hot and humid", "Jorge Amado", "The Lacerda Elevator links the upper and lower city.", 2711840]]
+const notes=[["Cool and often damp", "Adele", "The Prime Meridian runs through Greenwich in London.", 8961989], ["Cold with occasional snow", "Harry Houdini", "Buda and Pest sit on opposite banks of the Danube.", 1741041], ["Cold and breezy", "Alexander Graham Bell", "Arthur’s Seat is the remains of an ancient volcano.", 514990], ["Cold with possible snow", "Lady Gaga", "Central Park has a castle called Belvedere.", 8804190], ["Mild and rainy", "Ryan Reynolds", "Stanley Park has a seawall you can cycle around.", 662248], ["Chilly and cloudy", "Claude Monet", "The Eiffel Tower grows slightly taller in summer heat.", 2138551], ["Cool with rain showers", "Ennio Morricone", "The Pantheon has an open hole in its roof called the oculus.", 2318895], ["Cold with snow showers", "Drake", "The CN Tower has a glass floor above the city.", 2794356], ["Freezing with snow", "Edvard Munch", "Oslo sends London a Christmas tree each year.", 1082575], ["Cold, dark and windy", "Björk", "Geothermal water heats homes across the city.", 118918], ["Freezing with short days", "Tove Jansson", "You can take a ferry to a sea fortress called Suomenlinna.", 658864], ["Cool and wet", "Oscar Wilde", "The River Liffey splits the city into north and south.", 1024027], ["Cool with frosty nights", "Penélope Cruz", "A statue of a bear reaching up a tree stands in Puerta del Sol.", 3255944], ["Mild with winter rain", "Giannis Antetokounmpo", "The first modern Olympic Games took place here in 1896.", 664046], ["Cool and often sunny", "Hayao Miyazaki", "A bronze statue at Shibuya station honours a dog named Hachikō.", 9733276], ["Cold and dry", "Actor Lee Min-ho", "A stream called Cheonggyecheon once lay hidden under a road.", 10349312], ["Freezing and dry", "Ai Weiwei", "The Forbidden City is surrounded by a moat.", 18960744], ["Mild days and foggy mornings", "Shah Rukh Khan", "The Red Fort gets its colour from red sandstone.", 11034555], ["Mild and mostly dry", "Naguib Mahfouz", "The Nile flows north through Cairo on its way to the Mediterranean.", 9606916], ["Warm and sunny", "Sheikh Mohammed bin Rashid", "Wooden boats called abras ferry people across Dubai Creek.", 3790000], ["Cold and overcast", "Marlene Dietrich", "A bear appears on Berlin’s flag.", 3426354], ["Cold with possible snow", "Walt Disney", "Engineers reversed the flow of the Chicago River.", 2664452], ["Snowy with very little daylight", "Lordi’s Mr Lordi", "You can cross the Arctic Circle at Santa Claus Village.", 65670], ["Cold with frosty mornings", "Franz Kafka", "The Old Town astronomical clock dates back to 1410.", 1165581], ["Warm and sunny", "Nicole Kidman", "The Opera House roof is covered in over a million tiles.", 5638830], ["Warm with passing showers", "Edmund Hillary", "Auckland sits on a volcanic field.", 1547200], ["Mild and windy", "Peter Jackson", "A bright red cable car climbs from the city to Kelburn.", 381900], ["Warm and changeable", "Kylie Minogue", "Melbourne has a free tram zone in its centre.", 5435590], ["Hot and dry", "Daniel Ricciardo", "Locals call the cooling sea breeze the Fremantle Doctor.", 2384371], ["Warm, dry and windy", "Abdullah Ibrahim", "The cloud spilling over Table Mountain is called the tablecloth.", 4772846], ["Hot and humid", "Hashim Amla", "A local dish called bunny chow serves curry in a hollowed loaf.", 3338026], ["Mild with rain showers", "Wangari Maathai", "Wild giraffes roam a national park beside the city.", 4397073], ["Warm and mostly dry", "Mario Vargas Llosa", "Lima sits in a coastal desert beside the Pacific Ocean.", 7737002], ["Warm and dry", "Pablo Neruda", "A funicular climbs San Cristóbal Hill.", 4837295], ["Hot with thunderstorms", "Jorge Luis Borges", "The colourful Caminito street is in the La Boca neighbourhood.", 2891082], ["Hot with tropical showers", "Tom Jobim", "A cable car carries passengers to the top of Sugarloaf Mountain.", 6747815], ["Warm with heavy showers", "Ayrton Senna", "The MASP art museum hangs above an open plaza.", 12400232], ["Cool with long days", "Explorer Thomas Bridges", "Ships leave here for Antarctica across the Drake Passage.", 56825], ["Mild with long days", "Errol Flynn", "A mountain called kunanyi / Mount Wellington overlooks the city.", 254930], ["Hot with thunderstorms", "Swimmer Cate Campbell", "South Bank has a sandy swimming beach beside the river.", 2780063], ["Hot, humid and stormy", "Jessica Mauboy", "The city was named after naturalist Charles Darwin.", 139902], ["Hot with monsoon rain", "Anggun", "The Thousand Islands form part of Jakarta’s administrative region.", 8540121], ["Warm with summer rain", "Kirsty Coventry", "The city was once known as Salisbury.", 1542813], ["Hot with afternoon showers", "Frankie Fredericks", "Windhoek pioneered recycling treated wastewater for drinking.", 386219], ["Hot and humid", "Eusébio", "A bright red iron house stands near the botanical gardens.", 1254837], ["Warm and rainy", "Dambisa Moyo", "The city takes its name from a local village leader.", 2212301], ["Cool with summer rain", "Jaime Escalante", "Cable cars carry commuters between La Paz and El Alto.", 2004652], ["Warm and breezy", "Luis Suárez", "The first football World Cup final was played here in 1930.", 1270737], ["Mild and rainy", "Fernando Pessoa", "The Santa Justa lift connects streets at different heights.", 517802], ["Cool and sunny", "Antoni Gaudí", "Park Güell has a winding bench covered in colourful mosaics.", 1686208], ["Chilly and damp", "Anne Frank", "Some canal houses lean forward to help hoist furniture upstairs.", 741636], ["Cool and damp", "René Magritte", "The Atomium looks like a giant iron crystal.", 1019022], ["Cold and cloudy", "Wolfgang Amadeus Mozart", "The Spanish Riding School trains Lipizzaner horses.", 1691468], ["Cold with possible snow", "Marie Curie", "A mermaid carrying a sword and shield is the city’s symbol.", 1702139], ["Cold and dark", "Alfred Nobel", "The Vasa Museum houses a ship that sank on its maiden voyage.", 1515017], ["Cold and windy", "Hans Christian Andersen", "A bronze Little Mermaid watches over the harbour.", 1153615], ["Cold and wet", "Charles Rennie Mackintosh", "The subway runs in a circle beneath the River Clyde.", 626410], ["Cool and rainy", "Shirley Bassey", "The castle grounds hide the remains of a Roman fort.", 372089], ["Cool and wet", "Emmeline Pankhurst", "A worker bee is one of the city’s symbols.", 568996], ["Cool and wet", "C. S. Lewis", "The Titanic was built here beside the River Lagan.", 348005], ["Chilly and misty", "Antonio Vivaldi", "A vaporetto is a public bus that travels on water.", 51298], ["Cool and rainy", "Orhan Pamuk", "A train tunnel under the Bosporus links Europe and Asia.", 15701602], ["Warm and dry", "Sachin Tendulkar", "Dabbawalas deliver home-cooked lunches across the city.", 12691836], ["Hot and mostly dry", "Jim Thompson", "The Thai name for Bangkok begins with Krung Thep.", 5104476], ["Hot with monsoon rain", "Joseph Schooling", "The Merlion statue has a lion’s head and a fish’s body.", 5638700], ["Warm and humid", "José Rizal", "Intramuros means inside the walls.", 1600000], ["Cool and cloudy", "Hồ Chí Minh", "Water puppeteers perform behind a screen in a pool.", 8053663], ["Mild and dry", "Bruce Lee", "Double-decker trams are nicknamed ding dings.", 7396076], ["Chilly and dry", "Naomi Osaka", "Takoyaki are round snacks filled with pieces of octopus.", 2753862], ["Cold and mostly dry", "Haruki Murakami", "Thousands of red torii gates line paths at Fushimi Inari.", 1463723], ["Cold with possible snow", "Benjamin Franklin", "A red trail on the pavement links historic sites.", 653833], ["Cool and rainy", "Jimi Hendrix", "The Space Needle was built for the 1962 World’s Fair.", 780995], ["Cool with rain", "Maya Angelou", "Underground cables pull the city’s famous cable cars.", 827526], ["Mild with cool nights", "Billie Eilish", "The Hollywood sign originally read Hollywoodland.", 3820914], ["Warm and mostly dry", "Gloria Estefan", "Wynwood is famous for enormous outdoor murals.", 487014], ["Mild and changeable", "Louis Armstrong", "The city sits on a bend of the Mississippi River.", 362701], ["Freezing and snowy", "Leonard Cohen", "An underground network links shops, offices and train stations.", 1762949], ["Freezing and snowy", "Margaret Atwood", "Part of the Rideau Canal becomes a skating rink when ice allows.", 1017449], ["Dry with cool nights", "Frida Kahlo", "Colourful boats travel along the canals of Xochimilco.", 12294193], ["Warm and breezy", "Celia Cruz", "The Malecón is a long promenade beside the sea.", 2163824], ["Mild with cool nights", "Fernando Botero", "On Sundays many streets open to cyclists and walkers.", 7674366], ["Hot and mostly dry", "Kwame Nkrumah", "Jamestown has a red-and-white lighthouse.", 1963264], ["Hot and humid", "Fela Kuti", "The Third Mainland Bridge crosses Lagos Lagoon.", 15388000], ["Warm and dry", "Youssou N’Dour", "The city occupies the tip of the Cape Verde Peninsula.", 2646503], ["Warm and breezy", "Ernest Rutherford", "People go punting through the city on the Avon River.", 419200], ["Mild and changeable", "Janet Frame", "Baldwin Street is famous for its spectacular slope.", 132800], ["Mild with long days", "AJ Hackett", "The nearby Kawarau Bridge is a famous bungy jumping spot.", 10442], ["Hot and dry", "Sia", "A ring of parklands surrounds the city centre.", 1469163], ["Warm with cool nights", "Walter Burley Griffin", "A lake takes its name from the designer of the capital.", 367752], ["Hot with tropical rain", "Cyclist Adam Hansen", "Boats head out from here to the Great Barrier Reef.", 153075], ["Warm and humid", "Margot Robbie", "One of its suburbs is called Surfers Paradise.", 640778], ["Very hot and dry", "Albert Namatjira", "A boat race takes place on the usually dry Todd River.", 25912], ["Hot with heavy showers", "Waisale Serevi", "Fiji’s capital is on the island of Viti Levu.", 77366], ["Hot and humid", "Michael Somare", "The national parliament’s design draws on traditional meeting houses.", 283733], ["Hot and rainy", "I Gusti Ngurah Rai", "A monument in Renon looks like a ceremonial bell.", 670210], ["Hot and rainy", "Sukarno", "A shark and a crocodile appear on the city’s emblem.", 3018022], ["Warm with thunderstorms", "Sukarno", "The city hosted the Asian-African Conference in 1955.", 2528163], ["Warm with thunderstorms", "Nelson Mandela", "A gold rush helped the city grow.", 9418183], ["Hot with thunderstorms", "Elon Musk", "Jacaranda flowers turn streets purple in spring.", 2112693], ["Warm and windy", "Siya Kolisi", "This city on Algoa Bay was once called Port Elizabeth.", 1050078], ["Hot with summer rain", "J. R. R. Tolkien", "Its nickname is the City of Roses.", 556637], ["Hot with showers", "Alexander McCall Smith", "The No. 1 Ladies’ Detective Agency stories are set here.", 246325], ["Hot with thunderstorms", "David Livingstone", "Spray rising from the nearby waterfall can look like smoke.", 35215], ["Hot and humid", "Julius Nyerere", "Ferries cross from the harbour to Zanzibar.", 5383728], ["Warm with rain", "Julius Nyerere", "The surrounding region grows grapes for wine.", 765179], ["Mild with rain", "Paul Kagame", "A monthly community work day is called Umuganda.", 1132686], ["Warm and rainy", "Queen Ranavalona I", "The Rova royal complex stands high above the city.", 1349501], ["Hot and humid", "Musician Kaya", "A horse-racing track called Champ de Mars sits near the centre.", 155226], ["Hot and humid", "Agostinho Neto", "A long, narrow strip of land shelters the bay.", 2776168], ["Hot with thunderstorms", "Franco Luambo", "You can see another national capital, Brazzaville, across the river.", 16000000], ["Mild with showers", "Oswaldo Guayasamín", "The equator passes just north of the city.", 2781641], ["Hot and humid", "José Joaquín de Olmedo", "Iguanas roam freely around Parque Seminario.", 2723665], ["Cool with summer rain", "Pachacuti", "Look for a stone with twelve angles on Hatun Rumiyoc Street. Inca builders fitted it into the wall without mortar.", 428450], ["Mild with sunny mornings", "Mario Vargas Llosa", "Many buildings use pale volcanic stone called sillar.", 1195700], ["Hot and humid", "Agustín Barrios", "The city overlooks a bend in the Paraguay River.", 1482200], ["Hot with thunderstorms", "Rodrigo Bueno", "Its university was founded in 1613.", 2106734], ["Hot and sunny", "Lionel Messi", "Argentina’s flag was first raised here beside the Paraná River.", 948312], ["Hot and dry", "José de San Martín", "Small channels called acequias water trees along the streets.", 114893], ["Warm and rainy", "Oscar Niemeyer", "From above, the central street plan resembles an aeroplane.", 2207718], ["Hot and humid", "Jorge Amado", "The Lacerda Elevator links the upper and lower city.", 2711840]]
 let count=1,players,turn,answers,deadline,timer,timed,phase,action,sdk=false,activeCity,view,serial=0
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const rulesText=['Which city is further north?','Which city is further south?','Which city is farther from the equator?']
@@ -305,9 +397,9 @@ function plan(){
  throw Error('Insufficient eligible pairs')
 }
 function home(){
- clearInterval(timer);phase='home';serial++;shown=false;n=0
+ clearInterval(timer);phase='home';clock.hidden=true;serial++;shown=false;n=0
  setup.hidden=brand.hidden=ornament.hidden=false;play.hidden=bar.hidden=reveal.hidden=true
- if(view)view.container=null
+ 
  draw();solo.focus();window.scrollTo(0,0)
 }
 setup.onsubmit=e=>{
@@ -346,7 +438,7 @@ function ask(){
  if(timed){deadline=performance.now()+60000;let last=61
  const tick=()=>{let left=Math.max(0,Math.ceil((deadline-performance.now())/1000))
  if(left===last)return
- last=left;counter.textContent=left+' s';meter.value=left
+ last=left;counter.textContent=left;clock.style.setProperty('--part',left/60*100+'%');clock.style.setProperty('--tone',left<=10?'#ff947e':'#ffdb81');meter.value=left
  if([30,10,5].includes(left))message.textContent=left+' seconds left'
  if(!left)answer(-1)}
  tick();timer=setInterval(tick,100)}
@@ -360,21 +452,49 @@ function answer(i){
  answers.push({i,bonus:i===win?100+10*left:0})
  if(++turn<count){pass();return}
  answers.forEach(({bonus},j)=>{players[j].score+=bonus;if(bonus)players[j].hits++})
- shown=true;centre=pair[0].b+diff(pair[1].b-pair[0].b)/2;draw()
+ shown=true;centre=pair[0].b+diff(pair[1].b-pair[0].b)/2
+ const previousScore=score.textContent
+ screen('Finding the cities…','A · '+pair[0].name+'     B · '+pair[1].name,'Skip reveal →',()=>complete?.())
+ score.textContent=previousScore
+ unveil(win,()=>showResult(win))
+}
+function showResult(win){
+ earth.setAttribute("aria-label",pair[win].name+" wins. "+pair.map(c=>c.name+" "+fmt(c)).join(", "))
  let km=Math.round(111*Math.abs(Math.abs(pair[0].a)-Math.abs(pair[1].a)))
- screen(pair[win].name+' wins by about '+km.toLocaleString('en-GB')+' km',n<5?'Further north':n<10?'Further south':'Farther from the equator',n===14?'See results →':n%5===4?'Next round →':'Next question →',()=>{if(n===14)finish();else{n++;ready()}})
+ screen(pair[win].name+' · ≈ '+km.toLocaleString('en-GB')+' km '+(n<5?'further north':n<10?'further south':'farther from the equator'),'',n===14?'See results →':n%5===4?'Next round →':'Next question →',()=>{if(n===14)finish();else{n++;ready()}})
  answers.forEach(({i,bonus},j)=>{let p=document.createElement('p');p.textContent=players[j].name+' · '+(i<0?'Time’s up':(i===win?'Correct':'Missed')+' · '+pair[i].name)+' · +'+bonus;detail.append(p)})
  reveal.hidden=false;switches.replaceChildren()
- pair.forEach((c,i)=>{let b=document.createElement('button');b.innerHTML='AB'[i]+' · '+c.name+'<br>'+fmt(c);b.onclick=()=>info(i);switches.append(b)})
+ pair.forEach((c,i)=>{let b=document.createElement('button');b.innerHTML='<span style="display:inline-block;background:'+colors[i]+';color:#051831;border-radius:50%;width:24px;line-height:24px">'+ 'AB'[i]+'</span> '+c.name+'<br>'+fmt(c);if(i===win)b.innerHTML+=' ★';b.onclick=()=>info(i);switches.append(b)})
  info(win)
+}
+const bios=["Born in Tottenham, the singer named several albums after her age when she wrote them.", "Born Erik Weisz in Budapest, he became famous for escaping from locked handcuffs and water tanks.", "The Edinburgh-born inventor helped develop the telephone and taught deaf students.", "The New York singer and actor co-wrote Shallow for A Star Is Born.", "The Vancouver-born actor also co-owns Wales’s Wrexham football club.", "The Paris-born painter gave Impressionism its name through his painting Impression, Sunrise.", "The Roman composer used whistles and electric guitars to give Western films a distinctive sound.", "Before releasing hit records, the Toronto rapper acted in the TV series Degrassi.", "A walk overlooking Oslo’s fjord inspired the artist’s best-known painting, The Scream.", "The Reykjavík singer combined music, science and interactive apps on her album Biophilia.", "The Helsinki-born author and illustrator invented the Moomins, a family of gentle trolls.", "The Dublin writer created the comedy The Importance of Being Earnest.", "Raised near Madrid, she won an Oscar for her role in Vicky Cristina Barcelona.", "The basketball player grew up in Athens and led Milwaukee to the 2021 NBA championship.", "The Tokyo-born animator directed Spirited Away, which won an Academy Award.", "The Seoul-born actor became an international star through the series Boys Over Flowers.", "The Beijing artist helped design the Bird’s Nest stadium for the 2008 Olympics.", "The actor grew up in Delhi and became one of Hindi cinema’s best-known stars.", "The Cairo novelist was the first Arabic-language writer to win the Nobel Prize in Literature.", "Dubai’s ruler is also a poet who writes in the traditional Nabati style.", "The Berlin-born singer and actor became famous in the film The Blue Angel.", "Born in Chicago, the animator helped make Snow White into a pioneering feature-length cartoon.", "The Rovaniemi musician designed monster costumes for his band, which won Eurovision in 2006.", "The Prague writer imagined a man waking up transformed into an insect in The Metamorphosis.", "Raised in Sydney, she won an Oscar for playing writer Virginia Woolf.", "The Auckland-born climber and Tenzing Norgay made the first confirmed ascent of Everest.", "The filmmaker grew up near Wellington and brought The Lord of the Rings to the screen.", "The Melbourne singer played Charlene in Neighbours before topping the pop charts.", "The Perth racing driver celebrated Formula One victories by drinking from his shoe.", "Born in Cape Town, the jazz pianist recorded Mannenberg, an anthem of the anti-apartheid movement.", "The Durban cricketer scored South Africa’s first triple century in Test cricket.", "She founded the Green Belt Movement in Kenya and won the Nobel Peace Prize for her environmental work.", "The novelist set The Time of the Hero in a military school in Lima.", "The poet’s Santiago home, La Chascona, is now a museum.", "The Buenos Aires writer imagined a library containing every possible book.", "The Rio composer helped create bossa nova and co-wrote The Girl from Ipanema.", "The São Paulo racing driver won three Formula One world championships.", "The missionary lived in Ushuaia and compiled a dictionary of the Yaghan language.", "The Hobart-born actor became famous playing Robin Hood on screen.", "The Brisbane-trained swimmer won Olympic relay gold for Australia at three different Games.", "The Darwin singer represented Australia at Eurovision in 2018.", "The Jakarta-born singer recorded Snow on the Sahara in English and French.", "The Harare swimmer won seven Olympic medals for Zimbabwe.", "The Windhoek sprinter won Namibia’s first Olympic medal in 1992.", "Born here when the city was called Lourenço Marques, he was top scorer at the 1966 football World Cup.", "The Lusaka-born economist wrote Dead Aid, a book about development in Africa.", "Born in La Paz, he taught advanced maths to students in East Los Angeles and inspired the film Stand and Deliver.", "The Uruguayan striker began his professional career with Nacional in Montevideo.", "The Lisbon poet invented several writers, each with a different life story and writing style.", "The architect designed Barcelona’s Sagrada Família and the mosaic-covered Park Güell.", "She wrote her diary while hiding from Nazi persecution in a secret annexe in Amsterdam.", "The Belgian painter lived in Brussels and painted a man whose face is hidden by a green apple.", "The composer wrote The Marriage of Figaro while living in Vienna.", "Born in Warsaw, she named the element polonium after Poland and won Nobels in two sciences.", "The Stockholm inventor left much of his fortune to fund the Nobel Prizes.", "The author moved to Copenhagen at 14 and later wrote The Little Mermaid.", "The Glasgow architect designed buildings, furniture and even the cutlery for tea rooms.", "The Cardiff singer recorded the theme songs for three James Bond films.", "The Manchester campaigner helped lead the fight for women’s right to vote in Britain.", "The Belfast-born writer created Narnia, a world reached through a wardrobe.", "The Venetian composer used violins to imitate birds and thunderstorms in The Four Seasons.", "The novelist wrote a memoir about growing up in Istanbul and won the Nobel Prize in Literature.", "The Mumbai batter scored 100 centuries in international cricket.", "The entrepreneur helped bring Thai silk to a worldwide audience. His Bangkok home is now a museum.", "The Singapore swimmer beat Michael Phelps in the 100 m butterfly to win his country’s first Olympic gold.", "The novelist challenged Spanish colonial rule. Manila’s Rizal Park honours his memory.", "The Vietnamese leader read a declaration of independence in Hanoi in 1945.", "He grew up in Hong Kong and developed a martial arts philosophy called Jeet Kune Do.", "Born in Osaka, the tennis player won four Grand Slam singles titles by age 23.", "The Kyoto-born novelist once ran a jazz bar and later wrote Norwegian Wood.", "The Boston-born printer and inventor helped develop the lightning rod.", "The Seattle musician changed how guitarists used distortion and feedback.", "In San Francisco the future poet worked as a teenage streetcar conductor.", "The Los Angeles singer recorded early hits at home with her brother Finneas.", "She grew up in Miami and helped bring Cuban rhythms to pop music with Miami Sound Machine.", "The New Orleans trumpeter made improvised solos a central part of jazz.", "The Montreal poet and singer wrote Hallelujah, later recorded by hundreds of artists.", "The Ottawa-born author has won the Booker Prize twice.", "The painter made many self-portraits. Her Blue House in Mexico City is now a museum.", "The Havana-born singer became known as the Queen of Salsa.", "The Colombian artist donated works to create a museum in Bogotá, known for figures with exaggerated proportions.", "He declared Ghana’s independence in Accra in 1957 and became its first president.", "The musician blended jazz, funk and West African rhythms into Afrobeat in Lagos.", "The Dakar singer brought Senegal’s mbalax music to an international audience.", "The physicist studied in Christchurch and later showed that atoms have a tiny, dense nucleus.", "The Dunedin-born novelist told her life story in three volumes, filmed as An Angel at My Table.", "He helped open a pioneering commercial bungy jump near Queenstown in 1988.", "The Adelaide singer wrote hits for other artists, including Diamonds for Rihanna.", "The architect won the competition to design Australia’s capital with drawings by Marion Mahony Griffin.", "The Cairns-born rider finished 20 consecutive Grand Tours, cycling’s three major stage races.", "The actor grew up on the Gold Coast and both produced and starred in Barbie.", "The Arrernte artist painted the ranges around Alice Springs in luminous watercolours.", "Born in Suva, he captained Fiji to two Rugby World Cup Sevens titles.", "He led Papua New Guinea to independence in 1975 and became its first prime minister.", "The Balinese independence fighter gave his name to the airport serving Denpasar.", "Born in Surabaya, he became Indonesia’s first president.", "Indonesia’s first president studied engineering in Bandung and later addressed the 1955 conference here.", "He and Oliver Tambo opened a pioneering Black law firm in Johannesburg during apartheid.", "Born in Pretoria, the entrepreneur founded the rocket company SpaceX.", "Raised in nearby Zwide, he captained South Africa to Rugby World Cup victories in 2019 and 2023.", "The author of The Hobbit was born in Bloemfontein and invented languages for Middle-earth.", "His detective stories follow Precious Ramotswe as she solves mysteries in Gaborone.", "In 1855 the Scottish explorer gave the falls their English name. They were already known locally as Mosi-oa-Tunya.", "He taught near Dar es Salaam before becoming Tanzania’s first president.", "He championed moving Tanzania’s capital inland to Dodoma in the 1970s.", "He led the Rwandan Patriotic Front, which took Kigali in 1994, and later became president.", "She ruled Madagascar from Antananarivo for more than three decades in the 1800s.", "Born in Port Louis, the singer blended Mauritian séga and reggae into a style called seggae.", "The physician and poet became Angola’s first president when independence was declared in Luanda.", "His band OK Jazz helped make Kinshasa a centre of Congolese rumba.", "The Quito painter used expressive faces and hands to tell stories of struggle across Latin America.", "The poet helped lead Guayaquil’s independence movement in 1820.", "The Inca ruler reshaped Cusco as an imperial capital in the 1400s and expanded the empire across the Andes.", "The Arequipa-born novelist won the Nobel Prize in Literature in 2010.", "The Paraguayan classical guitarist studied in Asunción and composed La Catedral.", "Born in Córdoba, the singer brought the city’s lively cuarteto music to national audiences.", "The Rosario footballer played for Newell’s Old Boys as a child and captained Argentina to the 2022 World Cup.", "He organised an army in Mendoza and led it across the Andes to help liberate Chile.", "The architect designed the capital’s cathedral with soaring curved concrete columns.", "He set many of his novels in Salvador, including Dona Flor and Her Two Husbands."]
+const weatherCache=new Map()
+async function conditions(c,slot){
+ try{
+ const url='https://api.open-meteo.com/v1/forecast?latitude='+c.a+'&longitude='+c.b+'&current=temperature_2m,weather_code&timezone=auto'
+ let item=weatherCache.get(c.name)
+ if(!item||Date.now()-item.at>600000){
+ const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),7500)
+ try{
+ const res=await fetch(url,{signal:ctl.signal})
+ if(!res.ok)throw Error()
+ const {current}=await res.json()
+ if(!Number.isFinite(current.temperature_2m)||!Number.isFinite(current.weather_code)||!current.time)throw Error()
+ item={...current,at:Date.now()};weatherCache.set(c.name,item)
+ }finally{clearTimeout(timeout)}
+ }
+ const k=item.weather_code
+ const desc=k===0?'Clear':k===1?'Mostly clear':k===2?'Partly cloudy':k===3?'Overcast':k<50?'Fog':k<60?'Drizzle':k<70?'Rain':k<80?'Snow':k<83?'Showers':k<90?'Snow showers':'Thunderstorms'
+ slot.innerHTML='<small>Weather · '+item.time.slice(11,16).replace(/[^0-9:]/g,'')+' local</small>'+Math.round(item.temperature_2m)+'°C · '+desc
+ }catch{slot.innerHTML='<small>Typical December</small>'+notes[cities.indexOf(c)][0]}
 }
 function info(i){
  Array.from(switches.children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
- let c=pair[i];activeCity=c
- let [weather,person,fact,pop]=notes[cities.indexOf(c)]
- card.innerHTML='<h2>'+c.name+' · '+c.country+'</h2><p>'+fact+'</p><p>❄ December · '+weather+'</p><p>Population · About '+(Math.round(pop/1000)*1000).toLocaleString('en-GB')+'</p><p>Local connection · '+person+'</p>'
- osmlink.href='https://www.openstreetmap.org/#map=15/'+c.a+'/'+c.b
- zoomCity(c)
+ const c=pair[i],idx=cities.indexOf(c)
+ const [weather,person,fact,pop]=notes[idx]
+ const cityURL='https://www.arcgis.com/home/webscene/viewer.html?center='+c.b+','+c.a+'&level=15'
+ card.innerHTML='<h2>'+c.name+' · '+c.country+'</h2><p>'+fact+'</p><div class="stats"><span><small>Population ≈</small>'+Math.round(pop/1000).toLocaleString('en-GB')+',000</span><span role=status>Checking weather…</span></div><p><strong>'+person+'</strong> · '+bios[idx]+'</p><a href="#city-'+idx+'" target="_blank" rel="noopener">Explore '+c.name+' in 3D ↗</a>'
+ conditions(c,card.querySelector('[role=status]'))
 }
 function zoomCity(c){
  const id=++serial
@@ -400,5 +520,11 @@ function finish(){
  screen(!b?'Merry Christmas, '+a.name+'!':a.score===b.score?'A Christmas draw!':(a.score>b.score?a:b).name+' wins!',players.map(p=>p.name+' · '+p.hits+' of 15 correct').join(' • '),'Play again →',home)
  progressText.textContent='Final scores'
 }
-draw()
+const cityIndex=Number(location.hash.slice(6)),cityMode=/^#city-\d+$/.test(location.hash)&&!!cities[cityIndex]
+if(cityMode){
+ const c=cities[cityIndex]
+ document.title=c.name+' in 3D · Latitude'
+ document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="https://js.arcgis.com/4.32/esri/themes/dark/main.css">')
+ document.querySelector('main').innerHTML='<h1 style="grid-column:1/-1">'+c.name+'</h1><div id="cityView" style="width:100%;grid-column:1/-1;height:70svh"></div><p id="mapStatus" role="status">Loading 3D streets…</p><a href="https://www.openstreetmap.org/#map=15/'+c.a+'/'+c.b+'">Street map · © OpenStreetMap contributors ↗</a>'
+}else draw()
 </script><script async src="https://js.arcgis.com/4.32/" onload="init()" onerror="failed()"></script></html>
