@@ -1,4 +1,4 @@
-// Globe model 1.2: a true 3D Earth with latitude rings, pins and a sleigh.
+// Globe model 1.3: a true 3D Earth with latitude rings, pins and a sleigh.
 import * as T from './vendor/three.js'
 import land from './land.js'
 const R=Math.PI/180, TILES='https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer'
@@ -206,6 +206,8 @@ export function createGlobe(canvas,labelBox,{onCredit,avoid,onClose=()=>{}}){
   canvas.addEventListener('keydown',e=>{const k={ArrowLeft:()=>turn(-8,0),ArrowRight:()=>turn(8,0),ArrowUp:()=>turn(0,8),ArrowDown:()=>turn(0,-8),'+':()=>zoom(.8),'=':()=>zoom(.8),'-':()=>zoom(1.25)}[e.key];if(k){k();e.preventDefault()}})
   requestAnimationFrame(tick)
   return {reveal,skip,zoom,turn,
+    // Opening: spin in from deep space to the resting view
+    intro(ms){stop();if(!motion)return;Object.assign(view,{lat:55,lon:-210,d:15});from={...view};to={lat:22,lon:0,d:HOME};moveT=0;moveD=ms;moved=()=>{}},
     toggleClose,recentre(){go(isClose?close:marks?frame(marks[0].c,marks[1].c):{lat:22,lon:view.lon,d:HOME},600)},
     idle(south){token={};clear();spin=true;go({lat:south?-22:22,lon:view.lon,d:HOME},700)},
     setMotion(on){motion=on;if(!on){skip();santa.visible=false}else if(sleigh)santa.visible=true}}
