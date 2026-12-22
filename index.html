@@ -190,6 +190,17 @@ main:has(#play:not([hidden])) #play{padding:10px;gap:7px}
  #play .points{padding:5px}
  #play #card{margin-top:8px}
 }
+
+/* Give the globe a definite row and keep both canvas dimensions in sync. */
+main:has(#play:not([hidden])) #ornament{overflow:hidden;container-type:size;min-width:0;align-self:stretch;height:100%}
+main:has(#play:not([hidden])) #ornament #earth{--diameter:min(100cqw,calc(100cqh - 23px),590px);width:var(--diameter);height:var(--diameter);max-height:none;margin:0;flex:none}
+@media(max-width:649px),(orientation:portrait){
+ main:has(#play:not([hidden])){grid-template-rows:auto calc(min(58vw,22dvh,320px) + 23px) minmax(0,1fr) auto auto}
+}
+#bar .sound,#brand .sound{width:44px;height:44px;min-height:44px;padding:0;display:inline-grid;place-items:center;font-size:20px;border-radius:50%;flex:none}
+#bar{position:relative;z-index:1}
+#creator{display:inline-block;color:#ffda85;white-space:nowrap;font-weight:600;font-size:12px}
+main:has(#play:not([hidden])) footer{max-height:none;overflow:visible}
 </style>
 <canvas aria-hidden=true id=sky></canvas><main>
 <div id=brand><small>✦ CHRISTMAS EDITION ✦</small><h1>Latitude</h1><div style="font:italic bold clamp(16px,4vw,22px) Georgia;color:#ffd47c">The Higher or Lower Geography Knowledge Game</div><button type=button class=sound aria-pressed=false>♫ Sound off</button></div>
@@ -213,7 +224,7 @@ main:has(#play:not([hidden])) #play{padding:10px;gap:7px}
 </div>
 </div><button id=advance class=primary></button></section>
 <div aria-live=assertive id=message></div><div id=credit>Esri World Imagery</div>
-<footer>Weather estimates by <a href="https://open-meteo.com/">Open-Meteo</a> · Population from <a href="https://geonames.org/">GeoNames</a> (CC BY), dates and boundaries vary.</footer><dialog id=quit><h2>End this game?</h2><p>Scores will be lost. The clock keeps running.</p><button onclick="quit.close()">Keep playing</button><button onclick="quit.close();home()">End game</button></dialog>
+<footer><a id=creator href="https://uk.linkedin.com/in/jason-sawle-68a7861a" target="_blank" rel="noopener noreferrer">Created by Jason Sawle</a> · Weather estimates by <a href="https://open-meteo.com/">Open-Meteo</a> · Population from <a href="https://geonames.org/">GeoNames</a> (CC BY), dates and boundaries vary.</footer><dialog id=quit><h2>End this game?</h2><p>Scores will be lost. The clock keeps running.</p><button onclick="quit.close()">Keep playing</button><button onclick="quit.close();home()">End game</button></dialog>
 </main>
 <script>
 const sky=document.querySelector('#sky'),s=sky.getContext('2d')
@@ -443,7 +454,7 @@ let audioCtx,soundEnabled=false,master
 try{soundEnabled=localStorage.getItem('latitude.sound')==='yes'}catch{}
 const controls=document.querySelectorAll('.sound')
 function soundLabel(){
- controls.forEach(b=>{b.textContent=soundEnabled?'♫ Sound on':'♫ Sound off';b.setAttribute('aria-pressed',soundEnabled)})
+ controls.forEach(b=>{b.textContent=soundEnabled?'🔊':'🔇';b.title=soundEnabled?'Mute sound':'Turn sound on';b.setAttribute('aria-label','Sound');b.setAttribute('aria-pressed',soundEnabled)})
 }
 function arm(){
  if(!soundEnabled)return
