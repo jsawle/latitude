@@ -1,4 +1,4 @@
-// Globe model 1.3: a true 3D Earth with latitude rings, pins and a sleigh.
+// Globe model 1.4: a true 3D Earth with latitude rings, pins and a sleigh.
 import * as T from './vendor/three.js'
 import land from './land.js'
 const R=Math.PI/180, TILES='https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer'
@@ -13,7 +13,7 @@ class Parallel extends T.Curve{
 }
 const ease=t=>t<.5?4*t**3:1-(-2*t+2)**3/2
 
-export function createGlobe(canvas,labelBox,{onCredit,avoid,onClose=()=>{}}){
+export function createGlobe(canvas,labelBox,{onCredit,avoid,words,onClose=()=>{}}){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,2))
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.1,50)
@@ -46,8 +46,8 @@ export function createGlobe(canvas,labelBox,{onCredit,avoid,onClose=()=>{}}){
       skin.needsUpdate=true
       let credit='Esri, Vantor, Earthstar Geographics, and the GIS User Community'
       try{credit=(await (await fetch(TILES+'?f=json')).json()).copyrightText.replace(/^Source:\s*/,'')||credit}catch{}
-      onCredit('Powered by Esri · Imagery: '+credit)
-    }catch{onCredit('Imagery unavailable. Showing Natural Earth coastlines.')}
+      onCredit('Powered by Esri · '+words.imagery+': '+credit)
+    }catch{onCredit(words.noImagery)}
   }
   // Sharper imagery for close-ups: a patch of level 5 tiles laid just above the surface
   let patch=null,patchId=0
@@ -132,7 +132,7 @@ export function createGlobe(canvas,labelBox,{onCredit,avoid,onClose=()=>{}}){
       pin.position.copy(at(c.lat,c.lon,1.003));pin.visible=false;holder.add(pin)
       const label=document.createElement('div');label.className='pin';label.hidden=true
       const tag=document.createElement('b');tag.textContent='AB'[i];tag.style.background=col
-      const note=document.createElement('span');label.append(tag,` ${c.name} ${Math.abs(c.lat).toFixed(1)}°${c.lat<0?'S':'N'}`,note);labelBox.append(label)
+      const note=document.createElement('span');label.append(tag,` ${c.name} ${words.pin(c.lat)}`,note);labelBox.append(label)
       return {c,tubes,pin,label,note,line:c.lat,grow:0,on:false,above:c.lat>=(i?a:b).lat}
     })
     for(const m of marks){m.on=true;m.label.hidden=false;if(!motion)m.grow=1;await wait(750,mine);if(mine!==token)return}
@@ -176,7 +176,7 @@ export function createGlobe(canvas,labelBox,{onCredit,avoid,onClose=()=>{}}){
         // Label the city, or in a close-up the city's line if the city itself is out of view
         const onScreen=q=>{const seen=q.dot(camera.position)>1.0;q.project(camera);return seen&&Math.abs(q.x)<1&&Math.abs(q.y)<1}
         let p=at(m.c.lat,m.c.lon,1.003),seen=onScreen(p),above=m.above
-        const flip=!seen&&isClose&&m.line!==m.c.lat;if(flip!==!!m.flip){m.flip=flip;m.note.textContent=flip?' (mirrored)':''}
+        const flip=!seen&&isClose&&m.line!==m.c.lat;if(flip!==!!m.flip){m.flip=flip;m.note.textContent=flip?` (${words.mirrored})`:''}
         if(!seen&&isClose){p=at(m.line,view.lon,1.003);seen=onScreen(p);above=m.line>marks.find(o=>o!==m).line}
         m.label.style.visibility=seen?'visible':'hidden'
         if(seen){const half=m.label.offsetWidth/2,y=clamp((1-p.y)/2*h+(above?-42:14),3,h-31);let x=clamp((p.x+1)/2*w,half+4,w-half-4)

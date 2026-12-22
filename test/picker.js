@@ -1,12 +1,13 @@
-// Question picker 1.1 and scoring 1.2
+// Question picker 1.2 and scoring 1.2
 import rows from './cities.js?v=1.3'
-export const cities=rows.map(([name,country,lat,lon,fact,pop,person,bio])=>({name,country,lat,lon,fact,pop,person,bio}))
+import {cityText} from './lang.js?v=1.14'
+export const cities=rows.map(([name,country,lat,lon,fact,pop,person,bio])=>{const id=name;if(cityText)[name,country,fact,person,bio]=cityText[id];return {id,name,country,lat,lon,fact,pop,person,bio}}) // id is always the English name
 // Minutes between sunrise and sunset on 25 December, from latitude alone (sun 23.4° south, usual allowance for refraction)
 export function xmasDaylight(lat){
   const R=Math.PI/180,d=-23.4*R,c=(Math.sin(-.833*R)-Math.sin(lat*R)*Math.sin(d))/(Math.cos(lat*R)*Math.cos(d))
   return Math.round(Math.acos(Math.min(1,Math.max(-1,c)))/Math.PI*1440)
 }
-const by=new Map(cities.map(c=>[c.name,c]))
+const by=new Map(cities.map(c=>[c.id,c]))
 // Pairs people tend to get wrong. Pairs marked * put a mild European city against a colder-feeling one.
 const TWISTERS=[`Rome|New York*
 Venice|Toronto*
@@ -54,14 +55,14 @@ Canberra|Santiago`].map(t=>t.split('\n').map(l=>{const mild=l.endsWith('*'),[a,b
 const gap=(a,b)=>Math.abs(Math.abs(a.lat)-Math.abs(b.lat))
 const apart=(a,b)=>Math.abs(((a.lon-b.lon)%360+540)%360-180)
 export const winner=(a,b)=>Math.abs(b.lat)>Math.abs(a.lat)?1:0
-const id=(a,b)=>[a.name,b.name].sort().join('|')
-export const ROUNDS=[{name:'Go north',q:'Which is further north?',end:'further north'},{name:'Go south',q:'Which is further south?',end:'further south'},{name:'Mirror Earth',q:'Which is farther from the equator?',end:'farther from the equator'}]
+const id=(a,b)=>[a.id,b.id].sort().join('|')
+const ROUNDS=3 // north, south, both hemispheres
 let seen=[];try{seen=JSON.parse(localStorage.getItem('latitude3d.seen'))||[]}catch{}
 if(!Array.isArray(seen))seen=[]
 // laps = questions each player gets in a round. Everyone gets the same kind of question in a lap.
 export function plan(players,laps){
   const deck=[]
-  ROUNDS.forEach((_,r)=>{
+  for(let r=0;r<ROUNDS;r++){
     const used=new Set(),pool=[]
     for(let i=0;i<cities.length;i++)for(let j=0;j<i;j++){
       const a=cities[i],b=cities[j],kind=a.lat*b.lat<0?2:a.lat>0?0:1
@@ -80,12 +81,12 @@ export function plan(players,laps){
         deck.push({...q,...(Math.random()<.5?{a:q.b,b:q.a}:{}),round:r,player:p,tricky})
       }
     }
-  })
+  }
   seen=seen.slice(0,90);try{localStorage.setItem('latitude3d.seen',JSON.stringify(seen))}catch{}
   return deck
 }
 // Stakes reward knowing how sure you are: on average "Certain" beats "Fairly sure" only if you are right more than 2 times in 3.
-export const STAKES=[{name:'Just a guess',win:10,lose:0},{name:'Fairly sure',win:20,lose:10},{name:'Certain!',win:30,lose:30}]
+export const STAKES=[{win:10,lose:0},{win:20,lose:10},{win:30,lose:30}]
 export const START=100
 // Other cities close to the same line, favouring those far away around the world
 export const neighbours=(c,not)=>cities.filter(x=>x!==c&&x!==not&&Math.abs(x.lat-c.lat)<=1).sort((x,y)=>apart(y,c)-apart(x,c)).slice(0,3)
