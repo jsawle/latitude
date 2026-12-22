@@ -1,6 +1,11 @@
 // Question picker 1.1 and scoring 1.1
-import rows from './cities.js'
-export const cities=rows.map(([name,country,lat,lon,fact])=>({name,country,lat,lon,fact}))
+import rows from './cities.js?v=1.3'
+export const cities=rows.map(([name,country,lat,lon,fact,pop,person,bio])=>({name,country,lat,lon,fact,pop,person,bio}))
+// Minutes between sunrise and sunset on 25 December, from latitude alone (sun 23.4° south, usual allowance for refraction)
+export function xmasDaylight(lat){
+  const R=Math.PI/180,d=-23.4*R,c=(Math.sin(-.833*R)-Math.sin(lat*R)*Math.sin(d))/(Math.cos(lat*R)*Math.cos(d))
+  return Math.round(Math.acos(Math.min(1,Math.max(-1,c)))/Math.PI*1440)
+}
 const by=new Map(cities.map(c=>[c.name,c]))
 // Pairs people tend to get wrong. Pairs marked * put a mild European city against a colder-feeling one.
 const TWISTERS=[`Rome|New York*
