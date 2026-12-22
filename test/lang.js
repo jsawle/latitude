@@ -1,10 +1,10 @@
-// Translations 1.1. Language comes from ?lang=, then the last choice, then the device.
-const LANGS=['en','es','uk']
+// Translations 1.2. Language comes from ?lang=, then the last choice, then the device.
+const LANGS=['en','es','hu','uk']
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}}
 const asked=new URLSearchParams(location.search).get('lang')
 export const lang=[asked,get('latitude3d.lang'),(navigator.language||'').slice(0,2),'en'].find(l=>LANGS.includes(l))
 if(LANGS.includes(asked))try{localStorage.setItem('latitude3d.lang',asked)}catch{}
-const locale={en:'en-GB',es:'es',uk:'uk'}[lang]
+const locale={en:'en-GB',es:'es',hu:'hu',uk:'uk'}[lang]
 export const list=a=>a.length<2?a[0]??'':new Intl.ListFormat(locale,{type:'conjunction'}).format(a)
 export const num=(v,d=0)=>v.toLocaleString(locale,{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:lang==='es'?'always':true})
 const short=n=>(n/1e6).toFixed(1).replace('.0','').replace('.',lang==='en'?'.':',')
@@ -45,6 +45,23 @@ es:{title:'Grados de certeza',tagline:'¿Conseguirás la pole position?',skipLin
  follow:'Sigue la línea: ',same:(l,n,c)=>`${l} ${n>1?'están':'está'} casi en la misma latitud que ${c}.`,daylight:'Horas de luz en Navidad',hours:(h,m)=>`${h} h ${m} min`,population:'Población aproximada',people:n=>n>=1e6?short(n)+(short(n)==='1'?' millón':' millones'):big(n),
  results:'Ver los resultados',nextRound:'Siguiente ronda',nextQ:'Siguiente pregunta',nextP:p=>`Turno de ${p}`,tieAll:'¡Empate total!',tie:l=>`Empate: ${l}`,wins:p=>`¡Gana ${p}!`,finished:n=>`Has terminado con ${n} bolas`,best:'Es tu mejor puntuación hasta ahora.',yourBest:n=>`Tu mejor puntuación es ${n}.`,tally:(r,w)=>`Aciertos: ${r}. Fallos: ${w}`,missed:'Las que se escaparon',perfect:'Ni un solo fallo. Impresionante.',again:'Jugar otra vez',
  deg:lat=>`${num(Math.abs(lat),2)}° ${lat<0?'S':'N'}`,pin:lat=>`${num(Math.abs(lat),1)}° ${lat<0?'S':'N'}`},
+hu:{title:'A bizonyosság fokai',tagline:'Megszerzed a pole pozíciót?',skipLink:'Ugrás a játékhoz',sound:'Hang',soundOff:'Hang kikapcsolása',soundOn:'Hang bekapcsolása',motion:'Hóesés és animáció',about:'Névjegy és játékszabályok',globe:'Földgömb',game:'Játék',language:'Nyelv',
+ globeHelp:'Háromdimenziós földgömb. A nyilakkal forgatható, a plusz és mínusz gombbal nagyítható. Minden válasz szövegesen is megjelenik.',zoomIn:'Nagyítás',zoomOut:'Kicsinyítés',recentre:'Földgömb visszaállítása',loading:'Műholdképek betöltése…',by:'Készítette:',newTab:' (LinkedIn, új lapon nyílik meg)',
+ how:'Játékszabályok',how1:'Válassz várost, aztán add meg, mennyire vagy biztos benne. A tétednek megfelelően karácsonyfagömböket nyersz vagy veszítesz. Minden válasz után a földgömb megrajzolja a városok szélességi körét. Ha szoros a különbség, közelről is megmutatja.',how2:'Húzással forgathatod a földgömböt. Két ujjal vagy görgővel nagyíthatsz.',
+ part:'Rész',version:'Verzió',parts:['Alkalmazás','Földgömb','Kérdésválasztó','Pontozás','123 város adatai','Fordítások'],
+ sources:'Műholdképek: Esri World Imagery. Partvonalak: Natural Earth. Népesség: GeoNames (CC BY), a városhatárok eltérhetnek. A nappal hosszát a szélességből számoljuk. 3D-megjelenítés: three.js (MIT-licenc).',close:'Bezárás',end:'Játék befejezése',endSure:'Igen, befejezem',
+ whole:'Az egész Föld',closeUp:'Közelről',noGlobe:'Ez az eszköz nem tudja megjeleníteni a 3D-s földgömböt, de a játék így is működik.',imagery:'Műholdképek',noImagery:'A műholdképek nem érhetők el. A Natural Earth partvonalai láthatók.',mirrored:'tükrözve',
+ intro:'Két város. Melyik van közelebb a saját pólusához, északon vagy délen? Válassz egyet, tedd fel a gömbjeidet, és döntsön a földgömb!',players:'Hány játékos?',length:'Hossz',quick:'Rövid',long:'Hosszú',me:'Csak én',nPlayers:n=>n+' játékos',player:n=>n+'. játékos',
+ questions:(all,each,k)=>`${all} kérdés${k>1?`, fejenként ${each}`:''}.`,resume:(n,t)=>`Az előző játék folytatása (${n}. kérdés, összesen ${t})`,start:'Játék indítása',you:'Te',
+ rounds:['Irány észak','Irány dél','Tükörföld'],round:(n,t)=>`${n}. kör: ${t}`,brief:['Keresd meg az Északi-sarkhoz közelebbi várost.','Most a Déli-sarkhoz közelebbi várost keresd meg.','Az egyik város az egyenlítőtől északra, a másik délre van. Ne törődj azzal, melyik féltekén vannak. Melyik van messzebb az egyenlítőtől?'],
+ begin:n=>`Mindenki ${n} gömbbel kezd. Figyeld a 🎄 Trükkös páros jelzést: a válasz meglepő lehet.`,carry:'A gömbjeid megmaradnak.',square:'Egyelőre döntetlen.',share:l=>`Holtverseny a pole pozícióban: ${l}.`,lead:p=>`Pole pozícióban: ${p}.`,takes:p=>`${p} megszerzi a pole pozíciót!`,baubles:'gömb',scores:'Eredmények',first:p=>`${p} kezd`,go:'Rajt!',
+ q:['Melyik van északabbra?','Melyik van délebbre?','Melyik van messzebb az egyenlítőtől?'],qFor:['melyik van északabbra?','melyik van délebbre?','melyik van messzebb az egyenlítőtől?'],of:(a,b)=>`${a} / ${b}`,tricky:'Trükkös páros',sure:'Mennyire vagy biztos benne?',stakes:['Csak tipp','Elég biztos','Holtbiztos!'],bet:(w,l)=>`+${w} / ${l?'−'+l:0}`,
+ drawing:'Rajzoljuk a vonalakat…',ab:(a,b)=>`A: ${a}. B: ${b}.`,none:'Nincs változás',verdict:(ok,p,c)=>`${ok?'✓ ':'✗ '}${p?p+': ':''}${ok?(p?'igen':'Igen')+', ':(p?'nem':'Nem')+', a helyes válasz: '}${c}!`,
+ is:['északabbra','délebbre','messzebb az egyenlítőtől'],head:(c,e)=>`${c} van ${e}`,gap:(a,km,e,b)=>`${a} körülbelül ${km} km-rel van ${e}, mint ${b}.`,
+ flip:c=>`A halványabb vonal az egyenlítőre tükrözött szélességi kört mutatja (${c}), így könnyebb összehasonlítani a kettőt.`,mild:'Európában a szélességi körhöz képest enyhe a tél, részben azért, mert meleg óceán felől fúj a szél. Emiatt úgy érezzük, mintha a városai délebbre lennének.',
+ follow:'A vonal mentén: ',same:(l,n,c)=>`${l} majdnem ugyanazon a szélességen van, mint ${c}.`,daylight:'Nappal hossza karácsonykor',hours:(h,m)=>`${h} óra ${m} perc`,population:'Népesség, körülbelül',people:n=>n>=1e6?short(n)+' millió':big(n),
+ results:'Eredmények megtekintése',nextRound:'Következő kör',nextQ:'Következő kérdés',nextP:p=>`Következik: ${p}`,tieAll:'Teljes döntetlen!',tie:l=>`Döntetlen: ${l}`,wins:p=>`${p} nyert!`,finished:n=>`A végeredményed: ${n} gömb`,best:'Ez az eddigi legjobb eredményed.',yourBest:n=>`A legjobb eredményed: ${n}.`,tally:(r,w)=>`${r} jó, ${w} rossz`,missed:'Kemény diók',perfect:'Egyetlen hiba sem. Lenyűgöző!',again:'Új játék',
+ deg:lat=>`${num(Math.abs(lat),2)}° ${lat<0?'d. sz.':'é. sz.'}`,pin:lat=>`${num(Math.abs(lat),1)}° ${lat<0?'d.':'é.'}`},
 uk:{title:'Градуси впевненості',tagline:'Чи здобудеш ти поул-позицію?',skipLink:'Перейти до гри',sound:'Звук',soundOff:'Вимкнути звук',soundOn:'Увімкнути звук',motion:'Сніг та анімація',about:'Про гру та правила',globe:'Глобус',game:'Гра',language:'Мова',
  globeHelp:'Тривимірний глобус. Стрілки обертають його, плюс і мінус змінюють масштаб. Кожну відповідь подано також словами.',zoomIn:'Наблизити',zoomOut:'Віддалити',recentre:'Повернути глобус на місце',loading:'Завантаження знімків…',by:'Автор:',newTab:' (LinkedIn, відкриється в новій вкладці)',
  how:'Як грати',how1:'Обери місто, а потім вкажи, наскільки певна твоя відповідь. Залежно від ставки ти виграєш або втратиш ялинкові кульки. Після кожної відповіді глобус малює лінію широти кожного міста. Якщо різниця мала, він наближається, щоб її було видно.',how2:'Тягни, щоб обертати глобус. Масштаб змінюється двома пальцями або коліщатком.',
@@ -65,5 +82,5 @@ uk:{title:'Градуси впевненості',tagline:'Чи здобудеш
 }
 export const S=T[lang]
 export const change=c=>c?sign(c):S.none
-export const cityText=lang==='en'?null:(await import(`./cities.${lang}.js?v=1.15`)).default
+export const cityText=lang==='en'?null:(await import(`./cities.${lang}.js?v=1.16`)).default
 export {T}
