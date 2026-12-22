@@ -78,7 +78,7 @@ dialog button{background:var(--red);color:#fff;font-weight:800;padding:0 24px;ma
  header{grid-column:1/-1;padding:8px 20px}#stage{grid-row:2/4}#panel{border-radius:26px 0 0 0}footer{padding-left:24px!important;padding-right:24px!important}#body{padding:20px 24px 8px}#foot{padding:8px 24px 14px}
  h2{font-size:clamp(23px,2.6vw,34px)}
 }
-@media(max-width:480px) and (orientation:portrait){#app{grid-template-rows:auto minmax(0,33fr) minmax(0,67fr) auto}#board{padding:7px 10px;gap:5px}#board li{padding:3px 2px 2px}#board span{font-size:12px}#board strong{font-size:22px}.home #app{grid-template-rows:auto minmax(0,27fr) minmax(0,73fr) auto}.home #body p{margin-bottom:8px}.home .langs{margin-bottom:9px}.ask #body h2{font-size:21px;margin-bottom:6px}.ask #foot{display:none}.ask .tag{margin-bottom:7px}.ask .city{min-height:74px;padding:8px 6px}.ask fieldset{margin-top:13px}}
+@media(max-width:480px) and (orientation:portrait){#app{grid-template-rows:auto minmax(0,33fr) minmax(0,67fr) auto}#board{padding:7px 10px;gap:5px}#board li{padding:3px 2px 2px}#board span{font-size:12px}#board strong{font-size:22px}.home #app{grid-template-rows:auto minmax(0,27fr) minmax(0,73fr) auto}.home #body p{margin-bottom:8px}.home .langs{margin-bottom:9px;gap:5px}.langs a{font-size:14px;padding:4px 8px;min-height:30px}.ask #body h2{font-size:21px;margin-bottom:6px}.ask #foot{display:none}.ask .tag{margin-bottom:7px}.ask .city{min-height:74px;padding:8px 6px}.ask fieldset{margin-top:13px}}
 @media(max-width:400px){header h1{font-size:19px}.stakes span{font-size:13px}}
 @media(max-height:600px){.city{min-height:64px;padding:8px 6px}fieldset{margin-top:10px}#body{padding-top:10px}h2{font-size:22px;margin-bottom:8px}#foot{padding-top:4px;padding-bottom:8px}}
 @media(max-height:600px) and (orientation:portrait){#app{grid-template-rows:auto minmax(0,27fr) minmax(0,73fr) auto}#rec{display:none}.pin{font-size:12px}#look{padding:0 9px;font-size:13px}}
@@ -95,7 +95,7 @@ dialog button{background:var(--red);color:#fff;font-weight:800;padding:0 24px;ma
 <section id=stage><canvas id=globe tabindex=0 role=application aria-label="3D globe. Arrow keys turn it, plus and minus zoom. Every answer is also given in words."></canvas><div id=labels aria-hidden=true></div>
 <button id=look hidden></button><div id=tools><button id=zin aria-label="Zoom in">＋</button><button id=zout aria-label="Zoom out">－</button><button id=rec aria-label="Recentre the globe">⌖</button></div></section>
 <main id=panel tabindex=-1><ul id=board hidden></ul><div id=body tabindex=0 role=region aria-label=Game></div><div id=foot></div></main>
-<footer><span><span id=credit>Loading imagery…</span> · v1.15</span><a id=by href="https://uk.linkedin.com/in/jason-sawle-68a7861a" target=_blank rel="noopener noreferrer"><span id=byText>Created by</span>&nbsp;Jason Sawle<span class=sr id=newTab></span></a></footer>
+<footer><span><span id=credit>Loading imagery…</span> · v1.16</span><a id=by href="https://uk.linkedin.com/in/jason-sawle-68a7861a" target=_blank rel="noopener noreferrer"><span id=byText>Created by</span>&nbsp;Jason Sawle<span class=sr id=newTab></span></a></footer>
 </div><div id=curtain hidden aria-hidden=true></div><div id=say class=sr aria-live=polite></div>
 <dialog id=about aria-labelledby=at><h2 id=at></h2>
 <p id=how1></p>
@@ -103,14 +103,14 @@ dialog button{background:var(--red);color:#fff;font-weight:800;padding:0 24px;ma
 <table id=versions></table>
 <p id=sources style="font-size:14px;margin-top:10px"></p><button id=aboutClose>Close</button> <button id=endBtn hidden>End this game</button></dialog>
 <script type=module>
-import {S,lang,list,change} from './lang.js?v=1.15'
+import {S,lang,list,change} from './lang.js?v=1.16'
 import {createGlobe} from './globe.js?v=1.14'
-import {plan,winner,cities,neighbours,xmasDaylight,STAKES,START} from './picker.js?v=1.15'
+import {plan,winner,cities,neighbours,xmasDaylight,STAKES,START} from './picker.js?v=1.16'
 const $=i=>document.getElementById(i),body=$('body'),foot=$('foot'),say=t=>$('say').textContent=t
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
 const deg=c=>S.deg(c.lat)
 // Fill in the fixed text in the chosen language
-const VERSIONS=['1.15 (test)','1.4','1.3','1.2','1.2','1.1']
+const VERSIONS=['1.16 (test)','1.4','1.3','1.2','1.2','1.2']
 document.documentElement.lang=lang;document.title=S.title+' · '+S.tagline
 for(const [id,t] of Object.entries({skipLink:S.skipLink,brand:S.title,credit:S.loading,byText:S.by,newTab:S.newTab,at:S.how,how1:S.how1,how2:S.how2,sources:S.sources,aboutClose:S.close}))$(id).textContent=t
 for(const [id,t] of Object.entries({soundBtn:S.sound,motionBtn:S.motion,aboutBtn:S.about,stage:S.globe,globe:S.globeHelp,body:S.game,zin:S.zoomIn,zout:S.zoomOut,rec:S.recentre}))$(id).setAttribute('aria-label',t)
@@ -169,7 +169,7 @@ const forget=()=>save('game','')
 const store=()=>save('game',JSON.stringify({n,players,deck:deck.map(q=>({...q,a:q.a.id,b:q.b.id}))}))
 function saved(){try{const g=JSON.parse(load('game')),city=x=>cities.find(c=>c.id===x);if(!g)return null
  g.deck=g.deck.map(q=>({...q,a:city(q.a),b:city(q.b)}));return g.n<g.deck.length&&g.players.length&&g.deck.every(q=>q.a&&q.b&&g.players[q.player])?g:null}catch{return null}}
-const languages=()=>el('nav',{className:'langs',ariaLabel:S.language},...[['en','English'],['es','Español'],['uk','Українська']].map(([l,t])=>{const a=el('a',{href:'?lang='+l+location.hash,lang:l},t);if(l===lang)a.setAttribute('aria-current','true');return a}))
+const languages=()=>el('nav',{className:'langs',ariaLabel:S.language},...[['en','English'],['es','Español'],['hu','Magyar'],['uk','Українська']].map(([l,t])=>{const a=el('a',{href:'?lang='+l+location.hash,lang:l},t);if(l===lang)a.setAttribute('aria-current','true');return a}))
 function home(){
  globe.idle();deck=[];players=[];const old=saved()
  const count=el('select',{},...[1,2,3,4,5,6].map(i=>el('option',{value:i,textContent:i===1?S.me:S.nPlayers(i)})))
