@@ -2,7 +2,7 @@
 <meta name=theme-color content="#0f3150"><meta name=robots content=noindex>
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
-:root{--gold:#ffd97f;--ink:#08213a;--red:#c92f47;--green:#0b7a5f}
+:root{--p0:#ff8a98;--p1:#5fe3bd;--p2:#ffd35c;--p3:#8cc8ff;--p4:#d9a8ff;--p5:#ffab6b;--gold:#ffd97f;--ink:#08213a;--red:#c92f47;--green:#0b7a5f}
 html{background:#0a2543}html,body{height:100%;margin:0}
 body{background:radial-gradient(circle at 40% 25%,#17466b,#0a2543 48%,#051428);color:#fff;font:17px/1.4 ui-rounded,"SF Pro Rounded",-apple-system,"Segoe UI",system-ui,sans-serif;overflow:hidden}
 button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:14px}
@@ -40,7 +40,7 @@ p{margin:0 0 10px}
 .city span{display:block;font-size:15px;font-weight:600;margin-top:4px}
 .city[aria-pressed=true]{outline:4px solid #e0a21b;outline-offset:3px}.city[aria-pressed=true] span:after{content:' ✓'}
 .chosen .city[aria-pressed=false]{background:#5a6b7a;box-shadow:0 4px #36434e}
-fieldset{border:0;margin:16px 0 0;padding:0}legend{font-weight:800;padding:0;margin-bottom:6px}
+fieldset{border:0;margin:16px 0 0;padding:0}legend{font-weight:800;padding:0;margin-bottom:13px}
 .stakes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stakes button{background:#e3eef6;border:2px solid #40627e;padding:8px 2px;font-weight:800;font-size:15px;line-height:1.25}
 .stakes button:disabled{opacity:.55;cursor:default}.stakes span{display:block;font-weight:600;font-size:14px}
@@ -53,7 +53,20 @@ fieldset{border:0;margin:16px 0 0;padding:0}legend{font-weight:800;padding:0;mar
 input,select{width:100%;border:2px solid #40627e;background:#fff;color:var(--ink);padding:6px 10px;margin-top:3px;font-size:17px}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px 4px;border-bottom:1px solid #b9c9d6;font-size:16px}
 .again{width:100%;border:2px solid #40627e;background:#e3eef6;font-weight:800;padding:6px 10px}td{overflow-wrap:anywhere}
-#board{display:flex;gap:7px;margin:0;padding:9px 14px;list-style:none;background:var(--ink);--p0:#ff8a98;--p1:#5fe3bd;--p2:#ffd35c;--p3:#8cc8ff;--p4:#d9a8ff;--p5:#ffab6b}
+/* A bauble: glass ball in the player's colour with a gold cap. One bauble is worth 10 points. */
+.bb{--s:17px;display:inline-block;position:relative;width:var(--s);height:var(--s);border-radius:50%;background:var(--c);background:radial-gradient(circle at 32% 28%,#fff 0 9%,transparent 24%),radial-gradient(circle at 40% 35%,var(--c) 30%,color-mix(in srgb,var(--c),#3a0a20 58%));box-shadow:0 1px 2px #0006}
+.bb:before{content:'';position:absolute;left:36%;top:-14%;width:28%;height:20%;border-radius:2px;background:#c99a2e}
+.stakes button{position:relative}.hang{position:absolute;left:0;right:0;top:-10px;display:flex;justify-content:center;gap:3px;pointer-events:none}.stakes button:disabled .bb{opacity:.95}
+#fx{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}#fx>*{position:absolute;left:0;top:0;margin:0}#fx .bb{--s:26px}
+.shard{width:9px;height:9px;background:var(--c);clip-path:polygon(0 20%,70% 0,100% 80%,30% 100%)}
+#forest{display:none;position:absolute;inset:0;container-type:size;pointer-events:none;overflow:hidden}
+.end #forest{display:block}.end #globe{opacity:.22}.end #tools,.end #labels{display:none}
+#forest:before{content:'';position:absolute;left:-45%;right:-45%;bottom:-9cqh;height:27cqh;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(#fff,#d5e6f3)}
+#trees{position:absolute;inset:0 2.5cqw 1.5cqh;display:flex;align-items:flex-end;justify-content:center;gap:1.5cqw}
+.tree{flex:.6 1 0;min-width:0;max-width:calc((96cqh - 2.6em)*.46);text-align:center;color:var(--ink);font-weight:800;font-size:clamp(11px,3.4cqh,18px);line-height:1.15}.tree.top{flex-grow:1;max-width:calc((96cqh - 2.6em)*.77)}
+.tree svg{display:block;width:100%;height:auto;overflow:visible}.tree span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tree .ball{animation:hangup .45s ease-out both;transform-box:fill-box;transform-origin:50% 0}.still .ball{animation:none}@keyframes hangup{from{transform:translateY(-9px) scale(0);opacity:0}70%{transform:scale(1.15)}}
+#board{display:flex;gap:7px;margin:0;padding:9px 14px;list-style:none;background:var(--ink)}
 #board li{flex:1 1 0;min-width:0;position:relative;text-align:center;border-radius:13px;padding:5px 4px 4px;background:#ffffff17;color:#fff;border-bottom:4px solid var(--c)}
 #board span{display:block;font-size:14px;font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#board strong{font-size:29px;line-height:1.05;font-weight:900;font-variant-numeric:tabular-nums}
 #board .lead span:before{content:'★ ';color:var(--gold)}#board .now{background:#fffaf0;color:var(--ink)}#board .now.lead span:before{color:#8a5a00}
@@ -82,7 +95,7 @@ dialog button{background:var(--red);color:#fff;font-weight:800;padding:0 24px;ma
 @media(max-width:400px){header h1{font-size:19px}.stakes span{font-size:13px}}
 @media(max-height:600px){.city{min-height:64px;padding:8px 6px}fieldset{margin-top:10px}#body{padding-top:10px}h2{font-size:22px;margin-bottom:8px}#foot{padding-top:4px;padding-bottom:8px}}
 @media(max-height:600px) and (orientation:portrait){#app{grid-template-rows:auto minmax(0,27fr) minmax(0,73fr) auto}#rec{display:none}.pin{font-size:12px}#look{padding:0 9px;font-size:13px}}
-@media(max-height:430px){#board{position:fixed;left:8px;bottom:8px;width:calc(57vw - 76px);border-radius:16px;z-index:2;padding:5px 7px;background:#08213ae6}#board li{padding:2px}#board span{font-size:12px}#board strong{font-size:19px}.ask #body h2,.ask #body h2+div{display:inline-block;margin:0 8px 4px 0;font-size:18px}.ask .tag{margin:0 4px 0 0;font-size:13px}.ask fieldset{margin-top:7px}.ask #body{padding-top:7px}#foot:empty{display:none}.city{min-height:48px!important;font-size:18px;padding:4px!important}.city span{display:inline-block;margin-left:6px;font-size:13px;overflow-wrap:normal}legend{margin-bottom:2px;font-size:15px}.stakes button{padding:3px 2px;font-size:14px}.stakes span{font-size:13px}header h1 small{display:none}header{padding-top:4px;padding-bottom:4px}}
+@media(max-height:430px){#board{position:fixed;left:8px;bottom:8px;width:calc(57vw - 76px);border-radius:16px;z-index:2;padding:5px 7px;background:#08213ae6}#board li{padding:2px}#board span{font-size:12px}#board strong{font-size:19px}.ask #body h2,.ask #body h2+div{display:inline-block;margin:0 8px 4px 0;font-size:18px}.ask .tag{margin:0 4px 0 0;font-size:13px}.ask fieldset{margin-top:7px}.ask #body{padding-top:7px}#foot:empty{display:none}.bb{--s:13px}.hang{top:-8px}.ask legend{margin-bottom:8px!important}.city{min-height:48px!important;font-size:18px;padding:4px!important}.city span{display:inline-block;margin-left:6px;font-size:13px;overflow-wrap:normal}legend{margin-bottom:2px;font-size:15px}.stakes button{padding:3px 2px;font-size:14px}.stakes span{font-size:13px}header h1 small{display:none}header{padding-top:4px;padding-bottom:4px}}
 @media(max-width:340px){.ask #body h2{font-size:18px}.stakes{gap:5px}.stakes button{font-size:13px}.stakes span{font-size:12px}}
 @media(max-height:335px){.ask #body h2,.ask #body h2+div{font-size:16px;margin-bottom:2px}.ask .city{min-height:44px!important}.ask legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-height:500px){.city{min-height:60px;padding:8px 6px}h2{font-size:21px;margin-bottom:6px}#body{padding-top:10px}#foot button{min-height:44px}}
@@ -92,34 +105,34 @@ dialog button{background:var(--red);color:#fff;font-weight:800;padding:0 24px;ma
 <div id=app>
 <header><h1><span id=brand>Degrees of Certainty</span><small>Test version</small></h1>
 <button class=icon id=soundBtn aria-pressed=false aria-label=Sound title=Sound>🔇</button><button class=icon id=motionBtn aria-pressed=true aria-label="Snow and animation" title="Snow and animation">❄️</button><button class=icon id=aboutBtn aria-label="About and how to play" title="About and how to play">?</button></header>
-<section id=stage><canvas id=globe tabindex=0 role=application aria-label="3D globe. Arrow keys turn it, plus and minus zoom. Every answer is also given in words."></canvas><div id=labels aria-hidden=true></div>
-<button id=look hidden></button><div id=tools><button id=zin aria-label="Zoom in">＋</button><button id=zout aria-label="Zoom out">－</button><button id=rec aria-label="Recentre the globe">⌖</button></div></section>
+<section id=stage><canvas id=globe tabindex=0 role=application aria-label="3D globe. Arrow keys turn it, plus and minus zoom. Every answer is also given in words."></canvas><div id=labels aria-hidden=true></div><div id=forest aria-hidden=true><div id=trees></div></div>
+<button id=look hidden></button><div id=tools><button id=rec hidden>↺</button><button id=zin aria-label="Zoom in">＋</button><button id=zout aria-label="Zoom out">－</button></div></section>
 <main id=panel tabindex=-1><ul id=board hidden></ul><div id=body tabindex=0 role=region aria-label=Game></div><div id=foot></div></main>
-<footer><span><span id=credit>Loading imagery…</span> · v1.16</span><a id=by href="https://uk.linkedin.com/in/jason-sawle-68a7861a" target=_blank rel="noopener noreferrer"><span id=byText>Created by</span>&nbsp;Jason Sawle<span class=sr id=newTab></span></a></footer>
-</div><div id=curtain hidden aria-hidden=true></div><div id=say class=sr aria-live=polite></div>
+<footer><span><span id=credit>Loading imagery…</span> · v1.17</span><a id=by href="https://uk.linkedin.com/in/jason-sawle-68a7861a" target=_blank rel="noopener noreferrer"><span id=byText>Created by</span>&nbsp;Jason Sawle<span class=sr id=newTab></span></a></footer>
+</div><div id=curtain hidden aria-hidden=true></div><div id=fx aria-hidden=true></div><div id=say class=sr aria-live=polite></div>
 <dialog id=about aria-labelledby=at><h2 id=at></h2>
 <p id=how1></p>
 <p id=how2></p>
 <table id=versions></table>
 <p id=sources style="font-size:14px;margin-top:10px"></p><button id=aboutClose>Close</button> <button id=endBtn hidden>End this game</button></dialog>
 <script type=module>
-import {S,lang,list,change} from './lang.js?v=1.16'
-import {createGlobe} from './globe.js?v=1.14'
-import {plan,winner,cities,neighbours,xmasDaylight,STAKES,START} from './picker.js?v=1.16'
+import {S,lang,list,change} from './lang.js?v=1.17'
+import {createGlobe} from './globe.js?v=1.17'
+import {plan,winner,cities,neighbours,xmasDaylight,STAKES,START} from './picker.js?v=1.17'
 const $=i=>document.getElementById(i),body=$('body'),foot=$('foot'),say=t=>$('say').textContent=t
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
 const deg=c=>S.deg(c.lat)
 // Fill in the fixed text in the chosen language
-const VERSIONS=['1.16 (test)','1.4','1.3','1.2','1.2','1.2']
+const VERSIONS=['1.17 (test)','1.5','1.3','1.2','1.2','1.3']
 document.documentElement.lang=lang;document.title=S.title+' · '+S.tagline
 for(const [id,t] of Object.entries({skipLink:S.skipLink,brand:S.title,credit:S.loading,byText:S.by,newTab:S.newTab,at:S.how,how1:S.how1,how2:S.how2,sources:S.sources,aboutClose:S.close}))$(id).textContent=t
 for(const [id,t] of Object.entries({soundBtn:S.sound,motionBtn:S.motion,aboutBtn:S.about,stage:S.globe,globe:S.globeHelp,body:S.game,zin:S.zoomIn,zout:S.zoomOut,rec:S.recentre}))$(id).setAttribute('aria-label',t)
-$('motionBtn').title=S.motion;$('aboutBtn').title=S.about
+$('rec').title=S.recentre;$('motionBtn').title=S.motion;$('aboutBtn').title=S.about
 $('versions').append(el('tr',{},el('th',{scope:'col'},S.part),el('th',{scope:'col'},S.version)),...S.parts.map((p,i)=>el('tr',{},el('td',{},p),el('td',{},VERSIONS[i]))))
 const save=(k,v)=>{try{localStorage.setItem('latitude3d.'+k,v)}catch{}},load=k=>{try{return localStorage.getItem('latitude3d.'+k)}catch{return null}}
 const none=()=>{}
 let globe={reveal:async()=>{},skip:none,intro:none,toggleClose:none,zoom:none,turn:none,recentre:none,idle:none,setMotion:none}
-try{globe=createGlobe($('globe'),$('labels'),{onCredit:t=>$('credit').textContent=t,words:S,avoid:[$('look'),$('tools')],onClose:(can,on)=>{$('look').hidden=!can;$('look').textContent=on?S.whole:S.closeUp}})}catch(e){console.warn(e);$('credit').textContent=S.noGlobe}
+try{globe=createGlobe($('globe'),$('labels'),{onCredit:t=>$('credit').textContent=t,words:S,onMoved:m=>$('rec').hidden=!m,avoid:[$('look'),$('tools')],onClose:(can,on)=>{$('look').hidden=!can;$('look').textContent=on?S.whole:S.closeUp}})}catch(e){console.warn(e);$('credit').textContent=S.noGlobe}
 $('look').onclick=()=>globe.toggleClose();$('zin').onclick=()=>globe.zoom(.75);$('zout').onclick=()=>globe.zoom(1.33);$('rec').onclick=()=>globe.recentre()
 $('aboutBtn').onclick=()=>{$('endBtn').hidden=!deck.length;$('endBtn').textContent=S.end;$('about').showModal()};$('endBtn').onclick=e=>{if(e.target.textContent!==S.endSure){e.target.textContent=S.endSure;return}$('about').close();forget();home()};$('aboutClose').onclick=()=>$('about').close()
 
@@ -143,7 +156,7 @@ $('soundBtn').onclick=()=>{sound=!sound;save('sound',sound?1:0);showSound();if(s
 function play(notes,gap=.12,loud=1){if(!sound||!ac||!out)return;notes.forEach((hz,i)=>[[1,.26,.6],[2.76,.06,.3]].forEach(([m,v,len])=>{const t=ac.currentTime+.02+i*gap,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=hz*m;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*loud,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len+.02)}))}
 
 let players=[],deck=[],n=0,shownAt=0
-function show(title,...kids){document.body.classList.remove('home','ask','end');if(!players.length)$('board').hidden=true;const h=el('h2',{tabIndex:-1,textContent:title});body.replaceChildren(h,...kids);body.scrollTop=0;shownAt=performance.now();h.focus({preventScroll:true});return h}
+function show(title,...kids){document.body.classList.remove('home','ask','end');if(!players.length)$('board').hidden=true;const h=el('h2',{tabIndex:-1,textContent:title});$('fx').replaceChildren();body.replaceChildren(h,...kids);body.scrollTop=0;shownAt=performance.now();h.focus({preventScroll:true});return h}
 function next(label,fn){foot.replaceChildren(...(label?[el('button',{textContent:label,onclick(){if(this.used||performance.now()-shownAt<300)return;this.used=true;fn()}})]:[]))} // ignores double taps
 // Scoreboard along the top of the panel. It shows the last score revealed, so it never gives an answer away early.
 const leaders=()=>{const t=Math.max(...players.map(p=>p.shown));return players.filter(p=>p.shown===t)}
@@ -154,9 +167,47 @@ function board(who){
 // Count the score up or down to its new value, with the change floating off the tile
 function reveal(i){
  const p=players[i],from=p.shown;p.shown=p.score;board(i);const d=p.score-from;if(!d||!motion)return
+ toss(i,d)
  const li=$('board').children[i],n=li.querySelector('strong'),t0=performance.now();n.textContent=from
  li.append(el('em',{className:d>0?'':'down',ariaHidden:'true'},change(d)))
  const run=t=>{if(!n.isConnected)return;const k=Math.min(1,Math.max(0,(t-t0)/900));n.textContent=Math.round(from+d*(1-(1-k)**3));if(k<1)requestAnimationFrame(run)};requestAnimationFrame(run)
+}
+// Baubles, one for every 10 points
+const bauble=i=>{const b=el('i',{className:'bb'});b.style.setProperty('--c',`var(--p${i})`);return b}
+const middle=e=>{const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
+function toss(i,change){
+ const n=Math.abs(change)/10,fx=$('fx'),tile=middle($('board').children[i]),v=body.querySelector('.verdict').getBoundingClientRect(),S=26
+ const add=(e,frames,opt)=>{fx.append(e);const a=e.animate(frames,{fill:'both',...opt});a.onfinish=()=>e.remove();return a},at=(x,y,extra='')=>({transform:`translate(${x-S/2}px,${y-S/2}px) ${extra}`})
+ for(let k=0;k<n;k++){
+  const b=bauble(i),off=(k-(n-1)/2)*34,delay=k*130
+  if(change>0){ // fly up to the score
+   const x=v.left+v.width/2+off,y=v.top+v.height/2,mx=(x+tile[0])/2+60,my=Math.min(y,tile[1])-40
+   add(b,[{...at(x,y,'scale(.2)'),opacity:0},{...at(x,y,'scale(1.3)'),opacity:1,offset:.2},{...at(mx,my,'scale(1.15)'),offset:.6},{...at(tile[0],tile[1],'scale(.5)'),opacity:.9}],{duration:900,delay,easing:'ease-in-out'})
+  }else{ // drop from the score and smash
+   const x=tile[0]+off,floor=Math.min(innerHeight-40,Math.max(tile[1]+190,v.bottom+110))
+   add(b,[{...at(x,tile[1],'scale(.5)'),opacity:0},{...at(x,tile[1]-16,'scale(1.1)'),opacity:1,offset:.25,easing:'cubic-bezier(.5,0,1,.6)'},at(x,floor,'rotate(50deg)')],{duration:760,delay}).onfinish=()=>{
+    b.remove();if(!document.body.contains(fx)||!body.querySelector('.verdict'))return
+    play([2093+Math.random()*300,2793+Math.random()*400,3520],.035,.35)
+    for(let s=0;s<9;s++){const h=el('i',{className:'shard'}),an=Math.PI*(1+s/8)+Math.random()*.3,d=36+Math.random()*50;h.style.setProperty('--c',s%4===3?'#c99a2e':`var(--p${i})`)
+     add(h,[{transform:`translate(${x}px,${floor}px)`,opacity:1},{transform:`translate(${x+Math.cos(an)*d}px,${floor+Math.sin(an)*d*.8}px) rotate(200deg)`,opacity:1,offset:.45},{transform:`translate(${x+Math.cos(an)*d*1.5}px,${floor+34}px) rotate(430deg) scale(.4)`,opacity:0}],{duration:750,easing:'ease-out'})}
+   }
+  }
+ }
+}
+// The final forest: each player's tree carries every bauble they finished with
+function tree(p,i,top){
+ const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+ const svg=mk('svg',{viewBox:'0 0 160 206'}),n=Math.round(p.score/10),g=`g${i}`
+ const defs=mk('defs',{}),gr=mk('radialGradient',{id:g,cx:.35,cy:.3,r:.8});for(const [o,c] of [[0,'#fff'],[.28,`var(--p${i})`],[1,'#5a1030']]){const q=mk('stop',{offset:o});q.style.stopColor=c;gr.append(q)}defs.append(gr)
+ svg.append(defs,mk('rect',{x:71,y:178,width:18,height:26,rx:3,fill:'#7a4a26'}))
+ for(const [y,h,w,c] of [[112,72,76,'#0d5c40'],[66,74,60,'#11704e'],[20,72,42,'#17855d']])svg.append(mk('path',{d:`M80 ${y}Q${80+w*.45} ${y+h*.72} ${80+w} ${y+h}Q80 ${y+h+13} ${80-w} ${y+h}Q${80-w*.45} ${y+h*.72} 80 ${y}Z`,fill:c}))
+ // Fill rows from top to bottom, more on the wider rows
+ let R=1;while(R*(R+1)/2<n)R++
+ const rows=Array.from({length:R},(_,k)=>k+1);for(let extra=R*(R+1)/2-n,k=R-1;extra>0;extra--,k--)rows[k]-- // never more than one per row
+ let c=0;rows.forEach((m,k)=>{const y=52+(k+.5)/R*128,half=(y-30)*.37,gap=2*half/m,rad=Math.min(7.5,58/R,gap*.46)
+  for(let j=0;j<m;j++){const b=mk('g',{class:'ball'}),x=80-half+gap*(j+.5),yy=y+(j%2?2.5:-1.5);b.style.animationDelay=.3+c++*.045+'s';b.append(mk('rect',{x:x-rad*.28,y:yy-rad*1.22,width:rad*.56,height:rad*.4,fill:'#e0b040'}),mk('circle',{cx:x,cy:yy,r:rad,fill:`url(#${g})`}));svg.append(b)}})
+ if(top){let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?6:14;d+=(k?'L':'M')+(80+q*Math.cos(a)).toFixed(1)+' '+(18+q*Math.sin(a)).toFixed(1)}svg.append(mk('path',{d:d+'Z',fill:'#ffd35c',stroke:'#c99a2e'}))}
+ return el('div',{className:'tree'+(top?' top':'')},svg,el('span',{},p.name),el('span',{},String(p.score)))
 }
 // Ranked list with bars, for the start of a round and the end of the game
 function standings(note){
@@ -204,7 +255,7 @@ function round(){
 }
 function ask(){
  const q=deck[n],p=players[q.player];let pick=-1;globe.idle(q.round===1)
- const stakes=STAKES.map((s,i)=>el('button',{disabled:true,onclick:()=>lock(pick,s)},S.stakes[i],el('span',{},S.bet(s.win,s.lose))))
+ const stakes=STAKES.map((s,i)=>el('button',{disabled:true,onclick:()=>lock(pick,s)},el('span',{className:'hang',ariaHidden:'true'},...Array.from({length:s.win/10},()=>bauble(q.player))),S.stakes[i],el('span',{},S.bet(s.win,s.lose))))
  const pair=el('div',{className:'pair'},...[q.a,q.b].map((c,i)=>el('button',{className:'city',onclick(){pick=i;play([i?587:523],0,.5);[...pair.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));pair.classList.add('chosen');stakes.forEach(b=>b.disabled=false)}},c.name,el('span',{},c.country))))
  ;[...pair.children].forEach(b=>b.setAttribute('aria-pressed',false))
  const top=el('div',{},el('span',{className:'tag'},S.of(n+1,deck.length)));if(q.tricky)top.append(el('span',{className:'tag t'},'🎄 '+S.tricky))
@@ -245,7 +296,7 @@ function finish(){
  const missed=deck.filter(q=>!q.ok)
  if(missed.length)kids.push(el('h2',{},S.missed),el('table',{},...missed.map(q=>{const w=winner(q.a,q.b)?[q.b,q.a]:[q.a,q.b];return el('tr',{},...(players.length>1?[el('td',{},players[q.player].name)]:[]),el('td',{},el('b',{},w[0].name),' '+deg(w[0])),el('td',{},w[1].name+' '+deg(w[1])))})))
  else kids.push(el('p',{},S.perfect))
- show(title,...kids);$('board').hidden=true;document.body.classList.add('end');next(S.again,home)
+ show(title,...kids);$('board').hidden=true;document.body.classList.add('end');$('forest').classList.toggle('still',!motion);$('trees').replaceChildren(...players.map((p,i)=>tree(p,i,p.score===top)));next(S.again,home)
 }
 home()
 // A two-second opening, once per visit. Any tap or key skips it; it never plays with animation off.
