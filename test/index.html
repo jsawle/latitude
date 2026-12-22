@@ -9,7 +9,7 @@ button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:14p
 button{cursor:pointer;border:0}
 :focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px #08213a}
 .skip{position:absolute;left:8px;top:-80px;z-index:9;background:#fff;color:var(--ink);padding:10px 16px;border-radius:10px}.skip:focus{top:8px}
-#app{position:relative;z-index:1;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,42fr) minmax(0,58fr) auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#app{position:relative;z-index:1;height:100vh;height:100dvh;display:grid;--g:.42;grid-template-rows:auto minmax(calc((100dvh - 115px)*var(--g)),1fr) minmax(0,auto) auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 header{display:flex;align-items:center;gap:8px;padding:6px 12px}
 header h1{font-size:22px;margin:0;color:var(--gold);flex:1;line-height:1.1}header h1 small{display:block;font-size:12px;font-weight:600;color:#d3e6f5}
 .icon{width:44px;padding:0;background:#ffffff1f;font-size:19px}
@@ -22,7 +22,7 @@ header h1{font-size:22px;margin:0;color:var(--gold);flex:1;line-height:1.1}heade
 #tools{position:absolute;right:8px;bottom:6px;display:grid;gap:6px}#tools button{background:#061a2fcc;border:1px solid #ffffff55;width:44px;font-size:19px;padding:0}
 #look{position:absolute;left:8px;top:6px;padding:0 14px;font-size:15px;font-weight:700;background:#061a2fe6;border:1px solid #ffffff55}
 #panel{min-height:0;display:flex;flex-direction:column;background:#fffaf0;color:var(--ink);border-radius:26px 26px 0 0;box-shadow:0 -6px 30px #0006;overflow:hidden;position:relative}
-#body{flex:1;min-height:0;overflow:auto;padding:14px 16px 8px}
+#body{flex:1 1 auto;min-height:0;overflow:auto;padding:14px 16px 8px}
 #foot{padding:8px 16px 12px}
 #foot button{width:100%;min-height:52px;background:var(--red);color:#fff;font-weight:800;font-size:19px;box-shadow:0 4px #7f1629;overflow-wrap:anywhere}
 .rank small{display:block;font-size:14px;font-weight:600}.rank li>span:last-child{text-align:right;flex:none}.rank li{align-items:center}.rank li>span:first-child{min-width:0}
@@ -91,10 +91,10 @@ dialog button{background:var(--red);color:#fff;font-weight:800;padding:0 24px;ma
  header{grid-column:1/-1;padding:8px 20px}#stage{grid-row:2/4}#panel{border-radius:26px 0 0 0}footer{padding-left:24px!important;padding-right:24px!important}#body{padding:20px 24px 8px}#foot{padding:8px 24px 14px}
  h2{font-size:clamp(23px,2.6vw,34px)}
 }
-@media(max-width:480px) and (orientation:portrait){#app{grid-template-rows:auto minmax(0,33fr) minmax(0,67fr) auto}#board{padding:7px 10px;gap:5px}#board li{padding:3px 2px 2px}#board span{font-size:12px}#board strong{font-size:22px}.home #app{grid-template-rows:auto minmax(0,27fr) minmax(0,73fr) auto}.home #body p{margin-bottom:8px}.home .langs{margin-bottom:9px;gap:5px}.langs a{font-size:14px;padding:4px 8px;min-height:30px}.ask #body h2{font-size:21px;margin-bottom:6px}.ask #foot{display:none}.ask .tag{margin-bottom:7px}.ask .city{min-height:74px;padding:8px 6px}.ask fieldset{margin-top:13px}}
+@media(max-width:480px) and (orientation:portrait){#app{--g:.33}#board{padding:7px 10px;gap:5px}#board li{padding:3px 2px 2px}#board span{font-size:12px}#board strong{font-size:22px}.home #app{--g:.27}.home #body p{margin-bottom:8px}.home .langs{margin-bottom:9px;gap:5px}.langs a{font-size:14px;padding:4px 8px;min-height:30px}.ask #body h2{font-size:21px;margin-bottom:6px}.ask #foot{display:none}.ask .tag{margin-bottom:7px}.ask .city{min-height:74px;padding:8px 6px}.ask fieldset{margin-top:13px}}
 @media(max-width:400px){header h1{font-size:19px}.stakes span{font-size:13px}}
 @media(max-height:600px){.city{min-height:64px;padding:8px 6px}fieldset{margin-top:10px}#body{padding-top:10px}h2{font-size:22px;margin-bottom:8px}#foot{padding-top:4px;padding-bottom:8px}}
-@media(max-height:600px) and (orientation:portrait){#app{grid-template-rows:auto minmax(0,27fr) minmax(0,73fr) auto}#rec{display:none}.pin{font-size:12px}#look{padding:0 9px;font-size:13px}}
+@media(max-height:600px) and (orientation:portrait){#app{--g:.27}#rec{display:none}.pin{font-size:12px}#look{padding:0 9px;font-size:13px}}
 @media(max-height:430px){#board{position:fixed;left:8px;bottom:8px;width:calc(57vw - 76px);border-radius:16px;z-index:2;padding:5px 7px;background:#08213ae6}#board li{padding:2px}#board span{font-size:12px}#board strong{font-size:19px}.ask #body h2,.ask #body h2+div{display:inline-block;margin:0 8px 4px 0;font-size:18px}.ask .tag{margin:0 4px 0 0;font-size:13px}.ask fieldset{margin-top:7px}.ask #body{padding-top:7px}#foot:empty{display:none}.bb{--s:13px}.hang{top:-8px}.ask legend{margin-bottom:8px!important}.city{min-height:48px!important;font-size:18px;padding:4px!important}.city span{display:inline-block;margin-left:6px;font-size:13px;overflow-wrap:normal}legend{margin-bottom:2px;font-size:15px}.stakes button{padding:3px 2px;font-size:14px}.stakes span{font-size:13px}header h1 small{display:none}header{padding-top:4px;padding-bottom:4px}}
 @media(max-width:340px){.ask #body h2{font-size:18px}.stakes{gap:5px}.stakes button{font-size:13px}.stakes span{font-size:12px}}
 @media(max-height:335px){.ask #body h2,.ask #body h2+div{font-size:16px;margin-bottom:2px}.ask .city{min-height:44px!important}.ask legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
@@ -108,7 +108,7 @@ dialog button{background:var(--red);color:#fff;font-weight:800;padding:0 24px;ma
 <section id=stage><canvas id=globe tabindex=0 role=application aria-label="3D globe. Arrow keys turn it, plus and minus zoom. Every answer is also given in words."></canvas><div id=labels aria-hidden=true></div><div id=forest aria-hidden=true><div id=trees></div></div>
 <button id=look hidden></button><div id=tools><button id=rec hidden>↺</button><button id=zin aria-label="Zoom in">＋</button><button id=zout aria-label="Zoom out">－</button></div></section>
 <main id=panel tabindex=-1><ul id=board hidden></ul><div id=body tabindex=0 role=region aria-label=Game></div><div id=foot></div></main>
-<footer><span><span id=credit>Loading imagery…</span> · v1.17</span><a id=by href="https://uk.linkedin.com/in/jason-sawle-68a7861a" target=_blank rel="noopener noreferrer"><span id=byText>Created by</span>&nbsp;Jason Sawle<span class=sr id=newTab></span></a></footer>
+<footer><span><span id=credit>Loading imagery…</span> · v1.18</span><a id=by href="https://uk.linkedin.com/in/jason-sawle-68a7861a" target=_blank rel="noopener noreferrer"><span id=byText>Created by</span>&nbsp;Jason Sawle<span class=sr id=newTab></span></a></footer>
 </div><div id=curtain hidden aria-hidden=true></div><div id=fx aria-hidden=true></div><div id=say class=sr aria-live=polite></div>
 <dialog id=about aria-labelledby=at><h2 id=at></h2>
 <p id=how1></p>
@@ -123,7 +123,7 @@ const $=i=>document.getElementById(i),body=$('body'),foot=$('foot'),say=t=>$('sa
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
 const deg=c=>S.deg(c.lat)
 // Fill in the fixed text in the chosen language
-const VERSIONS=['1.17 (test)','1.5','1.3','1.2','1.2','1.3']
+const VERSIONS=['1.18 (test)','1.5','1.3','1.2','1.2','1.3']
 document.documentElement.lang=lang;document.title=S.title+' · '+S.tagline
 for(const [id,t] of Object.entries({skipLink:S.skipLink,brand:S.title,credit:S.loading,byText:S.by,newTab:S.newTab,at:S.how,how1:S.how1,how2:S.how2,sources:S.sources,aboutClose:S.close}))$(id).textContent=t
 for(const [id,t] of Object.entries({soundBtn:S.sound,motionBtn:S.motion,aboutBtn:S.about,stage:S.globe,globe:S.globeHelp,body:S.game,zin:S.zoomIn,zout:S.zoomOut,rec:S.recentre}))$(id).setAttribute('aria-label',t)
