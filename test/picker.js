@@ -1,4 +1,4 @@
-// Question picker 1.1 and scoring 1.0
+// Question picker 1.1 and scoring 1.1
 import rows from './cities.js'
 export const cities=rows.map(([name,country,lat,lon,fact])=>({name,country,lat,lon,fact}))
 const by=new Map(cities.map(c=>[c.name,c]))
@@ -80,8 +80,8 @@ export function plan(players,laps){
   return deck
 }
 // Stakes reward knowing how sure you are: "Certain" only pays off if you are right more than 4 times in 5.
-export const STAKES=[{name:'Just a guess',win:1,lose:0},{name:'Fairly sure',win:2,lose:2},{name:'Certain!',win:3,lose:6}]
-export const START=10
+export const STAKES=[{name:'Just a guess',win:10,lose:0},{name:'Fairly sure',win:20,lose:20},{name:'Certain!',win:30,lose:60}]
+export const START=100
 // Other cities close to the same line, favouring those far away around the world
 export const neighbours=(c,not)=>cities.filter(x=>x!==c&&x!==not&&Math.abs(x.lat-c.lat)<=1).sort((x,y)=>apart(y,c)-apart(x,c)).slice(0,3)
 export {TWISTERS}
