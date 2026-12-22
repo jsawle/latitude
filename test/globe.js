@@ -1,4 +1,4 @@
-// Globe model 1.4: a true 3D Earth with latitude rings, pins and a sleigh.
+// Globe model 1.5: a true 3D Earth with latitude rings, pins and a sleigh.
 import * as T from './vendor/three.js'
 import land from './land.js'
 const R=Math.PI/180, TILES='https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer'
@@ -13,7 +13,7 @@ class Parallel extends T.Curve{
 }
 const ease=t=>t<.5?4*t**3:1-(-2*t+2)**3/2
 
-export function createGlobe(canvas,labelBox,{onCredit,avoid,words,onClose=()=>{}}){
+export function createGlobe(canvas,labelBox,{onCredit,avoid,words,onClose=()=>{},onMoved=()=>{}}){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,2))
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.1,50)
@@ -99,7 +99,7 @@ export function createGlobe(canvas,labelBox,{onCredit,avoid,words,onClose=()=>{}
     camera.fov=2*Math.atan(Math.tan(19*R)/Math.min(1,camera.aspect))/R;camera.updateProjectionMatrix()}
   new ResizeObserver(size).observe(canvas);size()
 
-  function go(v,ms){return new Promise(ok=>{
+  function go(v,ms){onMoved(false);return new Promise(ok=>{
     moved?.();if(!motion||!ms){Object.assign(view,v,{lon:wrap(v.lon)});moved=null;ok();return}
     from={...view};to={...v,lon:view.lon+wrap(v.lon-view.lon)};moveT=0;moveD=ms;moved=ok})}
 
@@ -192,8 +192,8 @@ export function createGlobe(canvas,labelBox,{onCredit,avoid,words,onClose=()=>{}
   // Drag, pinch, wheel, keyboard and buttons all steer the same view
   const pointers=new Map();let pinch=0
   const stop=()=>{if(moved){const f=moved;moved=null;f()}}
-  const turn=(x,y)=>{stop();view.lon=wrap(view.lon+x);view.lat=clamp(view.lat+y,-88,88)}
-  const zoom=f=>{stop();view.d=clamp(1+(view.d-1)*f,1.4,5)}
+  const turn=(x,y)=>{stop();onMoved(true);view.lon=wrap(view.lon+x);view.lat=clamp(view.lat+y,-88,88)}
+  const zoom=f=>{stop();onMoved(true);view.d=clamp(1+(view.d-1)*f,1.4,5)}
   canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);pinch=0})
   canvas.addEventListener('pointermove',e=>{
     const p=pointers.get(e.pointerId);if(!p)return
