@@ -1,0 +1,404 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Latitude – The Higher or Lower Geography Knowledge Game</title>
+<style>
+*{box-sizing:border-box}body{margin:0;text-align:center;background:radial-gradient(ellipse at 50% 65%,#126074,#082743 60%,#04162e);color:#fff9e7;font:600 16px system-ui;min-height:100svh;display:grid;place-items:center}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:-1;width:100%;height:100%}
+main{width:min(94vw,650px);padding:18px 0 27px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-size:14px;background:#051831aa;padding:10px 16px;border:1px solid #ffffff35;border-radius:40px}
+b,em{color:#ffd47c}h1,h2{font-family:Georgia,serif;margin:6px 0;line-height:1.03}h1{font-size:clamp(36px,8vw,66px);letter-spacing:-2px}h2{font-size:clamp(27px,5vw,40px);margin:12px auto 20px}small{display:block;letter-spacing:3px;font-size:11px;color:#ffd47c;margin:19px 0 9px}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}button:focus-visible{outline:3px solid white;outline-offset:5px}
+#earth{width:min(70vw,32svh,350px);border-radius:50%;overflow:hidden;aspect-ratio:1;height:min(70vw,32svh,350px);touch-action:none;cursor:grab;display:block;margin:auto}
+.cap{margin:26px auto 0;width:51px;height:18px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(90deg,#c08035,#ffdc88 6px);position:relative}.cap:before{content:'';position:absolute;width:14px;height:14px;border:3px solid #edb960;border-radius:50%;top:-17px;left:15px}
+.row{position:relative;align-items:stretch;gap:22px}.choice,#next{border-radius:18px;background:linear-gradient(#d84151,#ae1836);box-shadow:0 5px #73112b,inset 0 0 0 2px #ffffff40;padding:17px 5px;flex:1;min-width:0;font:bold clamp(19px,4vw,30px) Georgia;overflow-wrap:anywhere}
+.choice+button{background:linear-gradient(#098578,#006157);box-shadow:0 5px #003c3a,inset 0 0 0 2px #ffffff42}
+.choice span{display:block;font:600 14px system-ui;margin-top:5px}.choice:enabled:hover,#next:hover{transform:translateY(-3px)}.choice:disabled{cursor:default;opacity:1}.winner{outline:3px solid #ffda74;outline-offset:3px}
+.row:after{content:'or';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff2d6;color:#152e43;border-radius:50%;padding:9px;font:italic bold 17px Georgia}.answered:after{display:none}
+#next{background:#ffd47c;color:#142943;font:800 17px system-ui;box-shadow:0 4px #b17737;padding:12px 35px;margin-top:19px}
+p{font-size:14px;margin:16px 0 0;color:#def6ff;text-shadow:0 1px 4px #00172a}dialog{border:1px solid #7dbdc9;border-radius:20px;background:#092e45;color:white;max-width:min(400px,90vw);padding:28px}dialog::backdrop{background:#021223cc}dialog button{margin:20px 5px 0;color:#ffd47c}#dots{display:flex;gap:5px;justify-content:center;margin-top:15px}i{height:7px;width:7%;border-radius:6px;background:#ffffff30}
+@media(max-height:730px){small{margin:9px auto}h1{font-size:34px}#earth{width:min(31svh,60vw);height:min(31svh,60vw)}.choice{padding:10px 3px}h2{margin:10px auto 13px}main{padding:8px 0 18px}}
+[hidden]{display:none!important}
+body{line-height:1.45}main{padding:16px 0}button,input,select{min-height:46px;font:inherit;border-radius:14px;padding:10px 15px}
+button{border:1px solid #779bad;background:#0d3950}button:hover{background:#195973}
+:focus-visible{outline:3px solid #ffdd80!important;outline-offset:3px}
+h1{font-size:clamp(34px,7vw,55px)}h2{font-size:clamp(25px,5vw,35px);line-height:1.18;margin:12px 0}
+#earth{width:min(46vw,23svh,215px);height:auto;box-shadow:0 0 28px #73eef042;border:1px solid #99dbea}
+.cap{height:12px;width:42px;margin-top:21px}.cap:before{left:12px}
+.panel{background:#061f35f5;border:1px solid #477285;border-radius:24px;padding:clamp(14px,3vw,23px);margin:14px auto 0}
+.flex{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.flex>*{flex:1;min-width:0}label{display:block;text-align:left;margin:10px 0}
+input,select{display:block;width:100%;margin-top:4px;background:#edfafd;color:#0b3042;border:none}
+.primary,button[aria-pressed=true]{background:#ffda85;color:#092338;border-color:#ffe8ab;font-weight:800}
+.primary{margin-top:14px;width:100%;box-shadow:0 4px #b47534}
+.primary:hover{background:#ffecaa}
+#detail,#advance{overflow-wrap:anywhere}
+#bar{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:14px}
+#score,#player{overflow-wrap:anywhere}
+#counter{font-size:25px;color:#ffdb80;font-variant-numeric:tabular-nums}
+progress{width:100%;accent-color:#5de3cb}
+#options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:19px 0 10px}
+#options button{min-height:112px;padding:12px 5px;font-size:clamp(18px,4vw,26px);overflow-wrap:anywhere}
+#options span{display:block;font:600 15px system-ui}
+p{margin:9px 0;font-size:16px;line-height:1.45}a{color:#acf5ff}
+#card{text-align:left;background:#fff6e2;color:#123143;border-radius:18px;padding:14px 18px;margin:12px 0}#card p{color:inherit;text-shadow:none}#card h2{font: bold 25px Georgia;margin:0}
+#cityView{height:clamp(255px,37svh,400px);background:#0a2c42;border-radius:14px;overflow:hidden;text-align:left}
+#credit,.meta{font-size:12px;line-height:1.45;color:#c0e1ef;margin-top:12px}
+#switches button{overflow-wrap:anywhere}
+#message{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#advance{position:sticky;bottom:10px;z-index:2}
+@media(max-width:380px){.flex{gap:7px}button{padding:10px 8px}.panel{padding:12px}#options{grid-template-columns:1fr}#options button{min-height:74px}}
+@media(max-height:550px){#ornament{float:left;width:29%;margin-right:2%}#earth{width:95%}#play{overflow:hidden}#options button{min-height:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;transform:none!important}}
+</style><link rel=stylesheet href=https://js.arcgis.com/4.32/esri/themes/dark/main.css>
+<canvas aria-hidden=true id=sky></canvas><main>
+<div id=brand><small>✦ CHRISTMAS EDITION ✦</small><h1>Latitude</h1><div style="font:italic bold clamp(16px,4vw,22px) Georgia;color:#ffd47c">The Higher or Lower Geography Knowledge Game</div></div>
+<div id=bar hidden><span id=progressText></span><button onclick="quit.showModal()">End game</button></div>
+<div id=ornament><div class=cap></div><canvas id=earth width=600 height=600 aria-label="Earth with satellite imagery. City latitudes are also listed below." role=img></canvas></div>
+<form class=panel id=setup>
+<div class=flex><button type=button id=solo aria-pressed=true onclick="mode(1)">1 player</button><button type=button id=duo aria-pressed=false onclick="mode(2)">2 players</button></div>
+<div class=flex><label>Player 1<input id=firstName placeholder="Your name" maxlength=18 autocomplete=off></label><label id=secondLabel hidden>Player 2<input id=secondName placeholder="Their name" maxlength=18 autocomplete=off></label></div>
+<label>Time per answer<select id=timing><option value=60>60 seconds · speed bonus</option><option value=0>Untimed · relaxed play</option></select></label>
+<p>120 cities. Three rounds of five. Go north, go south, then compare opposite sides of the equator.</p>
+<p id=multirules hidden>Share one screen. Look away while the other player answers. Both get the same question and their own clock.</p>
+<button class=primary>Start game →</button></form>
+<section class=panel hidden id=play>
+<div id=score></div><h1 id=titleText tabindex=-1></h1>
+<div id=detail></div>
+<div id=clock hidden><div role=timer id=counter></div><progress max=60 id=meter aria-label="Seconds remaining"></progress></div>
+<div id=options hidden></div>
+<div hidden id=reveal>
+<div class=flex id=switches></div>
+<article id=card></article>
+<div id=cityView role=region aria-label="3D OpenStreetMap city map"></div>
+<p id=mapStatus role=status></p><a id=osmlink target=_blank rel=noopener>Explore on OpenStreetMap ↗</a>
+<p class=meta>© <a href=https://www.openstreetmap.org/copyright>OpenStreetMap contributors</a> · Population estimates rounded from <a href=https://www.geonames.org/>GeoNames</a> (CC BY). Dates and boundaries vary.</p></div>
+<button id=advance class=primary></button></section>
+<div aria-live=assertive id=message></div><div id=credit>Esri World Imagery</div>
+<dialog id=quit><h2>End this game?</h2><p>Scores will be lost. The clock keeps running.</p><button onclick="quit.close()">Keep playing</button><button onclick="quit.close();home()">End game</button></dialog>
+</main>
+<script>
+const sky=document.querySelector('#sky'),s=sky.getContext('2d')
+function scene(){
+let w=sky.width=innerWidth,h=sky.height=innerHeight
+for(let j=0;j<w*h/3100;j++){
+let x=Math.random()*w,y=Math.random()*h
+s.fillStyle='rgba(255,255,255,'+Math.random()*.8+')';s.beginPath();s.arc(x,y,Math.random()*1.7,0,7);s.fill()
+if(j%15===0){s.fillStyle='#ffda84';s.font='19px Georgia';s.fillText('✦',x,y)}}
+for(let k=0;k<2;k++)for(let x=0;x<w+55;x+=k?49:27){
+let a=(.08+.42*Math.pow(Math.abs(x/w-.5)*2,4))*h*(.45+Math.random()*.6)
+s.fillStyle=k?'#04182c':'#105067'
+for(let j=0;j<4;j++){s.beginPath();s.moveTo(x,h-a+j*a*.18);s.lineTo(x-a*(.1+j*.035),h-a*.54+j*a*.18);s.lineTo(x+a*(.1+j*.035),h-a*.54+j*a*.18);s.fill()}}
+}
+onresize=scene;scene()
+const cities=`London|England|51.51|-.13
+Budapest|Hungary|47.5|19.04
+Edinburgh|Scotland|55.95|-3.19
+New York|USA|40.71|-74
+Vancouver|Canada|49.28|-123.12
+Paris|France|48.86|2.35
+Rome|Italy|41.9|12.5
+Toronto|Canada|43.65|-79.38
+Oslo|Norway|59.91|10.75
+Reykjavík|Iceland|64.15|-21.94
+Helsinki|Finland|60.17|24.94
+Dublin|Ireland|53.35|-6.26
+Madrid|Spain|40.42|-3.7
+Athens|Greece|37.98|23.73
+Tokyo|Japan|35.68|139.69
+Seoul|South Korea|37.57|126.98
+Beijing|China|39.9|116.41
+Delhi|India|28.61|77.21
+Cairo|Egypt|30.04|31.24
+Dubai|UAE|25.2|55.27
+Berlin|Germany|52.52|13.4
+Chicago|USA|41.88|-87.63
+Rovaniemi|Finland|66.5|25.73
+Prague|Czechia|50.08|14.44
+Sydney|Australia|-33.87|151.21
+Auckland|New Zealand|-36.85|174.76
+Wellington|New Zealand|-41.29|174.78
+Melbourne|Australia|-37.81|144.96
+Perth|Australia|-31.95|115.86
+Cape Town|South Africa|-33.92|18.42
+Durban|South Africa|-29.86|31.02
+Nairobi|Kenya|-1.29|36.82
+Lima|Peru|-12.05|-77.04
+Santiago|Chile|-33.45|-70.67
+Buenos Aires|Argentina|-34.6|-58.38
+Rio de Janeiro|Brazil|-22.91|-43.17
+São Paulo|Brazil|-23.55|-46.63
+Ushuaia|Argentina|-54.8|-68.3
+Hobart|Australia|-42.88|147.33
+Brisbane|Australia|-27.47|153.03
+Darwin|Australia|-12.46|130.84
+Jakarta|Indonesia|-6.21|106.85
+Harare|Zimbabwe|-17.83|31.05
+Windhoek|Namibia|-22.56|17.08
+Maputo|Mozambique|-25.97|32.57
+Lusaka|Zambia|-15.42|28.28
+La Paz|Bolivia|-16.5|-68.15
+Montevideo|Uruguay|-34.9|-56.16
+Lisbon|Portugal|38.73|-9.15
+Barcelona|Spain|41.39|2.16
+Amsterdam|Netherlands|52.37|4.89
+Brussels|Belgium|50.85|4.35
+Vienna|Austria|48.21|16.37
+Warsaw|Poland|52.23|21.01
+Stockholm|Sweden|59.33|18.07
+Copenhagen|Denmark|55.68|12.57
+Glasgow|Scotland|55.87|-4.26
+Cardiff|Wales|51.48|-3.18
+Manchester|England|53.48|-2.24
+Belfast|Northern Ireland|54.6|-5.93
+Venice|Italy|45.44|12.33
+Istanbul|Türkiye|41.01|28.95
+Mumbai|India|19.07|72.88
+Bangkok|Thailand|13.75|100.5
+Singapore|Singapore|1.29|103.85
+Manila|Philippines|14.6|120.98
+Hanoi|Vietnam|21.02|105.84
+Hong Kong|China|22.28|114.17
+Osaka|Japan|34.69|135.5
+Kyoto|Japan|35.02|135.75
+Boston|USA|42.36|-71.06
+Seattle|USA|47.61|-122.33
+San Francisco|USA|37.77|-122.42
+Los Angeles|USA|34.05|-118.24
+Miami|USA|25.77|-80.19
+New Orleans|USA|29.95|-90.08
+Montreal|Canada|45.51|-73.59
+Ottawa|Canada|45.41|-75.7
+Mexico City|Mexico|19.43|-99.13
+Havana|Cuba|23.13|-82.38
+Bogotá|Colombia|4.61|-74.08
+Accra|Ghana|5.56|-0.2
+Lagos|Nigeria|6.45|3.39
+Dakar|Senegal|14.69|-17.44
+Christchurch|New Zealand|-43.53|172.63
+Dunedin|New Zealand|-45.87|170.5
+Queenstown|New Zealand|-45.03|168.66
+Adelaide|Australia|-34.93|138.6
+Canberra|Australia|-35.28|149.13
+Cairns|Australia|-16.92|145.77
+Gold Coast|Australia|-28.0|153.43
+Alice Springs|Australia|-23.7|133.88
+Suva|Fiji|-18.14|178.43
+Port Moresby|Papua New Guinea|-9.48|147.15
+Denpasar|Indonesia|-8.65|115.22
+Surabaya|Indonesia|-7.25|112.75
+Bandung|Indonesia|-6.92|107.61
+Johannesburg|South Africa|-26.2|28.04
+Pretoria|South Africa|-25.74|28.19
+Gqeberha|South Africa|-33.96|25.61
+Bloemfontein|South Africa|-29.12|26.21
+Gaborone|Botswana|-24.65|25.91
+Victoria Falls|Zimbabwe|-17.93|25.83
+Dar es Salaam|Tanzania|-6.82|39.27
+Dodoma|Tanzania|-6.17|35.74
+Kigali|Rwanda|-1.95|30.06
+Antananarivo|Madagascar|-18.91|47.54
+Port Louis|Mauritius|-20.16|57.5
+Luanda|Angola|-8.84|13.23
+Kinshasa|DR Congo|-4.33|15.31
+Quito|Ecuador|-0.23|-78.52
+Guayaquil|Ecuador|-2.2|-79.89
+Cusco|Peru|-13.53|-71.97
+Arequipa|Peru|-16.4|-71.54
+Asunción|Paraguay|-25.29|-57.65
+Córdoba|Argentina|-31.41|-64.19
+Rosario|Argentina|-32.95|-60.64
+Mendoza|Argentina|-32.89|-68.85
+Brasília|Brazil|-15.78|-47.93
+Salvador|Brazil|-12.98|-38.49`.split('\n').map(r=>{let [name,country,a,b]=r.split('|');return {name,country,a:+a,b:+b}})
+const rad=Math.PI/180,colors=['#ff6479','#52ffcf']
+let deck,pair,n=0,shown=false,centre
+const diff=x=>((x%360+540)%360)-180
+let angle=0,drag=null,pixels,goal=0
+const g=earth.getContext('2d')
+function init(){sdk=true;window.require(["esri/Map","esri/views/SceneView"],()=>{});if(!reveal.hidden)zoomCity(activeCity);
+window.require(['esri/layers/TileLayer'],TileLayer=>{
+const layer=new TileLayer({url:'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer'})
+const buffer=document.createElement('canvas')
+buffer.width=buffer.height=1024
+const ctx=buffer.getContext('2d')
+layer.load().then(()=>{credit.textContent='Powered by Esri · '+layer.copyright
+return Promise.all(Array.from({length:16},async(_,i)=>{
+let row=i>>2,col=i%4
+let tile=await layer.fetchTile(2,row,col)
+ctx.drawImage(tile,col*256,row*256)
+} ))}).then(()=>{pixels=ctx.getImageData(0,0,1024,1024).data;paint()}).catch(failed)
+},failed)}
+function failed(){credit.textContent='Esri imagery unavailable. The latitude grid still works.'}
+function draw(){goal=shown?centre:n*32;angle=goal+(matchMedia('(prefers-reduced-motion: reduce)').matches?0:22);paint()}
+function paint(){
+let frame=g.createImageData(600,600),data=frame.data
+for(let j=0;j<600;j++){
+let y=(299.5-j)/300,lat=Math.asin(y)/rad,r=Math.sqrt(1-y*y),row=Math.min(1023,Math.max(0,Math.floor(512-512/Math.PI*Math.asinh(Math.tan(lat*rad)))))*1024
+for(let i=Math.ceil(299.5-300*r);i<=299.5+300*r;i++){
+let x=(i-299.5)/300,z=Math.sqrt(Math.max(0,r*r-x*x)),lon=diff(angle+Math.atan2(x,z)/rad)
+let u=(row+Math.floor((lon+180)*1024/360))*4,k=(j*600+i)*4,l=.68+.5*z-.1*x,t=95*(1-z)**4
+if(Math.abs(lat%15)<.22||Math.abs(lon%15)<.22)t+=30
+for(let m=0;m<3;m++)data[k+m]=(pixels?pixels[u+m]:[9,71,117][m])*l+t
+data[k+3]=255
+}}
+g.putImageData(frame,0,0)
+if(!shown)return
+pair.forEach(({a},i)=>{
+let y=300-300*Math.sin(a*rad),r=300*Math.cos(a*rad)
+g.beginPath();g.moveTo(300-r,y);g.lineTo(300+r,y);g.strokeStyle='#062342';g.lineWidth=8;g.stroke();g.strokeStyle=colors[i];g.lineWidth=5;g.stroke()})
+pair.forEach(({a,b},i)=>{
+if(Math.abs(diff(b-angle))>90)return
+let x=300+300*Math.cos(a*rad)*Math.sin((b-angle)*rad),y=300-300*Math.sin(a*rad)
+g.beginPath();g.arc(x,y,19,0,7);g.fillStyle=colors[i];g.fill();g.lineWidth=4;g.strokeStyle='white';g.stroke();g.font='bold 25px Arial';g.textAlign='center';g.fillStyle='#051831';g.fillText('AB'[i],x,y+9)})
+}
+
+earth.onpointerdown=e=>{earth.setPointerCapture(e.pointerId);drag=e.clientX}
+earth.onpointermove=e=>{if(drag!==null){angle-=(e.clientX-drag)*160/earth.clientWidth;goal=angle;drag=e.clientX;paint()}}
+earth.onlostpointercapture=()=>drag=null
+setInterval(()=>{if(drag===null&&Math.abs(diff(goal-angle))>.1){angle+=diff(goal-angle)*.22;paint()}},45)
+
+const notes=[["Cool and often damp", "Adele", "The Prime Meridian runs through Greenwich in London.", 8961989], ["Cold with occasional snow", "Harry Houdini", "Buda and Pest sit on opposite banks of the Danube.", 1741041], ["Cold and breezy", "Alexander Graham Bell", "Arthur’s Seat is the remains of an ancient volcano.", 514990], ["Cold with possible snow", "Lady Gaga", "Central Park has a castle called Belvedere.", 8804190], ["Mild and rainy", "Ryan Reynolds", "Stanley Park has a seawall you can cycle around.", 662248], ["Chilly and cloudy", "Claude Monet", "The Eiffel Tower grows slightly taller in summer heat.", 2138551], ["Cool with rain showers", "Ennio Morricone", "The Pantheon has an open hole in its roof called the oculus.", 2318895], ["Cold with snow showers", "Drake", "The CN Tower has a glass floor above the city.", 2794356], ["Freezing with snow", "Edvard Munch", "Oslo sends London a Christmas tree each year.", 1082575], ["Cold, dark and windy", "Björk", "Geothermal water heats homes across the city.", 118918], ["Freezing with short days", "Tove Jansson", "You can take a ferry to a sea fortress called Suomenlinna.", 658864], ["Cool and wet", "Oscar Wilde", "The River Liffey splits the city into north and south.", 1024027], ["Cool with frosty nights", "Penélope Cruz", "A statue of a bear reaching up a tree stands in Puerta del Sol.", 3255944], ["Mild with winter rain", "Giannis Antetokounmpo", "The first modern Olympic Games took place here in 1896.", 664046], ["Cool and often sunny", "Hayao Miyazaki", "A bronze statue at Shibuya station honours a dog named Hachikō.", 9733276], ["Cold and dry", "Actor Lee Min-ho", "A stream called Cheonggyecheon once lay hidden under a road.", 10349312], ["Freezing and dry", "Ai Weiwei", "The Forbidden City is surrounded by a moat.", 18960744], ["Mild days and foggy mornings", "Shah Rukh Khan", "The Red Fort gets its colour from red sandstone.", 11034555], ["Mild and mostly dry", "Naguib Mahfouz", "The Nile flows north through Cairo on its way to the Mediterranean.", 9606916], ["Warm and sunny", "Sheikh Mohammed bin Rashid", "Wooden boats called abras ferry people across Dubai Creek.", 3790000], ["Cold and overcast", "Marlene Dietrich", "A bear appears on Berlin’s flag.", 3426354], ["Cold with possible snow", "Walt Disney", "Engineers reversed the flow of the Chicago River.", 2664452], ["Snowy with very little daylight", "Lordi’s Mr Lordi", "You can cross the Arctic Circle at Santa Claus Village.", 65670], ["Cold with frosty mornings", "Franz Kafka", "The Old Town astronomical clock dates back to 1410.", 1165581], ["Warm and sunny", "Nicole Kidman", "The Opera House roof is covered in over a million tiles.", 5638830], ["Warm with passing showers", "Edmund Hillary", "Auckland sits on a volcanic field.", 1547200], ["Mild and windy", "Peter Jackson", "A bright red cable car climbs from the city to Kelburn.", 381900], ["Warm and changeable", "Kylie Minogue", "Melbourne has a free tram zone in its centre.", 5435590], ["Hot and dry", "Daniel Ricciardo", "Locals call the cooling sea breeze the Fremantle Doctor.", 2384371], ["Warm, dry and windy", "Abdullah Ibrahim", "The cloud spilling over Table Mountain is called the tablecloth.", 4772846], ["Hot and humid", "Hashim Amla", "A local dish called bunny chow serves curry in a hollowed loaf.", 3338026], ["Mild with rain showers", "Wangari Maathai", "Wild giraffes roam a national park beside the city.", 4397073], ["Warm and mostly dry", "Mario Vargas Llosa", "Lima sits in a coastal desert beside the Pacific Ocean.", 7737002], ["Warm and dry", "Pablo Neruda", "A funicular climbs San Cristóbal Hill.", 4837295], ["Hot with thunderstorms", "Jorge Luis Borges", "The colourful Caminito street is in the La Boca neighbourhood.", 2891082], ["Hot with tropical showers", "Tom Jobim", "A cable car carries passengers to the top of Sugarloaf Mountain.", 6747815], ["Warm with heavy showers", "Ayrton Senna", "The MASP art museum hangs above an open plaza.", 12400232], ["Cool with long days", "Explorer Thomas Bridges", "Ships leave here for Antarctica across the Drake Passage.", 56825], ["Mild with long days", "Errol Flynn", "A mountain called kunanyi / Mount Wellington overlooks the city.", 254930], ["Hot with thunderstorms", "Swimmer Cate Campbell", "South Bank has a sandy swimming beach beside the river.", 2780063], ["Hot, humid and stormy", "Jessica Mauboy", "The city was named after naturalist Charles Darwin.", 139902], ["Hot with monsoon rain", "Anggun", "The Thousand Islands form part of Jakarta’s administrative region.", 8540121], ["Warm with summer rain", "Kirsty Coventry", "The city was once known as Salisbury.", 1542813], ["Hot with afternoon showers", "Frankie Fredericks", "Windhoek pioneered recycling treated wastewater for drinking.", 386219], ["Hot and humid", "Eusébio", "A bright red iron house stands near the botanical gardens.", 1254837], ["Warm and rainy", "Dambisa Moyo", "The city takes its name from a local village leader.", 2212301], ["Cool with summer rain", "Jaime Escalante", "Cable cars carry commuters between La Paz and El Alto.", 2004652], ["Warm and breezy", "Luis Suárez", "The first football World Cup final was played here in 1930.", 1270737], ["Mild and rainy", "Fernando Pessoa", "The Santa Justa lift connects streets at different heights.", 517802], ["Cool and sunny", "Antoni Gaudí", "Park Güell has a winding bench covered in colourful mosaics.", 1686208], ["Chilly and damp", "Anne Frank", "Some canal houses lean forward to help hoist furniture upstairs.", 741636], ["Cool and damp", "René Magritte", "The Atomium looks like a giant iron crystal.", 1019022], ["Cold and cloudy", "Wolfgang Amadeus Mozart", "The Spanish Riding School trains Lipizzaner horses.", 1691468], ["Cold with possible snow", "Marie Curie", "A mermaid carrying a sword and shield is the city’s symbol.", 1702139], ["Cold and dark", "Alfred Nobel", "The Vasa Museum houses a ship that sank on its maiden voyage.", 1515017], ["Cold and windy", "Hans Christian Andersen", "A bronze Little Mermaid watches over the harbour.", 1153615], ["Cold and wet", "Charles Rennie Mackintosh", "The subway runs in a circle beneath the River Clyde.", 626410], ["Cool and rainy", "Shirley Bassey", "The castle grounds hide the remains of a Roman fort.", 372089], ["Cool and wet", "Emmeline Pankhurst", "A worker bee is one of the city’s symbols.", 568996], ["Cool and wet", "C. S. Lewis", "The Titanic was built here beside the River Lagan.", 348005], ["Chilly and misty", "Antonio Vivaldi", "A vaporetto is a public bus that travels on water.", 51298], ["Cool and rainy", "Orhan Pamuk", "A train tunnel under the Bosporus links Europe and Asia.", 15701602], ["Warm and dry", "Sachin Tendulkar", "Dabbawalas deliver home-cooked lunches across the city.", 12691836], ["Hot and mostly dry", "Jim Thompson", "The Thai name for Bangkok begins with Krung Thep.", 5104476], ["Hot with monsoon rain", "Joseph Schooling", "The Merlion statue has a lion’s head and a fish’s body.", 5638700], ["Warm and humid", "José Rizal", "Intramuros means inside the walls.", 1600000], ["Cool and cloudy", "Hồ Chí Minh", "Water puppeteers perform behind a screen in a pool.", 8053663], ["Mild and dry", "Bruce Lee", "Double-decker trams are nicknamed ding dings.", 7396076], ["Chilly and dry", "Naomi Osaka", "Takoyaki are round snacks filled with pieces of octopus.", 2753862], ["Cold and mostly dry", "Haruki Murakami", "Thousands of red torii gates line paths at Fushimi Inari.", 1463723], ["Cold with possible snow", "Benjamin Franklin", "A red trail on the pavement links historic sites.", 653833], ["Cool and rainy", "Jimi Hendrix", "The Space Needle was built for the 1962 World’s Fair.", 780995], ["Cool with rain", "Maya Angelou", "Underground cables pull the city’s famous cable cars.", 827526], ["Mild with cool nights", "Billie Eilish", "The Hollywood sign originally read Hollywoodland.", 3820914], ["Warm and mostly dry", "Gloria Estefan", "Wynwood is famous for enormous outdoor murals.", 487014], ["Mild and changeable", "Louis Armstrong", "The city sits on a bend of the Mississippi River.", 362701], ["Freezing and snowy", "Leonard Cohen", "An underground network links shops, offices and train stations.", 1762949], ["Freezing and snowy", "Margaret Atwood", "Part of the Rideau Canal becomes a skating rink when ice allows.", 1017449], ["Dry with cool nights", "Frida Kahlo", "Colourful boats travel along the canals of Xochimilco.", 12294193], ["Warm and breezy", "Celia Cruz", "The Malecón is a long promenade beside the sea.", 2163824], ["Mild with cool nights", "Fernando Botero", "On Sundays many streets open to cyclists and walkers.", 7674366], ["Hot and mostly dry", "Kwame Nkrumah", "Jamestown has a red-and-white lighthouse.", 1963264], ["Hot and humid", "Fela Kuti", "The Third Mainland Bridge crosses Lagos Lagoon.", 15388000], ["Warm and dry", "Youssou N’Dour", "The city occupies the tip of the Cape Verde Peninsula.", 2646503], ["Warm and breezy", "Ernest Rutherford", "People go punting through the city on the Avon River.", 419200], ["Mild and changeable", "Janet Frame", "Baldwin Street is famous for its spectacular slope.", 132800], ["Mild with long days", "AJ Hackett", "The nearby Kawarau Bridge is a famous bungy jumping spot.", 10442], ["Hot and dry", "Sia", "A ring of parklands surrounds the city centre.", 1469163], ["Warm with cool nights", "Walter Burley Griffin", "A lake takes its name from the designer of the capital.", 367752], ["Hot with tropical rain", "Cyclist Adam Hansen", "Boats head out from here to the Great Barrier Reef.", 153075], ["Warm and humid", "Margot Robbie", "One of its suburbs is called Surfers Paradise.", 640778], ["Very hot and dry", "Albert Namatjira", "A boat race takes place on the usually dry Todd River.", 25912], ["Hot with heavy showers", "Waisale Serevi", "Fiji’s capital is on the island of Viti Levu.", 77366], ["Hot and humid", "Michael Somare", "The national parliament’s design draws on traditional meeting houses.", 283733], ["Hot and rainy", "I Gusti Ngurah Rai", "A monument in Renon looks like a ceremonial bell.", 670210], ["Hot and rainy", "Sukarno", "A shark and a crocodile appear on the city’s emblem.", 3018022], ["Warm with thunderstorms", "Sukarno", "The city hosted the Asian-African Conference in 1955.", 2528163], ["Warm with thunderstorms", "Nelson Mandela", "A gold rush helped the city grow.", 9418183], ["Hot with thunderstorms", "Elon Musk", "Jacaranda flowers turn streets purple in spring.", 2112693], ["Warm and windy", "Siya Kolisi", "This city on Algoa Bay was once called Port Elizabeth.", 1050078], ["Hot with summer rain", "J. R. R. Tolkien", "Its nickname is the City of Roses.", 556637], ["Hot with showers", "Alexander McCall Smith", "The No. 1 Ladies’ Detective Agency stories are set here.", 246325], ["Hot with thunderstorms", "David Livingstone", "Spray rising from the nearby waterfall can look like smoke.", 35215], ["Hot and humid", "Julius Nyerere", "Ferries cross from the harbour to Zanzibar.", 5383728], ["Warm with rain", "Julius Nyerere", "The surrounding region grows grapes for wine.", 765179], ["Mild with rain", "Paul Kagame", "A monthly community work day is called Umuganda.", 1132686], ["Warm and rainy", "Queen Ranavalona I", "The Rova royal complex stands high above the city.", 1349501], ["Hot and humid", "Musician Kaya", "A horse-racing track called Champ de Mars sits near the centre.", 155226], ["Hot and humid", "Agostinho Neto", "A long, narrow strip of land shelters the bay.", 2776168], ["Hot with thunderstorms", "Franco Luambo", "You can see another national capital, Brazzaville, across the river.", 16000000], ["Mild with showers", "Oswaldo Guayasamín", "The equator passes just north of the city.", 2781641], ["Hot and humid", "José Joaquín de Olmedo", "Iguanas roam freely around Parque Seminario.", 2723665], ["Cool with summer rain", "Pachacuti", "A famous Inca stone has twelve angles.", 428450], ["Mild with sunny mornings", "Mario Vargas Llosa", "Many buildings use pale volcanic stone called sillar.", 1195700], ["Hot and humid", "Agustín Barrios", "The city overlooks a bend in the Paraguay River.", 1482200], ["Hot with thunderstorms", "Rodrigo Bueno", "Its university was founded in 1613.", 2106734], ["Hot and sunny", "Lionel Messi", "Argentina’s flag was first raised here beside the Paraná River.", 948312], ["Hot and dry", "José de San Martín", "Small channels called acequias water trees along the streets.", 114893], ["Warm and rainy", "Oscar Niemeyer", "From above, the central street plan resembles an aeroplane.", 2207718], ["Hot and humid", "Jorge Amado", "The Lacerda Elevator links the upper and lower city.", 2711840]]
+let count=1,players,turn,answers,deadline,timer,timed,phase,action,sdk=false,activeCity,view,serial=0
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const rulesText=['Which city is further north?','Which city is further south?','Which city is farther from the equator?']
+const rounds=['Northern hemisphere','Southern hemisphere','Pole to pole']
+const fmt=c=>Math.abs(c.a).toFixed(2)+'° '+(c.a>0?'N':'S')
+function mode(k){
+ count=k;solo.setAttribute('aria-pressed',k===1);duo.setAttribute('aria-pressed',k===2)
+ secondLabel.hidden=multirules.hidden=k===1
+}
+const historyKey='latitude.draw.v1'
+let previous=[]
+try{
+ const stored=JSON.parse(localStorage.getItem(historyKey)||'[]')
+ if(Array.isArray(stored)&&stored.every(game=>Array.isArray(game)&&game.length===15&&game.every(p=>Array.isArray(p)&&p.length===2&&p.every(v=>typeof v==='string'))))previous=stored.slice(0,10)
+}catch{}
+const key=names=>names.slice().sort().join('|')
+function plan(){
+ const avoid=new Set(previous.flat().map(key))
+ const recent=new Set(previous.slice(0,2).flat(2))
+ const older=new Set(previous.slice(2,3).flat(2))
+ const pool=cities.filter(c=>!recent.has(c.name))
+ const groups=[[],[],[]]
+ for(let i=0;i<pool.length;i++)for(let j=0;j<i;j++){
+  const a=pool[i],b=pool[j],dx=Math.abs(diff(a.b-b.b)),dy=Math.abs(Math.abs(a.a)-Math.abs(b.a))
+  if(dx>115||dy<.8||Math.hypot(dx*Math.cos(a.a*rad),a.a-b.a)<14||avoid.has(key([a.name,b.name])))continue
+  groups[a.a*b.a<0?2:a.a>0?0:1].push({a,b,dy,penalty:10*(Number(older.has(a.name))+Number(older.has(b.name)))})
+ }
+ for(let attempt=0;attempt<30;attempt++){
+  const used=new Set(),result=[]
+  for(let i=0;i<15;i++){
+   const target=[18,13,9,6,3][i%5]+Math.random()*4-2
+   let best=Infinity,pick
+   for(const p of groups[Math.floor(i/5)]){
+    if(used.has(p.a)||used.has(p.b))continue
+    const rank=Math.abs(p.dy-target)+p.penalty+Math.random()*20
+    if(rank<best){best=rank;pick=p}
+   }
+   if(!pick)break
+   const {a,b}=pick
+   used.add(a);used.add(b);result.push(Math.random()<.5?[a,b]:[b,a])
+  }
+  if(result.length===15){
+   previous=[result.map(p=>p.map(c=>c.name)),...previous.slice(0,9)]
+   try{localStorage.setItem(historyKey,JSON.stringify(previous))}catch{}
+   return result
+  }
+ }
+ if(previous.length){previous.pop();return plan()}
+ throw Error('Insufficient eligible pairs')
+}
+function home(){
+ clearInterval(timer);phase='home';serial++;shown=false;n=0
+ setup.hidden=brand.hidden=ornament.hidden=false;play.hidden=bar.hidden=reveal.hidden=true
+ if(view)view.container=null
+ draw();solo.focus();window.scrollTo(0,0)
+}
+setup.onsubmit=e=>{
+ e.preventDefault();timed=+timing.value
+ players=[firstName,secondName].slice(0,count).map((x,i)=>({name:x.value.trim()||'Player '+(i+1),score:0,hits:0}))
+ if(count===2&&players[0].name===players[1].name)players.forEach((x,i)=>x.name+=' '+(i+1))
+ deck=plan();n=0;setup.hidden=brand.hidden=true;bar.hidden=play.hidden=false;ready()
+}
+function screen(title,body,label,fn){
+ phase='idle';clearInterval(timer);message.textContent=''
+ options.hidden=clock.hidden=reveal.hidden=true;ornament.hidden=false
+ progressText.textContent='Round '+(Math.floor(n/5)+1)+' / 3 · Question '+(n%5+1)+' / 5'
+ score.textContent=players.map(p=>p.name+' ★ '+p.score).join('   ·   ')
+ titleText.textContent=title;detail.textContent=body;advance.hidden=!label;advance.textContent=label||'';action=fn
+ titleText.focus({preventScroll:true});window.scrollTo(0,0)
+}
+advance.onclick=()=>{if(action)action()}
+function ready(){
+ serial++;shown=false;turn=0;answers=[];pair=deck[n];draw()
+ if(n%5===0)screen('Round '+(1+n/5)+' · '+rounds[n/5],rulesText[n/5]+' '+(n===10?'Compare latitude numbers and ignore N and S. ':'')+(timed?'100 points plus 10 per second left. Wrong answers and timeouts score zero.':'100 points per correct answer. Take your time.'),'Ready, '+players[0].name+'? →',ask)
+ else if(count===2)pass()
+ else ask()
+}
+function pass(){
+ options.replaceChildren()
+ screen('Pass to '+players[turn].name,'Keep your choice secret until both players have answered.','Show question →',ask)
+}
+function ask(){
+ screen(rulesText[Math.floor(n/5)],players[turn].name+' · '+(timed?'Answer before time runs out':'Take your time'))
+ options.replaceChildren()
+ pair.forEach((c,i)=>{
+ let button=document.createElement('button');button.className='choice';button.innerHTML=c.name+'<span>'+c.country+'</span>'
+ button.onclick=()=>answer(i);options.append(button)
+ })
+ options.hidden=false;clock.hidden=!timed;phase='playing'
+ if(timed){deadline=performance.now()+60000;let last=61
+ const tick=()=>{let left=Math.max(0,Math.ceil((deadline-performance.now())/1000))
+ if(left===last)return
+ last=left;counter.textContent=left+' s';meter.value=left
+ if([30,10,5].includes(left))message.textContent=left+' seconds left'
+ if(!left)answer(-1)}
+ tick();timer=setInterval(tick,100)}
+}
+function answer(i){
+ if(phase!=='playing')return
+ phase='idle';clearInterval(timer)
+ const left=timed?Math.max(0,Math.ceil((deadline-performance.now())/1000)):0
+ if(timed&&!left)i=-1
+ const win=+(Math.abs(pair[1].a)>Math.abs(pair[0].a))
+ answers.push({i,bonus:i===win?100+10*left:0})
+ if(++turn<count){pass();return}
+ answers.forEach(({bonus},j)=>{players[j].score+=bonus;if(bonus)players[j].hits++})
+ shown=true;centre=pair[0].b+diff(pair[1].b-pair[0].b)/2;draw()
+ let km=Math.round(111*Math.abs(Math.abs(pair[0].a)-Math.abs(pair[1].a)))
+ screen(pair[win].name+' wins by about '+km.toLocaleString('en-GB')+' km',n<5?'Further north':n<10?'Further south':'Farther from the equator',n===14?'See results →':n%5===4?'Next round →':'Next question →',()=>{if(n===14)finish();else{n++;ready()}})
+ answers.forEach(({i,bonus},j)=>{let p=document.createElement('p');p.textContent=players[j].name+' · '+(i<0?'Time’s up':(i===win?'Correct':'Missed')+' · '+pair[i].name)+' · +'+bonus;detail.append(p)})
+ reveal.hidden=false;switches.replaceChildren()
+ pair.forEach((c,i)=>{let b=document.createElement('button');b.innerHTML='AB'[i]+' · '+c.name+'<br>'+fmt(c);b.onclick=()=>info(i);switches.append(b)})
+ info(win)
+}
+function info(i){
+ Array.from(switches.children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ let c=pair[i];activeCity=c
+ let [weather,person,fact,pop]=notes[cities.indexOf(c)]
+ card.innerHTML='<h2>'+c.name+' · '+c.country+'</h2><p>'+fact+'</p><p>❄ December · '+weather+'</p><p>Population · About '+(Math.round(pop/1000)*1000).toLocaleString('en-GB')+'</p><p>Local connection · '+person+'</p>'
+ osmlink.href='https://www.openstreetmap.org/#map=15/'+c.a+'/'+c.b
+ zoomCity(c)
+}
+function zoomCity(c){
+ const id=++serial
+ mapStatus.textContent='Loading 3D streets in '+c.name+'…'
+ const fail=()=>{if(id===serial)mapStatus.textContent='3D view unavailable. Use the street map link below.'}
+ setTimeout(()=>{if(id===serial&&mapStatus.textContent.startsWith('Loading'))fail()},45000)
+ if(!sdk)return
+ window.require(['esri/Map','esri/views/SceneView'],(Map,SceneView)=>{ (async()=>{
+ if(id!==serial)return
+ try{
+ if(!view)view=new SceneView({container:'cityView',map:new Map({basemap:'osm-3d',ground:'world-elevation'}),center:[c.b,c.a],zoom:4,ui:{components:['zoom','compass','attribution']},environment:{lighting:{type:'virtual'}}})
+ else if(!view.container)view.container=cityView
+ await view.when()
+ if(id!==serial)return
+ await view.goTo({center:[c.b,c.a],zoom:16,tilt:62,heading:15},{duration:1800,animate:!reduced.matches})
+ if(id===serial)mapStatus.textContent='3D view · '+c.name+' · Building coverage varies.'
+ }catch(e){console.warn(e);fail()}
+ })() },fail)
+}
+function finish(){
+ shown=false;serial++;draw()
+ let [a,b]=players
+ screen(!b?'Merry Christmas, '+a.name+'!':a.score===b.score?'A Christmas draw!':(a.score>b.score?a:b).name+' wins!',players.map(p=>p.name+' · '+p.hits+' of 15 correct').join(' • '),'Play again →',home)
+ progressText.textContent='Final scores'
+}
+draw()
+</script><script async src="https://js.arcgis.com/4.32/" onload="init()" onerror="failed()"></script></html>
