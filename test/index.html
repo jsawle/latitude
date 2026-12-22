@@ -28,6 +28,9 @@ header h1{font-size:22px;margin:0;color:var(--gold);flex:1;line-height:1.1}heade
 #foot button:active{transform:translateY(3px);box-shadow:0 1px #7f1629}
 h2{margin:0 0 10px;font-size:25px;line-height:1.15;text-wrap:balance}h2:focus{outline:0;box-shadow:none}
 p{margin:0 0 10px}
+.home #body h2{font-size:clamp(28px,8.2vw,46px);font-weight:900;letter-spacing:-.02em;line-height:1.04;margin-bottom:4px}
+.tagline{font-size:20px;font-weight:700;color:var(--red);margin-bottom:12px}
+.home #brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .tag{display:inline-block;font-weight:800;font-size:14px;border-radius:20px;padding:3px 12px;background:#e3eef6;margin:0 6px 8px 0}.tag.t{background:var(--gold)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .city{background:var(--green);color:#fff;padding:14px 6px;font-size:clamp(19px,5.2vw,25px);font-weight:800;line-height:1.12;min-height:92px;box-shadow:0 4px #044635;overflow-wrap:anywhere}
@@ -58,6 +61,7 @@ dialog button{background:var(--red);color:#fff;font-weight:800;padding:0 24px;ma
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(orientation:landscape) and (min-width:640px){
+ .home #body h2{font-size:clamp(28px,4vw,54px)}.tagline{font-size:clamp(18px,2vw,25px)}
  #app{grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr);grid-template-rows:auto minmax(0,1fr) auto}
  header{grid-column:1/-1;padding:8px 20px}#stage{grid-row:2/4}#panel{border-radius:26px 0 0 0}footer{padding-left:24px!important;padding-right:24px!important}#body{padding:20px 24px 8px}#foot{padding:8px 24px 14px}
  h2{font-size:clamp(23px,2.6vw,34px)}
@@ -71,17 +75,17 @@ dialog button{background:var(--red);color:#fff;font-weight:800;padding:0 24px;ma
 <a class=skip href=#panel>Skip to the game</a>
 <canvas id=snow aria-hidden=true></canvas>
 <div id=app>
-<header><h1>Degrees of Certainty<small>Test version</small></h1>
+<header><h1><span id=brand>Degrees of Certainty</span><small>Test version</small></h1>
 <button class=icon id=soundBtn aria-pressed=false aria-label=Sound title=Sound>🔇</button><button class=icon id=motionBtn aria-pressed=true aria-label="Snow and animation" title="Snow and animation">❄️</button><button class=icon id=aboutBtn aria-label="About and how to play" title="About and how to play">?</button></header>
 <section id=stage aria-label=Globe><canvas id=globe tabindex=0 role=application aria-label="3D globe. Arrow keys turn it, plus and minus zoom. Every answer is also given in words."></canvas><div id=labels aria-hidden=true></div>
 <button id=look hidden></button><div id=tools><button id=zin aria-label="Zoom in">＋</button><button id=zout aria-label="Zoom out">－</button><button id=rec aria-label="Recentre the globe">⌖</button></div></section>
 <main id=panel tabindex=-1><div id=body tabindex=0 role=region aria-label=Game></div><div id=foot></div></main>
-<footer><span><span id=credit>Loading imagery…</span> · v1.6</span><span id=by>Created by Jason Sawle</span></footer>
+<footer><span><span id=credit>Loading imagery…</span> · v1.7</span><span id=by>Created by Jason Sawle</span></footer>
 </div><div id=say class=sr aria-live=polite></div>
 <dialog id=about aria-labelledby=at><h2 id=at>How to play</h2>
 <p>Pick the city, then say how sure you are. You win or lose baubles to match. After each answer, the globe draws each city’s latitude line. If it’s close, it flies in for a closer look.</p>
 <p>Drag to turn the globe. Pinch or scroll to zoom.</p>
-<table><tr><th scope=col>Part<th scope=col>Version<tr><td>App<td>1.6 (test)<tr><td>Globe<td>1.2<tr><td>Question picker<td>1.1<tr><td>Scoring<td>1.1<tr><td>City data (120 cities)<td>1.1</table>
+<table><tr><th scope=col>Part<th scope=col>Version<tr><td>App<td>1.7 (test)<tr><td>Globe<td>1.2<tr><td>Question picker<td>1.1<tr><td>Scoring<td>1.1<tr><td>City data (120 cities)<td>1.1</table>
 <p style="font-size:14px;margin-top:10px">Imagery: Esri World Imagery. Coastlines: Natural Earth. Population: GeoNames (CC BY), and boundaries vary. Daylight is worked out from latitude. 3D drawing: three.js (MIT licence).</p><button id=aboutClose>Close</button> <button id=endBtn hidden>End this game</button></dialog>
 <script type=module>
 import {createGlobe} from './globe.js?v=1.2'
@@ -109,7 +113,7 @@ $('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊':'
 function play(notes,gap=.12){if(!sound||!ac)return;notes.forEach((hz,i)=>[1,2.76].forEach((m,k)=>{const t=ac.currentTime+i*gap,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=hz*m;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(k?.02:.09,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.52)}))}
 
 let players=[],deck=[],n=0,shownAt=0
-function show(title,...kids){const h=el('h2',{tabIndex:-1,textContent:title});body.replaceChildren(h,...kids);body.scrollTop=0;shownAt=performance.now();h.focus({preventScroll:true});return h}
+function show(title,...kids){document.body.classList.remove('home');const h=el('h2',{tabIndex:-1,textContent:title});body.replaceChildren(h,...kids);body.scrollTop=0;shownAt=performance.now();h.focus({preventScroll:true});return h}
 function next(label,fn){foot.replaceChildren(...(label?[el('button',{textContent:label,onclick(){if(this.used||performance.now()-shownAt<300)return;this.used=true;fn()}})]:[]))} // ignores double taps
 const scores=who=>el('ul',{className:'scores'},...players.map((p,i)=>el('li',{className:i===who?'now':''},`${p.name}: ${p.score}`)))
 
@@ -130,7 +134,8 @@ function home(){
   info.textContent=`${laps()*3*k} questions${k>1?`, ${laps()*3} each`:''}.`}
  count.value=[1,2,3,4,5,6].includes(+load('count'))?load('count'):1;long.value=load('long')==='2'?2:1
  count.onchange=long.onchange=draw;draw()
- show('Can you take pole position?',el('p',{},'Two cities. Which is closer to its pole, north or south? Pick one, bet your baubles, and watch the globe decide.'),el('div',{className:'row'},el('label',{},'Players or teams',count),el('label',{},'Length',long)),names,info,...(old?[el('button',{className:'again',onclick(){({players,deck,n}=old);n&&deck[n].round===deck[n-1].round?ask():round()}},`Carry on the last game (question ${old.n+1} of ${old.deck.length})`)]:[]))
+ show('Degrees of Certainty',el('p',{className:'tagline'},'Can you take pole position?'),el('p',{},'Two cities. Which is closer to its pole, north or south? Pick one, bet your baubles, and watch the globe decide.'),el('div',{className:'row'},el('label',{},'Players or teams',count),el('label',{},'Length',long)),names,info,...(old?[el('button',{className:'again',onclick(){({players,deck,n}=old);n&&deck[n].round===deck[n-1].round?ask():round()}},`Carry on the last game (question ${old.n+1} of ${old.deck.length})`)]:[]))
+ document.body.classList.add('home')
  next('Start the game',()=>{const k=+count.value,v=[...names.querySelectorAll('input')].map(i=>i.value.trim());save('names',JSON.stringify(v));save('count',k);save('long',long.value)
   players=Array.from({length:k},(_,i)=>({name:k===1?'You':v[i]||'Player '+(i+1),score:START,right:0}))
   // Two players with the same name get a number
