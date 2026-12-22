@@ -1,4 +1,4 @@
-// Globe model 1.0: a true 3D Earth with latitude rings, pins and a sleigh.
+// Globe model 1.1: a true 3D Earth with latitude rings, pins and a sleigh.
 import * as T from './vendor/three.js'
 import land from './land.js'
 const R=Math.PI/180, TILES='https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer'
@@ -9,11 +9,11 @@ const at=(lat,lon,r=1)=>new T.Vector3(r*Math.cos(lat*R)*Math.sin(lon*R),r*Math.s
 const mercV=lat=>.5+Math.asinh(Math.tan(clamp(lat,-85.05,85.05)*R))/(2*Math.PI)
 class Parallel extends T.Curve{
   constructor(lat,lon,dir){super();Object.assign(this,{lat,lon,dir})}
-  getPoint(t,out=new T.Vector3()){return out.copy(at(this.lat,this.lon+this.dir*180*t,1.008))}
+  getPoint(t,out=new T.Vector3()){return out.copy(at(this.lat,this.lon+this.dir*180*t,1.003))}
 }
 const ease=t=>t<.5?4*t**3:1-(-2*t+2)**3/2
 
-export function createGlobe(canvas,labelBox,{onCredit}){
+export function createGlobe(canvas,labelBox,{onCredit,avoid,onClose=()=>{}}){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,2))
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.1,50)
@@ -49,6 +49,25 @@ export function createGlobe(canvas,labelBox,{onCredit}){
       onCredit('Powered by Esri · Imagery: '+credit)
     }catch{onCredit('Imagery unavailable. Showing Natural Earth coastlines.')}
   }
+  // Sharper imagery for close-ups: a patch of level 5 tiles laid just above the surface
+  let patch=null,patchId=0
+  const mercLat=v=>Math.atan(Math.sinh((v-.5)*2*Math.PI))/R
+  function dropPatch(){patchId++;if(patch){scene.remove(patch);patch.geometry.dispose();patch.material.map.dispose();patch.material.dispose();patch=null}}
+  async function detail(c){
+    dropPatch();const mine=patchId,Z=5,K=2**Z,W=6,H=6
+    const c0=Math.round((c.lon+180)/360*K-W/2),r0=clamp(Math.round((1-mercV(c.lat))*K-H/2),0,K-H)
+    const cv=document.createElement('canvas');cv.width=W*256;cv.height=H*256;const x=cv.getContext('2d')
+    try{await Promise.all(Array.from({length:W*H},(_,i)=>new Promise((ok,no)=>{const m=new Image(),q=i%W,r=Math.floor(i/W);m.crossOrigin='anonymous';m.onload=()=>{x.drawImage(m,q*256,r*256);ok()};m.onerror=no;m.src=`${TILES}/tile/${Z}/${r0+r}/${((c0+q)%K+K)%K}`})))}catch{return}
+    if(mine!==patchId)return
+    const S=48,ps=[],us=[],ix=[]
+    for(let j=0;j<=S;j++)for(let i=0;i<=S;i++){const p=at(mercLat(1-(r0+H*j/S)/K),(c0+W*i/S)/K*360-180,1.0008);ps.push(p.x,p.y,p.z);us.push(i/S,1-j/S);if(j<S&&i<S){const a=j*(S+1)+i,b=a+S+1;ix.push(a,b,a+1,b,b+1,a+1)}}
+    const pg=new T.BufferGeometry();pg.setAttribute('position',new T.Float32BufferAttribute(ps,3));pg.setAttribute('normal',new T.Float32BufferAttribute(ps,3));pg.setAttribute('uv',new T.Float32BufferAttribute(us,2));pg.setIndex(ix)
+    const map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
+    patch=new T.Mesh(pg,new T.MeshLambertMaterial({map}));scene.add(patch)
+  }
+  // Line thickness follows the zoom, so close lines stay apart in a close-up
+  const width={value:.006}
+  const lineMat=(color,opacity=1)=>{const m=new T.MeshBasicMaterial({color,transparent:opacity<1,opacity});m.onBeforeCompile=s=>{s.uniforms.uW=width;s.vertexShader='uniform float uW;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed+=normal*uW;')};return m}
   // Soft glow at the edge of the atmosphere
   scene.add(new T.Mesh(new T.SphereGeometry(1.13,64,48),new T.ShaderMaterial({side:T.BackSide,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
     vertexShader:'varying vec3 n;varying vec3 v;void main(){n=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',
@@ -95,27 +114,42 @@ export function createGlobe(canvas,labelBox,{onCredit}){
     return {lat:best.lat,lon,d:HOME}
   }
   function clear(){
-    sleigh=null;santa.visible=false;marks=null;labelBox.replaceChildren()
+    sleigh=null;santa.visible=false;marks=null;close=null;isClose=false;onClose(false,false);dropPatch();labelBox.replaceChildren()
     for(const o of [...holder.children]){holder.remove(o);o.geometry.dispose();o.material.dispose()}
   }
   const wait=(ms,token)=>new Promise(ok=>{token.done=ok;token.timer=setTimeout(ok,motion?ms:0)})
-  let token={}
+  let token={},close=null,isClose=false
+  // Close or far-apart pairs get a second look: fly in to the winner, where both lines pass side by side
+  function toggleClose(){if(!close)return;isClose=!isClose;onClose(true,isClose);go(isClose?close:frame(marks[0].c,marks[1].c),1400)}
   async function reveal(a,b,win){
     clear();spin=false;token={};const mine=token
     await go(frame(a,b),1300);if(mine!==token)return
     marks=[a,b].map((c,i)=>{
-      const col=COLORS[i],tubes=[1,-1].map(dir=>{const m=new T.Mesh(new T.TubeGeometry(new Parallel(c.lat,c.lon,dir),120,.0062,6),new T.MeshBasicMaterial({color:col}));m.geometry.setDrawRange(0,0);holder.add(m);return m})
-      const ring=new T.Mesh(new T.SphereGeometry(.03,20,14),new T.MeshBasicMaterial({color:'#ffffff',side:T.BackSide})),pin=new T.Mesh(new T.SphereGeometry(.024,20,14),new T.MeshBasicMaterial({color:col}))
-      ring.position.copy(at(c.lat,c.lon,1.012));pin.position.copy(ring.position);ring.visible=pin.visible=false;holder.add(ring,pin)
+      const col=COLORS[i],tubes=[1,-1].map(dir=>{const m=new T.Mesh(new T.TubeGeometry(new Parallel(c.lat,c.lon,dir),120,.0001,6),lineMat(col));m.geometry.setDrawRange(0,0);holder.add(m);return m})
+      const ring=new T.Mesh(new T.SphereGeometry(.031,20,14),new T.MeshBasicMaterial({color:'#ffffff',side:T.BackSide})),pin=new T.Mesh(new T.SphereGeometry(.024,20,14),new T.MeshBasicMaterial({color:col}))
+      ring.position.copy(at(c.lat,c.lon,1.003));pin.position.copy(ring.position);ring.visible=pin.visible=false;holder.add(ring,pin)
       const label=document.createElement('div');label.className='pin';label.hidden=true
       const tag=document.createElement('b');tag.textContent='AB'[i];tag.style.background=col
-      label.append(tag,` ${c.name} ${Math.abs(c.lat).toFixed(1)}°${c.lat<0?'S':'N'}`);labelBox.append(label)
-      return {c,tubes,ring,pin,label,grow:0,on:false,above:c.lat>=(i?a:b).lat}
+      const note=document.createElement('span');label.append(tag,` ${c.name} ${Math.abs(c.lat).toFixed(1)}°${c.lat<0?'S':'N'}`,note);labelBox.append(label)
+      return {c,tubes,ring,pin,label,note,line:c.lat,grow:0,on:false,above:c.lat>=(i?a:b).lat}
     })
     for(const m of marks){m.on=true;m.ring.visible=m.pin.visible=true;m.label.hidden=false;if(!motion)m.grow=1;await wait(750,mine);if(mine!==token)return}
     marks[win].label.classList.add('win')
     sleigh={c:marks[win].c,t:0};santa.visible=motion
-    await wait(350,mine)
+    // Opposite hemispheres: reflect the other city's line across the equator so the two can be compared
+    const W=marks[win],L=marks[1-win]
+    if(a.lat*b.lat<0){
+      L.line=-L.c.lat
+      for(const dir of [1,-1]){const m=new T.Mesh(new T.TubeGeometry(new Parallel(L.line,L.c.lon,dir),120,.0001,6),lineMat(COLORS[1-win],.6));m.geometry.setDrawRange(0,0);holder.add(m);L.tubes.push(m)}
+      L.grow=motion?0:1
+    }
+    await wait(a.lat*b.lat<0?1100:350,mine);if(mine!==token)return
+    const gap=Math.abs(W.c.lat-L.line),far=Math.abs(wrap(a.lon-b.lon))
+    if(gap<6||(far>120&&gap<9)){
+      close={lat:clamp((W.c.lat+L.line)/2,-80,80),lon:W.c.lon,d:clamp(1+gap*R/.1,1.42,2.4)}
+      detail(W.c);await wait(700,mine);if(mine!==token)return
+      toggleClose()
+    }
   }
   function skip(){if(moved)moveT=moveD;clearTimeout(token.timer);token.done?.();marks?.forEach(m=>m.grow=1)}
 
@@ -125,18 +159,30 @@ export function createGlobe(canvas,labelBox,{onCredit}){
     if(moved){moveT+=dt;const k=ease(Math.min(1,moveT/moveD));for(const q of ['lat','lon','d'])view[q]=from[q]+(to[q]-from[q])*k
       if(moveT>=moveD){view.lon=wrap(view.lon);const f=moved;moved=null;f()}}
     else if(spin&&motion&&!pointers.size)view.lon=wrap(view.lon+dt*.006)
+    // Size lines and pins in screen pixels, a little larger on big screens
+    const H=canvas.clientHeight||1,px=2*(view.d-1)*Math.tan(camera.fov*R/2)/H,big=Math.min(1,H/650)
+    width.value=(1.3+.9*big)*px
     camera.position.copy(at(view.lat,view.lon,view.d));camera.lookAt(0,.05,0)
     sun.position.copy(at(clamp(view.lat+25,-89,89),view.lon-30,5))
     if(marks){
+      const boxes=avoid.filter(e=>e.offsetWidth).map(e=>[e.offsetLeft,e.offsetTop,e.offsetLeft+e.offsetWidth,e.offsetTop+e.offsetHeight])
       for(const m of marks){
         if(m.on&&m.grow<1)m.grow=Math.min(1,m.grow+dt/1100)
         for(const t of m.tubes)t.geometry.setDrawRange(0,Math.floor(m.grow*120)*36)
-        const w=canvas.clientWidth,h=canvas.clientHeight,p=at(m.c.lat,m.c.lon,1.02),seen=p.dot(camera.position)>1.02
+        const k=(5.5+3*big)*px/.024;m.ring.scale.setScalar(k);m.pin.scale.setScalar(k)
+        const w=canvas.clientWidth,h=canvas.clientHeight
+        // Label the city, or in a close-up the city's line if the city itself is out of view
+        const onScreen=q=>{const seen=q.dot(camera.position)>1.0;q.project(camera);return seen&&Math.abs(q.x)<1&&Math.abs(q.y)<1}
+        let p=at(m.c.lat,m.c.lon,1.003),seen=onScreen(p),above=m.above
+        const flip=!seen&&isClose&&m.line!==m.c.lat;if(flip!==!!m.flip){m.flip=flip;m.note.textContent=flip?' (mirrored)':''}
+        if(!seen&&isClose){p=at(m.line,view.lon,1.003);seen=onScreen(p);above=m.line>marks.find(o=>o!==m).line}
         m.label.style.visibility=seen?'visible':'hidden'
-        if(seen){p.project(camera);const half=m.label.offsetWidth/2,x=clamp((p.x+1)/2*w,half+4,w-half-4),y=(1-p.y)/2*h
-          m.label.style.transform=`translate(${x-half}px,${m.above?y-40:y+14}px)`}
+        if(seen){const half=m.label.offsetWidth/2,y=clamp((1-p.y)/2*h+(above?-42:14),3,h-31);let x=clamp((p.x+1)/2*w,half+4,w-half-4)
+          // Slide clear of the buttons
+          for(const [l,t,r,b] of boxes)if(y<b+4&&y+30>t-4&&x-half<r+4&&x+half>l-4)x=l>w/2?l-half-6:r+half+6
+          m.label.style.transform=`translate(${x-half}px,${y}px)`}
       }
-      if(sleigh&&motion){sleigh.t+=dt*.028;santa.position.copy(at(sleigh.c.lat,sleigh.c.lon+sleigh.t,1.09))}
+      if(sleigh&&motion){sleigh.t+=dt*.028;santa.position.copy(at(sleigh.c.lat,sleigh.c.lon+sleigh.t,1.09));santa.scale.setScalar(.17*Math.min(1,view.d/3.7))}
     }
     renderer.render(scene,camera)
   }
@@ -145,7 +191,7 @@ export function createGlobe(canvas,labelBox,{onCredit}){
   const pointers=new Map();let pinch=0
   const stop=()=>{if(moved){const f=moved;moved=null;f()}}
   const turn=(x,y)=>{stop();view.lon=wrap(view.lon+x);view.lat=clamp(view.lat+y,-88,88)}
-  const zoom=f=>{stop();view.d=clamp(1+(view.d-1)*f,1.6,5)}
+  const zoom=f=>{stop();view.d=clamp(1+(view.d-1)*f,1.4,5)}
   canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);pinch=0})
   canvas.addEventListener('pointermove',e=>{
     const p=pointers.get(e.pointerId);if(!p)return
@@ -158,7 +204,7 @@ export function createGlobe(canvas,labelBox,{onCredit}){
   canvas.addEventListener('keydown',e=>{const k={ArrowLeft:()=>turn(-8,0),ArrowRight:()=>turn(8,0),ArrowUp:()=>turn(0,8),ArrowDown:()=>turn(0,-8),'+':()=>zoom(.8),'=':()=>zoom(.8),'-':()=>zoom(1.25)}[e.key];if(k){k();e.preventDefault()}})
   requestAnimationFrame(tick)
   return {reveal,skip,zoom,turn,
-    recentre(){go(marks?frame(marks[0].c,marks[1].c):{lat:22,lon:view.lon,d:HOME},600)},
+    toggleClose,recentre(){go(isClose?close:marks?frame(marks[0].c,marks[1].c):{lat:22,lon:view.lon,d:HOME},600)},
     idle(south){token={};clear();spin=true;go({lat:south?-22:22,lon:view.lon,d:HOME},700)},
     setMotion(on){motion=on;if(!on){skip();santa.visible=false}else if(sleigh)santa.visible=true}}
 }

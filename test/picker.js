@@ -1,4 +1,4 @@
-// Question picker 1.0 and scoring 1.0
+// Question picker 1.1 and scoring 1.0
 import rows from './cities.js'
 export const cities=rows.map(([name,country,lat,lon,fact])=>({name,country,lat,lon,fact}))
 const by=new Map(cities.map(c=>[c.name,c]))
@@ -45,8 +45,7 @@ Nairobi|Quito
 Dar es Salaam|Jakarta
 Adelaide|Gqeberha
 Mendoza|Perth
-Canberra|Santiago
-Lima|Denpasar`].map(t=>t.split('\n').map(l=>{const mild=l.endsWith('*'),[a,b]=l.replace('*','').split('|').map(n=>by.get(n));return {a,b,mild,twist:true}}))
+Canberra|Santiago`].map(t=>t.split('\n').map(l=>{const mild=l.endsWith('*'),[a,b]=l.replace('*','').split('|').map(n=>by.get(n));return {a,b,mild,twist:true}}))
 const gap=(a,b)=>Math.abs(Math.abs(a.lat)-Math.abs(b.lat))
 const apart=(a,b)=>Math.abs(((a.lon-b.lon)%360+540)%360-180)
 export const winner=(a,b)=>Math.abs(b.lat)>Math.abs(a.lat)?1:0
