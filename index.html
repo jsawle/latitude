@@ -174,6 +174,22 @@ main:has(#play:not([hidden])) #play{padding:10px;gap:7px}
 @media(max-height:450px) and (orientation:landscape){
 #bar:before{font-size:19px}#bar button{min-height:38px;padding:5px 10px}#play #titleText{font-size:20px}#play #switches button{min-height:44px}#play #switches .badge{font-size:12px}#play .points strong{font-size:27px}
 }
+
+/* One swipe area for the entire result, with the action outside it. */
+@media(max-width:920px),(pointer:coarse),(max-height:650px){
+ #playBody{display:block;overflow-x:hidden;overflow-y:auto;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch;overflow-anchor:none}
+ #playBody>#reveal{display:block;min-height:0}
+ #playBody #card{overflow:visible;height:auto;max-height:none;margin-bottom:8px}
+ #playBody #card a{padding-bottom:10px}
+}
+@media(max-width:649px) and (orientation:portrait){
+ main:has(#play:not([hidden])) #ornament #earth{width:min(58vw,22svh);width:min(58vw,22dvh)}
+ #play #titleText{font-size:20px;margin:8px auto}
+ #play #switches{margin-top:8px;gap:8px}
+ #play #switches button{padding:6px 3px;font-size:15px}
+ #play .points{padding:5px}
+ #play #card{margin-top:8px}
+}
 </style>
 <canvas aria-hidden=true id=sky></canvas><main>
 <div id=brand><small>✦ CHRISTMAS EDITION ✦</small><h1>Latitude</h1><div style="font:italic bold clamp(16px,4vw,22px) Georgia;color:#ffd47c">The Higher or Lower Geography Knowledge Game</div><button type=button class=sound aria-pressed=false>♫ Sound off</button></div>
