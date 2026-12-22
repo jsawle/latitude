@@ -1,6 +1,6 @@
-// Question picker 1.2 and scoring 1.2
-import rows from './cities.js?v=1.3'
-import {cityText} from './lang.js?v=1.14'
+// Question picker 1.3 and scoring 1.2
+import rows from './cities.js?v=1.15'
+import {cityText} from './lang.js?v=1.15'
 export const cities=rows.map(([name,country,lat,lon,fact,pop,person,bio])=>{const id=name;if(cityText)[name,country,fact,person,bio]=cityText[id];return {id,name,country,lat,lon,fact,pop,person,bio}}) // id is always the English name
 // Minutes between sunrise and sunset on 25 December, from latitude alone (sun 23.4° south, usual allowance for refraction)
 export function xmasDaylight(lat){
@@ -34,7 +34,11 @@ Vienna|Seattle
 Madrid|Seoul*
 Bogotá|Accra
 Dakar|Bangkok
-Oslo|Stockholm`,`Buenos Aires|Cape Town
+Oslo|Stockholm
+London|Kyiv*
+Kyiv|Vancouver
+Lviv|Paris
+Odesa|Montreal`,`Buenos Aires|Cape Town
 Buenos Aires|Sydney
 Montevideo|Cape Town
 Santiago|Perth

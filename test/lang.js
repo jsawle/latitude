@@ -1,4 +1,4 @@
-// Translations 1.0. Language comes from ?lang=, then the last choice, then the device.
+// Translations 1.1. Language comes from ?lang=, then the last choice, then the device.
 const LANGS=['en','es','uk']
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}}
 const asked=new URLSearchParams(location.search).get('lang')
@@ -14,13 +14,13 @@ const T={
 en:{title:'Degrees of Certainty',tagline:'Can you take pole position?',skipLink:'Skip to the game',sound:'Sound',soundOff:'Turn sound off',soundOn:'Turn sound on',motion:'Snow and animation',about:'About and how to play',globe:'Globe',game:'Game',language:'Language',
  globeHelp:'3D globe. Arrow keys turn it, plus and minus zoom. Every answer is also given in words.',zoomIn:'Zoom in',zoomOut:'Zoom out',recentre:'Recentre the globe',loading:'Loading imagery…',by:'Created by',newTab:' (LinkedIn, opens in a new tab)',
  how:'How to play',how1:'Pick the city, then say how sure you are. You win or lose baubles to match. After each answer, the globe draws each city’s latitude line. If it’s close, it flies in for a closer look.',how2:'Drag to turn the globe. Pinch or scroll to zoom.',
- part:'Part',version:'Version',parts:['App','Globe','Question picker','Scoring','City data (120 cities)','Translations'],
+ part:'Part',version:'Version',parts:['App','Globe','Question picker','Scoring','City data (123 cities)','Translations'],
  sources:'Imagery: Esri World Imagery. Coastlines: Natural Earth. Population: GeoNames (CC BY), and boundaries vary. Daylight is worked out from latitude. 3D drawing: three.js (MIT licence).',close:'Close',end:'End this game',endSure:'Yes, end it',
  whole:'Whole Earth',closeUp:'Close-up',noGlobe:'This device can’t draw the 3D globe. The game still works.',imagery:'Imagery',noImagery:'Imagery unavailable. Showing Natural Earth coastlines.',mirrored:'mirrored',
  intro:'Two cities. Which is closer to its pole, north or south? Pick one, bet your baubles, and watch the globe decide.',players:'Players or teams',length:'Length',quick:'Quick',long:'Long',me:'Just me',nPlayers:n=>n+' players',player:n=>'Player '+n,
  questions:(all,each,k)=>`${all} questions${k>1?`, ${each} each`:''}.`,resume:(n,t)=>`Carry on the last game (question ${n} of ${t})`,start:'Start the game',you:'You',
  rounds:['Go north','Go south','Mirror Earth'],round:(n,t)=>`Round ${n}: ${t}`,brief:['Find the city closer to the North Pole.','Now find the city closer to the South Pole.','One city is north of the equator and one is south. Ignore N and S. Which is farther from the equator?'],
- begin:n=>`Everyone starts with ${n} baubles. Look out for the 🎄 Tricky pair tag: the answer may surprise you.`,carry:'Your score carries over.',square:'All square so far.',share:l=>`${l} share the lead.`,lead:p=>`${p} is in the lead.`,first:p=>`${p} goes first`,go:'Let’s go',
+ begin:n=>`Everyone starts with ${n} baubles. Look out for the 🎄 Tricky pair tag: the answer may surprise you.`,carry:'Your score carries over.',square:'All square so far.',share:l=>`${l} share pole position.`,lead:p=>`${p} is in pole position.`,takes:p=>`${p} takes pole position!`,baubles:'baubles',scores:'Scores',first:p=>`${p} goes first`,go:'Let’s go',
  q:['Which is further north?','Which is further south?','Which is farther from the equator?'],qFor:['which is further north?','which is further south?','which is farther from the equator?'],of:(a,b)=>`${a} of ${b}`,tricky:'Tricky pair',sure:'How sure are you?',stakes:['Just a guess','Fairly sure','Certain!'],bet:(w,l)=>`Win ${w}, lose ${l}`,
  drawing:'Drawing the lines…',ab:(a,b)=>`A is ${a}. B is ${b}.`,none:'No change',verdict:(ok,p,c)=>`${ok?'✓ ':'✗ '}${p?p+': ':''}${ok?(p?'yes':'Yes')+', ':(p?'no':'No')+', it’s '}${c}!`,
  is:['further north','further south','farther from the equator'],head:(c,e)=>`${c} is ${e}`,gap:(a,km,e,b)=>`${a} is about ${km} km ${e} than ${b}.`,
@@ -31,13 +31,13 @@ en:{title:'Degrees of Certainty',tagline:'Can you take pole position?',skipLink:
 es:{title:'Grados de certeza',tagline:'¿Conseguirás la pole position?',skipLink:'Ir al juego',sound:'Sonido',soundOff:'Quitar el sonido',soundOn:'Activar el sonido',motion:'Nieve y animación',about:'Información y cómo se juega',globe:'Globo terráqueo',game:'Juego',language:'Idioma',
  globeHelp:'Globo terráqueo en 3D. Gíralo con las flechas y acércalo o aléjalo con más y menos. Cada respuesta se da también con palabras.',zoomIn:'Acercar',zoomOut:'Alejar',recentre:'Volver a centrar el globo',loading:'Cargando imágenes…',by:'Creado por',newTab:' (LinkedIn, se abre en otra pestaña)',
  how:'Cómo se juega',how1:'Elige la ciudad y di cuánta certeza tienes. Según tu apuesta, ganas o pierdes bolas de Navidad. Después de cada respuesta, el globo dibuja la línea de latitud de cada ciudad. Si están muy cerca, se acerca para que lo veas mejor.',how2:'Arrastra para girar el globo. Pellizca o usa la rueda para acercarlo.',
- part:'Parte',version:'Versión',parts:['Aplicación','Globo','Selección de preguntas','Puntuación','Datos de 120 ciudades','Traducciones'],
+ part:'Parte',version:'Versión',parts:['Aplicación','Globo','Selección de preguntas','Puntuación','Datos de 123 ciudades','Traducciones'],
  sources:'Imágenes: Esri World Imagery. Costas: Natural Earth. Población: GeoNames (CC BY); los límites varían. Las horas de luz se calculan a partir de la latitud. Dibujo en 3D: three.js (licencia MIT).',close:'Cerrar',end:'Terminar esta partida',endSure:'Sí, terminar',
  whole:'Toda la Tierra',closeUp:'De cerca',noGlobe:'Este dispositivo no puede mostrar el globo en 3D, pero el juego funciona igual.',imagery:'Imágenes',noImagery:'Imágenes no disponibles. Se muestran las costas de Natural Earth.',mirrored:'reflejada',
  intro:'Dos ciudades. ¿Cuál está más cerca de su polo, norte o sur? Elige una, apuesta tus bolas de Navidad y deja que el globo decida.',players:'Jugadores o equipos',length:'Duración',quick:'Corta',long:'Larga',me:'Solo yo',nPlayers:n=>n+' jugadores',player:n=>'Jugador '+n,
  questions:(all,each,k)=>`${all} preguntas${k>1?`, ${each} por persona o equipo`:''}.`,resume:(n,t)=>`Seguir con la última partida (pregunta ${n} de ${t})`,start:'Empezar',you:'Tú',
  rounds:['Rumbo al norte','Rumbo al sur','La Tierra en el espejo'],round:(n,t)=>`Ronda ${n}: ${t}`,brief:['Busca la ciudad más cercana al Polo Norte.','Ahora busca la ciudad más cercana al Polo Sur.','Una ciudad está al norte del ecuador y la otra, al sur. Olvídate de la N y la S. ¿Cuál está más lejos del ecuador?'],
- begin:n=>`Se empieza con ${n} bolas. Atención a la etiqueta 🎄 Con trampa: la respuesta puede sorprenderte.`,carry:'Conservas tu puntuación.',square:'De momento, empate total.',share:l=>`${l} comparten el primer puesto.`,lead:p=>`${p} va en cabeza.`,first:p=>`Empieza ${p}`,go:'¡Vamos!',
+ begin:n=>`Se empieza con ${n} bolas. Atención a la etiqueta 🎄 Con trampa: la respuesta puede sorprenderte.`,carry:'Conservas tu puntuación.',square:'De momento, empate total.',share:l=>`${l} comparten la pole.`,lead:p=>`${p} tiene la pole.`,takes:p=>`¡${p} se hace con la pole!`,baubles:'bolas',scores:'Puntuación',first:p=>`Empieza ${p}`,go:'¡Vamos!',
  q:['¿Cuál está más al norte?','¿Cuál está más al sur?','¿Cuál está más lejos del ecuador?'],qFor:['¿cuál está más al norte?','¿cuál está más al sur?','¿cuál está más lejos del ecuador?'],of:(a,b)=>`${a} de ${b}`,tricky:'Con trampa',sure:'¿Cuánta certeza tienes?',stakes:['Al azar','Casi seguro','¡Sin duda!'],bet:(w,l)=>`Gana ${w}, pierde ${l}`,
  drawing:'Dibujando las líneas…',ab:(a,b)=>`A es ${a}. B es ${b}.`,none:'Sin cambios',verdict:(ok,p,c)=>`${ok?'✓ ':'✗ '}${p?p+': ':''}${ok?(p?'sí':'Sí')+', ¡':(p?'no':'No')+', ¡es '}${c}!`,
  is:['más al norte','más al sur','más lejos del ecuador'],head:(c,e)=>`${c} está ${e}`,gap:(a,km,e,b)=>`${a} está unos ${km} km ${e} que ${b}.`,
@@ -48,13 +48,13 @@ es:{title:'Grados de certeza',tagline:'¿Conseguirás la pole position?',skipLin
 uk:{title:'Градуси впевненості',tagline:'Чи здобудеш ти поул-позицію?',skipLink:'Перейти до гри',sound:'Звук',soundOff:'Вимкнути звук',soundOn:'Увімкнути звук',motion:'Сніг та анімація',about:'Про гру та правила',globe:'Глобус',game:'Гра',language:'Мова',
  globeHelp:'Тривимірний глобус. Стрілки обертають його, плюс і мінус змінюють масштаб. Кожну відповідь подано також словами.',zoomIn:'Наблизити',zoomOut:'Віддалити',recentre:'Повернути глобус на місце',loading:'Завантаження знімків…',by:'Автор:',newTab:' (LinkedIn, відкриється в новій вкладці)',
  how:'Як грати',how1:'Обери місто, а потім вкажи, наскільки певна твоя відповідь. Залежно від ставки ти виграєш або втратиш ялинкові кульки. Після кожної відповіді глобус малює лінію широти кожного міста. Якщо різниця мала, він наближається, щоб її було видно.',how2:'Тягни, щоб обертати глобус. Масштаб змінюється двома пальцями або коліщатком.',
- part:'Частина',version:'Версія',parts:['Застосунок','Глобус','Добір запитань','Підрахунок балів','Дані про 120 міст','Переклади'],
+ part:'Частина',version:'Версія',parts:['Застосунок','Глобус','Добір запитань','Підрахунок балів','Дані про 123 міста','Переклади'],
  sources:'Знімки: Esri World Imagery. Берегові лінії: Natural Earth. Населення: GeoNames (CC BY), межі міст визначають по-різному. Тривалість дня обчислено за широтою. Тривимірна графіка: three.js (ліцензія MIT).',close:'Закрити',end:'Завершити цю гру',endSure:'Так, завершити',
  whole:'Уся Земля',closeUp:'Зблизька',noGlobe:'Цей пристрій не може показати тривимірний глобус, але гра працює.',imagery:'Знімки',noImagery:'Знімки недоступні. Показано берегові лінії Natural Earth.',mirrored:'віддзеркалено',
  intro:'Два міста. Яке з них ближче до свого полюса, північного чи південного? Обери місто, постав ялинкові кульки, і нехай вирішує глобус.',players:'Гравці або команди',length:'Тривалість',quick:'Коротка',long:'Довга',me:'Лише я',nPlayers:n=>n+(n<5?' гравці':' гравців'),player:n=>'Гравець '+n,
  questions:(all,each,k)=>`Запитань: ${all}${k>1?`, на кожного: ${each}`:''}.`,resume:(n,t)=>`Продовжити останню гру (запитання ${n} з ${t})`,start:'Почати гру',you:'Ти',
  rounds:['На північ','На південь','Дзеркальна Земля'],round:(n,t)=>`Раунд ${n}: ${t}`,brief:['Знайди місто, ближче до Північного полюса.','Тепер знайди місто, ближче до Південного полюса.','Одне місто лежить на північ від екватора, а друге — на південь. Не зважай на півкулю. Яке місто далі від екватора?'],
- begin:n=>`На початку в кожного ${n} кульок. Стеж за позначкою 🎄 Хитра пара: відповідь може здивувати.`,carry:'Твої кульки залишаються з тобою.',square:'Поки що нічия.',share:l=>`Перше місце ділять ${l}.`,lead:p=>`Попереду ${p}.`,first:p=>`Починає ${p}`,go:'Уперед!',
+ begin:n=>`На початку в кожного ${n} кульок. Стеж за позначкою 🎄 Хитра пара: відповідь може здивувати.`,carry:'Твої кульки залишаються з тобою.',square:'Поки що нічия.',share:l=>`Поул-позицію ділять ${l}.`,lead:p=>`На поул-позиції ${p}.`,takes:p=>`На поул-позицію виходить ${p}!`,baubles:'кульок',scores:'Рахунок',first:p=>`Починає ${p}`,go:'Уперед!',
  q:['Яке місто північніше?','Яке місто південніше?','Яке місто далі від екватора?'],qFor:['яке місто північніше?','яке місто південніше?','яке місто далі від екватора?'],of:(a,b)=>`${a} з ${b}`,tricky:'Хитра пара',sure:'Наскільки певна твоя відповідь?',stakes:['Навмання','Майже певно','Без сумніву!'],bet:(w,l)=>`+${w} / ${l?'−'+l:0}`,
  drawing:'Малюємо лінії…',ab:(a,b)=>`A — ${a}. B — ${b}.`,none:'Без змін',verdict:(ok,p,c)=>`${ok?'✓ ':'✗ '}${p?p+': ':''}${ok?(p?'так':'Так')+', ':(p?'ні':'Ні')+', це '}${c}!`,
  is:['північніше','південніше','далі від екватора'],head:(c,e)=>`${c} — ${e}`,gap:(a,km,e,b)=>`${a} приблизно на ${km} км ${e}, ніж ${b}.`,
@@ -65,5 +65,5 @@ uk:{title:'Градуси впевненості',tagline:'Чи здобудеш
 }
 export const S=T[lang]
 export const change=c=>c?sign(c):S.none
-export const cityText=lang==='en'?null:(await import(`./cities.${lang}.js?v=1.14`)).default
+export const cityText=lang==='en'?null:(await import(`./cities.${lang}.js?v=1.15`)).default
 export {T}

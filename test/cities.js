@@ -1,5 +1,5 @@
-// City data 1.1: name, country, latitude, longitude, fact, population (GeoNames), person, about the person.
-// Same 120 cities and text as the main game.
+// City data 1.2: name, country, latitude, longitude, fact, population (GeoNames), person, about the person.
+// The main game's 120 cities plus three in Ukraine.
 export default [
 ["London","England",51.51,-0.13,"The Prime Meridian runs through Greenwich in London.",8961989,"Adele","Born in Tottenham, the singer named several albums after her age when she wrote them."],
 ["Budapest","Hungary",47.5,19.04,"Buda and Pest sit on opposite banks of the Danube.",1741041,"Harry Houdini","Born Erik Weisz in Budapest, he became famous for escaping from locked handcuffs and water tanks."],
@@ -121,4 +121,7 @@ export default [
 ["Mendoza","Argentina",-32.89,-68.85,"Small channels called acequias water trees along the streets.",114893,"José de San Martín","He organised an army in Mendoza and led it across the Andes to help liberate Chile."],
 ["Brasília","Brazil",-15.78,-47.93,"From above, the central street plan resembles an aeroplane.",2207718,"Oscar Niemeyer","The architect designed the capital’s cathedral with soaring curved concrete columns."],
 ["Salvador","Brazil",-12.98,-38.49,"The Lacerda Elevator links the upper and lower city.",2711840,"Jorge Amado","He set many of his novels in Salvador, including Dona Flor and Her Two Husbands."]
+,["Kyiv","Ukraine",50.45,30.52,"Arsenalna is one of the deepest metro stations in the world. The escalator ride takes about five minutes.",2952301,"Igor Sikorsky","The engineer, born in Kyiv, built pioneering helicopters in the United States."]
+,["Lviv","Ukraine",49.84,24.02,"The lion is the symbol of Lviv, and stone lions guard its Old Town.",717273,"Solomiya Krushelnytska","The soprano helped turn Puccini’s Madama Butterfly from a flop into a hit in 1904. Lviv’s opera house is named after her."]
+,["Odesa","Ukraine",46.49,30.74,"A maze of old limestone tunnels, the catacombs, runs beneath the city.",1010537,"Oksana Baiul","She trained in Odesa and won independent Ukraine’s first Olympic gold medal, in figure skating, in 1994."]
 ]
