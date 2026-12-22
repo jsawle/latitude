@@ -1,4 +1,4 @@
-// Globe model 1.1: a true 3D Earth with latitude rings, pins and a sleigh.
+// Globe model 1.2: a true 3D Earth with latitude rings, pins and a sleigh.
 import * as T from './vendor/three.js'
 import land from './land.js'
 const R=Math.PI/180, TILES='https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer'
@@ -91,6 +91,8 @@ export function createGlobe(canvas,labelBox,{onCredit,avoid,onClose=()=>{}}){
   let marks=null,sleigh=null,spin=true,motion=true,last=0
   const holder=new T.Group();scene.add(holder)
   const HOME=3.7
+  // Flat city dots with an even white edge
+  const dots=COLORS.map(col=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.beginPath();x.arc(32,32,26,0,7);x.fillStyle=col;x.fill();x.lineWidth=8;x.strokeStyle='#fff';x.stroke();const m=new T.CanvasTexture(c);m.colorSpace=T.SRGBColorSpace;return m})
 
   function size(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h
     // Keep the whole Earth in frame however narrow the space is
@@ -115,7 +117,7 @@ export function createGlobe(canvas,labelBox,{onCredit,avoid,onClose=()=>{}}){
   }
   function clear(){
     sleigh=null;santa.visible=false;marks=null;close=null;isClose=false;onClose(false,false);dropPatch();labelBox.replaceChildren()
-    for(const o of [...holder.children]){holder.remove(o);o.geometry.dispose();o.material.dispose()}
+    for(const o of [...holder.children]){holder.remove(o);if(o.isMesh)o.geometry.dispose();o.material.dispose()}
   }
   const wait=(ms,token)=>new Promise(ok=>{token.done=ok;token.timer=setTimeout(ok,motion?ms:0)})
   let token={},close=null,isClose=false
@@ -126,14 +128,14 @@ export function createGlobe(canvas,labelBox,{onCredit,avoid,onClose=()=>{}}){
     await go(frame(a,b),1300);if(mine!==token)return
     marks=[a,b].map((c,i)=>{
       const col=COLORS[i],tubes=[1,-1].map(dir=>{const m=new T.Mesh(new T.TubeGeometry(new Parallel(c.lat,c.lon,dir),120,.0001,6),lineMat(col));m.geometry.setDrawRange(0,0);holder.add(m);return m})
-      const ring=new T.Mesh(new T.SphereGeometry(.031,20,14),new T.MeshBasicMaterial({color:'#ffffff',side:T.BackSide})),pin=new T.Mesh(new T.SphereGeometry(.024,20,14),new T.MeshBasicMaterial({color:col}))
-      ring.position.copy(at(c.lat,c.lon,1.003));pin.position.copy(ring.position);ring.visible=pin.visible=false;holder.add(ring,pin)
+      const pin=new T.Sprite(new T.SpriteMaterial({map:dots[i],depthTest:false}));pin.renderOrder=2
+      pin.position.copy(at(c.lat,c.lon,1.003));pin.visible=false;holder.add(pin)
       const label=document.createElement('div');label.className='pin';label.hidden=true
       const tag=document.createElement('b');tag.textContent='AB'[i];tag.style.background=col
       const note=document.createElement('span');label.append(tag,` ${c.name} ${Math.abs(c.lat).toFixed(1)}°${c.lat<0?'S':'N'}`,note);labelBox.append(label)
-      return {c,tubes,ring,pin,label,note,line:c.lat,grow:0,on:false,above:c.lat>=(i?a:b).lat}
+      return {c,tubes,pin,label,note,line:c.lat,grow:0,on:false,above:c.lat>=(i?a:b).lat}
     })
-    for(const m of marks){m.on=true;m.ring.visible=m.pin.visible=true;m.label.hidden=false;if(!motion)m.grow=1;await wait(750,mine);if(mine!==token)return}
+    for(const m of marks){m.on=true;m.label.hidden=false;if(!motion)m.grow=1;await wait(750,mine);if(mine!==token)return}
     marks[win].label.classList.add('win')
     sleigh={c:marks[win].c,t:0};santa.visible=motion
     // Opposite hemispheres: reflect the other city's line across the equator so the two can be compared
@@ -169,7 +171,7 @@ export function createGlobe(canvas,labelBox,{onCredit,avoid,onClose=()=>{}}){
       for(const m of marks){
         if(m.on&&m.grow<1)m.grow=Math.min(1,m.grow+dt/1100)
         for(const t of m.tubes)t.geometry.setDrawRange(0,Math.floor(m.grow*120)*36)
-        const k=(5.5+3*big)*px/.024;m.ring.scale.setScalar(k);m.pin.scale.setScalar(k)
+        m.pin.scale.setScalar((16+8*big)*px);m.pin.visible=m.on&&m.pin.position.dot(camera.position)>1.003
         const w=canvas.clientWidth,h=canvas.clientHeight
         // Label the city, or in a close-up the city's line if the city itself is out of view
         const onScreen=q=>{const seen=q.dot(camera.position)>1.0;q.project(camera);return seen&&Math.abs(q.x)<1&&Math.abs(q.y)<1}
