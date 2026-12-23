@@ -88,7 +88,7 @@ Dunedin|Dunedin|Új-Zéland|A Baldwin Street rendkívül meredek lejtőjéről h
 Queenstown|Queenstown|Új-Zéland|A közeli Kawarau híd híres bungee jumping helyszín.|AJ Hackett|1988-ban részt vett egy úttörő bungee jumping központ megnyitásában Queenstown közelében.
 Adelaide|Adelaide|Ausztrália|A belvárost parkok gyűrűje veszi körül.|Sia|Az adelaide-i énekesnő más előadóknak is írt slágereket, például Rihannának a Diamondsot.
 Canberra|Canberra|Ausztrália|Egy tó viseli a főváros tervezőjének nevét.|Walter Burley Griffin|Az építész Marion Mahony Griffin rajzaival nyerte meg Ausztrália fővárosának tervpályázatát.
-Cairns|Cairns|Ausztrália|Innen indulnak hajók a Nagy-korallzátonyhoz.|Adam Hansen|A cairnsi születésű kerékpáros egymás után 20 háromhetes nagy körversenyt teljesített.
+Cairns|Cairns|Ausztrália|Innen indulnak hajók a Nagy-korallzátonyhoz.|Christine Anu|A cairnsi születésű énekesnő a My Island Home című dalt énekelte a 2000-es sydney-i olimpia záróünnepségén.
 Gold Coast|Gold Coast|Ausztrália|Egyik városrészének neve Surfers Paradise, vagyis a szörfösök paradicsoma.|Margot Robbie|A színésznő Gold Coastban nőtt fel, a Barbie producere és főszereplője volt.
 Alice Springs|Alice Springs|Ausztrália|Hajóversenyt rendeznek a többnyire száraz Todd folyón.|Albert Namatjira|Az arrernte festő ragyogó akvarelleken örökítette meg az Alice Springs környéki hegyeket.
 Suva|Suva|Fidzsi|Fidzsi fővárosa Viti Levu szigetén fekszik.|Waisale Serevi|Suvában született, és a fidzsi csapat kapitányaként két hetes rögbi világkupát nyert.
@@ -98,7 +98,7 @@ Surabaya|Surabaya|Indonézia|A város címerében egy cápa és egy krokodil lá
 Bandung|Bandung|Indonézia|1955-ben itt tartották az ázsiai–afrikai konferenciát.|Sukarno|Indonézia első elnöke Bandungban tanult mérnöknek, majd beszédet mondott az 1955-ös konferencián.
 Johannesburg|Johannesburg|Dél-Afrika|A város egy aranyláznak köszönhetően nőtt meg.|Nelson Mandela|Oliver Tambóval úttörő fekete ügyvédi irodát nyitott Johannesburgban az apartheid idején.
 Pretoria|Pretoria|Dél-Afrika|Tavasszal lilára festi az utcákat a virágzó zsakaranda.|Elon Musk|A pretoriai születésű vállalkozó alapította a SpaceX rakétagyártó céget.
-Gqeberha|Gqeberha|Dél-Afrika|Az Algoa-öböl partján fekvő város régi neve Port Elizabeth.|Siya Kolisi|A közeli Zwidében nőtt fel, és csapatkapitányként megnyerte Dél-Afrikával a 2019-es és a 2023-as rögbi-világbajnokságot.
+Gqeberha|Gqeberha|Dél-Afrika|Az Algoa-öböl partján fekvő város régi neve Port Elizabeth.|Siya Kolisi|A Zwide nevű városrészben nőtt fel, és csapatkapitányként megnyerte Dél-Afrikával a 2019-es és a 2023-as rögbi-világbajnokságot.
 Bloemfontein|Bloemfontein|Dél-Afrika|Beceneve a Rózsák városa.|J. R. R. Tolkien|A hobbit írója Bloemfonteinben született, és nyelveket alkotott Középföldének.
 Gaborone|Gaborone|Botswana|Itt játszódnak Az első számú női nyomozóiroda történetei.|Alexander McCall Smith|Könyveiben Precious Ramotswe old meg rejtélyeket Gaboronéban.
 Victoria Falls|Victoria Falls|Zimbabwe|A közeli vízesés felszálló permete füstnek látszik.|David Livingstone|A skót felfedező 1855-ben adta a vízesés angol nevét. A helyiek már Mosi-oa-Tunya néven ismerték.

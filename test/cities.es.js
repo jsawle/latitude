@@ -88,7 +88,7 @@ Dunedin|Dunedin|Nueva Zelanda|Baldwin Street es famosa por su enorme pendiente.|
 Queenstown|Queenstown|Nueva Zelanda|El cercano puente Kawarau es un lugar célebre para hacer puenting.|AJ Hackett|En 1988 ayudó a abrir cerca de Queenstown un centro comercial pionero de puenting.
 Adelaide|Adelaida|Australia|Un anillo de parques rodea el centro de la ciudad.|Sia|La cantante de Adelaida escribió éxitos para otros artistas, como Diamonds para Rihanna.
 Canberra|Canberra|Australia|Un lago lleva el nombre del diseñador de la capital.|Walter Burley Griffin|El arquitecto ganó el concurso para diseñar la capital de Australia con dibujos de Marion Mahony Griffin.
-Cairns|Cairns|Australia|De aquí salen barcos hacia la Gran Barrera de Coral.|Adam Hansen|El ciclista, nacido en Cairns, terminó 20 grandes vueltas seguidas, las tres carreras por etapas más importantes.
+Cairns|Cairns|Australia|De aquí salen barcos hacia la Gran Barrera de Coral.|Christine Anu|La cantante, nacida en Cairns, interpretó My Island Home en la clausura de los Juegos Olímpicos de Sídney 2000.
 Gold Coast|Gold Coast|Australia|Uno de sus barrios se llama Surfers Paradise, «paraíso de surfistas».|Margot Robbie|La actriz creció en Gold Coast y produjo y protagonizó Barbie.
 Alice Springs|Alice Springs|Australia|Se celebra una carrera de barcos en el río Todd, que suele estar seco.|Albert Namatjira|El artista arrernte pintó en luminosas acuarelas las sierras que rodean Alice Springs.
 Suva|Suva|Fiyi|La capital de Fiyi está en la isla de Viti Levu.|Waisale Serevi|Nacido en Suva, fue capitán de Fiyi en dos Copas del Mundo de rugby 7.
@@ -98,7 +98,7 @@ Surabaya|Surabaya|Indonesia|En el emblema de la ciudad hay un tiburón y un coco
 Bandung|Bandung|Indonesia|En 1955 acogió la Conferencia Asiático-Africana.|Sukarno|El primer presidente de Indonesia estudió ingeniería en Bandung y habló después en la conferencia de 1955.
 Johannesburg|Johannesburgo|Sudáfrica|La ciudad creció gracias a la fiebre del oro.|Nelson Mandela|Él y Oliver Tambo abrieron en Johannesburgo un bufete pionero de abogados negros durante el apartheid.
 Pretoria|Pretoria|Sudáfrica|En primavera, las flores de jacarandá tiñen las calles de morado.|Elon Musk|Nacido en Pretoria, el empresario fundó la compañía de cohetes SpaceX.
-Gqeberha|Gqeberha|Sudáfrica|Esta ciudad de la bahía de Algoa se llamaba antes Port Elizabeth.|Siya Kolisi|Criado en la cercana Zwide, fue el capitán de Sudáfrica en sus victorias en los Mundiales de rugby de 2019 y 2023.
+Gqeberha|Gqeberha|Sudáfrica|Esta ciudad de la bahía de Algoa se llamaba antes Port Elizabeth.|Siya Kolisi|Criado en el barrio de Zwide, fue el capitán de Sudáfrica en sus victorias en los Mundiales de rugby de 2019 y 2023.
 Bloemfontein|Bloemfontein|Sudáfrica|La llaman la Ciudad de las Rosas.|J. R. R. Tolkien|El autor de El hobbit nació en Bloemfontein e inventó lenguas para la Tierra Media.
 Gaborone|Gaborone|Botsuana|Aquí transcurren las historias de La primera agencia de mujeres detectives.|Alexander McCall Smith|En sus libros, Precious Ramotswe resuelve misterios en Gaborone.
 Victoria Falls|Victoria Falls|Zimbabue|El agua pulverizada de la cascada vecina puede parecer humo.|David Livingstone|El explorador escocés dio en 1855 el nombre inglés a las cataratas, ya conocidas como Mosi-oa-Tunya.
