@@ -1,8 +1,9 @@
-// Globe model 1.5: a true 3D Earth with latitude rings, pins and a sleigh.
+// Globe model 1.6: a true 3D Earth with latitude rings, pins and a sleigh.
 import * as T from './vendor/three.js'
 import land from './land.js'
 const R=Math.PI/180, TILES='https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer'
-export const COLORS=['#ff7b8c','#52ffcf']
+// Orange and sky blue: easy to tell apart with any type of colour blindness
+export const COLORS=['#ffb52e','#7fdcff']
 export const wrap=x=>((x%360+540)%360)-180
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
 const at=(lat,lon,r=1)=>new T.Vector3(r*Math.cos(lat*R)*Math.sin(lon*R),r*Math.sin(lat*R),r*Math.cos(lat*R)*Math.cos(lon*R))
@@ -67,7 +68,9 @@ export function createGlobe(canvas,labelBox,{onCredit,avoid,words,onClose=()=>{}
   }
   // Line thickness follows the zoom, so close lines stay apart in a close-up
   const width={value:.006}
-  const lineMat=(color,opacity=1)=>{const m=new T.MeshBasicMaterial({color,transparent:opacity<1,opacity});m.onBeforeCompile=s=>{s.uniforms.uW=width;s.vertexShader='uniform float uW;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed+=normal*uW;')};return m}
+  const lineMat=(color,opacity=1,fat=1)=>{const m=new T.MeshBasicMaterial({color,transparent:opacity<1,opacity,side:fat>1?T.BackSide:0});m.onBeforeCompile=s=>{s.uniforms.uW=width;s.vertexShader='uniform float uW;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>\ntransformed+=normal*uW*${fat.toFixed(2)};`)};m.customProgramCacheKey=()=>'line'+fat;return m}
+  // Each line has a dark edge, so it shows up over pale desert and ice as well as sea
+  const drawLine=(lat,lon,dir,color,opacity)=>[new T.Mesh(new T.TubeGeometry(new Parallel(lat,lon,dir),120,.0001,6),lineMat(color,opacity)),new T.Mesh(new T.TubeGeometry(new Parallel(lat,lon,dir),120,.0001,6),lineMat('#04182b',opacity,1.7))].map(m=>{m.geometry.setDrawRange(0,0);holder.add(m);return m})
   // Soft glow at the edge of the atmosphere
   scene.add(new T.Mesh(new T.SphereGeometry(1.13,64,48),new T.ShaderMaterial({side:T.BackSide,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
     vertexShader:'varying vec3 n;varying vec3 v;void main(){n=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',
@@ -83,7 +86,7 @@ export function createGlobe(canvas,labelBox,{onCredit,avoid,words,onClose=()=>{}
   const pole=new T.Mesh(new T.CylinderGeometry(.013,.013,.16,16),new T.MeshBasicMaterial({map:candy}));pole.position.y=1.08
   const knob=new T.Mesh(new T.SphereGeometry(.026,16,12),new T.MeshBasicMaterial({color:'#ffd35c'}));knob.position.y=1.17
   scene.add(pole,knob)
-  const emoji=(t,size)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.font='96px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,64,70);const m=new T.CanvasTexture(c);m.colorSpace=T.SRGBColorSpace;const o=new T.Sprite(new T.SpriteMaterial({map:m}));o.scale.setScalar(size);return o}
+  const emoji=(t,size)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.font='96px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,64,70);const m=new T.CanvasTexture(c);m.colorSpace=T.SRGBColorSpace;const o=new T.Sprite(new T.SpriteMaterial({map:m,depthWrite:false}));o.scale.setScalar(size);return o}
   const penguin=emoji('🐧',.13);penguin.position.y=-1.07;scene.add(penguin)
   const santa=emoji('🎅',.17);santa.visible=false;scene.add(santa)
 
@@ -127,7 +130,7 @@ export function createGlobe(canvas,labelBox,{onCredit,avoid,words,onClose=()=>{}
     clear();spin=false;token={};const mine=token
     await go(frame(a,b),1300);if(mine!==token)return
     marks=[a,b].map((c,i)=>{
-      const col=COLORS[i],tubes=[1,-1].map(dir=>{const m=new T.Mesh(new T.TubeGeometry(new Parallel(c.lat,c.lon,dir),120,.0001,6),lineMat(col));m.geometry.setDrawRange(0,0);holder.add(m);return m})
+      const col=COLORS[i],tubes=[1,-1].flatMap(dir=>drawLine(c.lat,c.lon,dir,col))
       const pin=new T.Sprite(new T.SpriteMaterial({map:dots[i],depthTest:false}));pin.renderOrder=2
       pin.position.copy(at(c.lat,c.lon,1.003));pin.visible=false;holder.add(pin)
       const label=document.createElement('div');label.className='pin';label.hidden=true
@@ -142,7 +145,7 @@ export function createGlobe(canvas,labelBox,{onCredit,avoid,words,onClose=()=>{}
     const W=marks[win],L=marks[1-win]
     if(a.lat*b.lat<0){
       L.line=-L.c.lat
-      for(const dir of [1,-1]){const m=new T.Mesh(new T.TubeGeometry(new Parallel(L.line,L.c.lon,dir),120,.0001,6),lineMat(COLORS[1-win],.6));m.geometry.setDrawRange(0,0);holder.add(m);L.tubes.push(m)}
+      for(const dir of [1,-1])L.tubes.push(...drawLine(L.line,L.c.lon,dir,COLORS[1-win],.6))
       L.grow=motion?0:1
     }
     await wait(a.lat*b.lat<0?1100:350,mine);if(mine!==token)return
