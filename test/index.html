@@ -2,7 +2,7 @@
 <meta name=theme-color content="#0f3150"><meta name=robots content=noindex>
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
-:root{--p0:#ff8a98;--p1:#5fe3bd;--p2:#ffd35c;--p3:#8cc8ff;--p4:#d9a8ff;--p5:#ffab6b;--gold:#ffd97f;--ink:#08213a;--red:#c92f47;--green:#0b7a5f}
+:root{--p0:#cfa10b;--p1:#a500f2;--p2:#4affff;--p3:#007958;--p4:#ffee2b;--p5:#43b0ce;--gold:#ffd97f;--ink:#08213a;--red:#c92f47;--green:#0b7a5f}
 html{background:#0a2543}html,body{height:100%;margin:0}
 body{background:radial-gradient(circle at 40% 25%,#17466b,#0a2543 48%,#051428);color:#fff;font:17px/1.4 ui-rounded,"SF Pro Rounded",-apple-system,"Segoe UI",system-ui,sans-serif;overflow:hidden}
 button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:14px}
@@ -35,8 +35,9 @@ p{margin:0 0 10px}
 .home #brand{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .tag{display:inline-block;font-weight:800;font-size:14px;border-radius:20px;padding:3px 12px;background:#e3eef6;margin:0 6px 8px 0}.tag.t{background:var(--gold);color:var(--ink)}.verdict{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between}.verdict .tag{margin:0}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.city{background:var(--green);color:#fff;padding:14px 6px;font-size:clamp(19px,5.2vw,25px);font-weight:800;line-height:1.12;min-height:92px;box-shadow:0 4px #044635;overflow-wrap:anywhere}
-.city+.city{background:var(--red);box-shadow:0 4px #7f1629}
+.city{position:relative;background:#b0440c;color:#fff;padding:14px 6px;font-size:clamp(19px,5.2vw,25px);font-weight:800;line-height:1.12;min-height:92px;box-shadow:0 4px #6e2804;overflow-wrap:anywhere}
+.city+.city{background:#0b5a9c;box-shadow:0 4px #063660}
+.ab{position:absolute;left:7px;top:7px;width:23px;line-height:23px;border-radius:50%;background:#ffb52e;color:var(--ink);font-size:14px;font-style:normal;font-weight:800}.city+.city .ab{background:#7fdcff}
 .city span{display:block;font-size:15px;font-weight:600;margin-top:4px}
 .city[aria-pressed=true]{outline:4px solid #e0a21b;outline-offset:3px}.city[aria-pressed=true] span:after{content:' ✓'}
 .chosen .city[aria-pressed=false]{background:#5a6b7a;box-shadow:0 4px #36434e}
@@ -44,7 +45,7 @@ fieldset{border:0;margin:16px 0 0;padding:0}legend{font-weight:800;padding:0;mar
 .stakes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stakes button{background:#e3eef6;border:2px solid #40627e;padding:8px 2px;font-weight:800;font-size:15px;line-height:1.25}
 .stakes button:disabled{opacity:.55;cursor:default}.stakes span{display:block;font-weight:600;font-size:14px}
-.verdict{border-radius:16px;padding:9px 14px;font-weight:800;font-size:19px;color:#fff;background:var(--green);margin-bottom:10px}.verdict.no{background:#9c2438}
+.verdict{border-radius:16px;padding:9px 14px;font-weight:800;font-size:19px;color:#fff;background:var(--green);margin-bottom:10px}.verdict.no{background:#fff;color:#8a1730;box-shadow:inset 0 0 0 4px #8a1730}
 .card{background:#fff0c9;border:2px solid #e0a21b;border-radius:18px;overflow:hidden;margin:0 0 12px}
 .card h3{margin:0;background:var(--gold);padding:8px 14px;font-size:19px;line-height:1.2}.card h3 span{font-weight:600;font-size:15px}
 .card p{margin:0;padding:10px 14px 0}.card .big{font-weight:700;font-size:18px}
@@ -54,7 +55,7 @@ input,select{width:100%;border:2px solid #40627e;background:#fff;color:var(--ink
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px 4px;border-bottom:1px solid #b9c9d6;font-size:16px}
 .again{width:100%;border:2px solid #40627e;background:#e3eef6;font-weight:800;padding:6px 10px}td{overflow-wrap:anywhere}
 /* A bauble: glass ball in the player's colour with a gold cap. One bauble is worth 10 points. */
-.bb{--s:17px;display:inline-block;position:relative;width:var(--s);height:var(--s);border-radius:50%;background:var(--c);background:radial-gradient(circle at 32% 28%,#fff 0 9%,transparent 24%),radial-gradient(circle at 40% 35%,var(--c) 30%,color-mix(in srgb,var(--c),#3a0a20 58%));box-shadow:0 1px 2px #0006}
+.bb{--s:17px;display:inline-block;position:relative;width:var(--s);height:var(--s);border-radius:50%;background:var(--c);background:radial-gradient(circle at 32% 28%,#fff 0 9%,transparent 24%),radial-gradient(circle at 40% 35%,var(--c) 30%,color-mix(in srgb,var(--c),#000 45%));box-shadow:0 0 0 1px #fff,0 1px 3px 1px #0007}
 .bb:before{content:'';position:absolute;left:36%;top:-14%;width:28%;height:20%;border-radius:2px;background:#c99a2e}
 .stakes button{position:relative}.hang{position:absolute;left:0;right:0;top:-10px;display:flex;justify-content:center;gap:3px;pointer-events:none}.stakes button:disabled .bb{opacity:.95}
 #fx{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}#fx>*{position:absolute;left:0;top:0;margin:0}#fx .bb{--s:26px}
@@ -70,7 +71,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px 4px;
 #board li{flex:1 1 0;min-width:0;position:relative;text-align:center;border-radius:13px;padding:5px 4px 4px;background:#ffffff17;color:#fff;border-bottom:4px solid var(--c)}
 #board span{display:block;font-size:14px;font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#board strong{font-size:29px;line-height:1.05;font-weight:900;font-variant-numeric:tabular-nums}
 #board .lead span:before{content:'★ ';color:var(--gold)}#board .now{background:#fffaf0;color:var(--ink)}#board .now.lead span:before{color:#8a5a00}
-#board em{position:absolute;right:4px;top:-2px;font:800 17px/1.3 system-ui;padding:1px 9px;border-radius:14px;background:var(--green);color:#fff;animation:off 1.9s ease-out both}#board em.down{background:#9c2438}
+#board em{position:absolute;right:4px;top:-2px;font:800 17px/1.3 system-ui;padding:1px 9px;border-radius:14px;background:var(--green);color:#fff;animation:off 1.9s ease-out both}#board em.down{background:#fff;color:#8a1730;box-shadow:inset 0 0 0 2px #8a1730}
 @keyframes off{0%{transform:translateY(16px) scale(.6);opacity:0}15%{transform:none;opacity:1}75%{opacity:1}100%{transform:translateY(-5px);opacity:0}}
 .news{font-weight:800;font-size:18px}
 .rank{padding:0;margin:0 0 14px;list-style:none}.rank li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:20px;font-weight:800;padding:9px 14px;border-radius:14px;margin-bottom:7px;overflow-wrap:anywhere;background:linear-gradient(90deg,#c3d9e8 var(--w),#e9f1f7 var(--w))}.rank li.top{background:linear-gradient(90deg,var(--gold) var(--w),#fff0c9 var(--w))}
@@ -108,7 +109,7 @@ dialog button{background:var(--red);color:#fff;font-weight:800;padding:0 24px;ma
 <section id=stage><canvas id=globe tabindex=0 role=application aria-label="3D globe. Arrow keys turn it, plus and minus zoom. Every answer is also given in words."></canvas><div id=labels aria-hidden=true></div><div id=forest aria-hidden=true><div id=trees></div></div>
 <button id=look hidden></button><div id=tools><button id=rec hidden>↺</button><button id=zin aria-label="Zoom in">＋</button><button id=zout aria-label="Zoom out">－</button></div></section>
 <main id=panel tabindex=-1><ul id=board hidden></ul><div id=body tabindex=0 role=region aria-label=Game></div><div id=foot></div></main>
-<footer><span><span id=credit>Loading imagery…</span> · v1.20</span><a id=by href="https://uk.linkedin.com/in/jason-sawle-68a7861a" target=_blank rel="noopener noreferrer"><span id=byText>Created by</span>&nbsp;Jason Sawle<span class=sr id=newTab></span></a></footer>
+<footer><span><span id=credit>Loading imagery…</span> · v1.21</span><a id=by href="https://uk.linkedin.com/in/jason-sawle-68a7861a" target=_blank rel="noopener noreferrer"><span id=byText>Created by</span>&nbsp;Jason Sawle<span class=sr id=newTab></span></a></footer>
 </div><div id=curtain hidden aria-hidden=true></div><div id=fx aria-hidden=true></div><div id=say class=sr aria-live=polite></div>
 <dialog id=about aria-labelledby=at><h2 id=at></h2>
 <p id=how1></p>
@@ -117,13 +118,13 @@ dialog button{background:var(--red);color:#fff;font-weight:800;padding:0 24px;ma
 <p id=sources style="font-size:14px;margin-top:10px"></p><button id=aboutClose>Close</button> <button id=endBtn hidden>End this game</button></dialog>
 <script type=module>
 import {S,lang,list,change} from './lang.js?v=1.17'
-import {createGlobe} from './globe.js?v=1.17'
+import {createGlobe} from './globe.js?v=1.21'
 import {plan,winner,cities,neighbours,xmasDaylight,STAKES,START} from './picker.js?v=1.19'
 const $=i=>document.getElementById(i),body=$('body'),foot=$('foot'),say=t=>$('say').textContent=t
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
 const deg=c=>S.deg(c.lat)
 // Fill in the fixed text in the chosen language
-const APP='1.20',VERSIONS=[APP+' (test)','1.5','1.4','1.2','1.2','1.3']
+const APP='1.21',VERSIONS=[APP+' (test)','1.6','1.4','1.2','1.2','1.3']
 document.documentElement.lang=lang;document.title=S.title+' · '+S.tagline
 for(const [id,t] of Object.entries({skipLink:S.skipLink,brand:S.title,credit:S.loading,byText:S.by,newTab:S.newTab,at:S.how,how1:S.how1,how2:S.how2,sources:S.sources,aboutClose:S.close}))$(id).textContent=t
 for(const [id,t] of Object.entries({soundBtn:S.sound,motionBtn:S.motion,aboutBtn:S.about,stage:S.globe,globe:S.globeHelp,body:S.game,zin:S.zoomIn,zout:S.zoomOut,rec:S.recentre}))$(id).setAttribute('aria-label',t)
@@ -204,14 +205,14 @@ function toss(i,change){
 function tree(p,i,top){
  const NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
  const svg=mk('svg',{viewBox:'0 0 160 206'}),n=Math.round(p.score/10),g=`g${i}`
- const defs=mk('defs',{}),gr=mk('radialGradient',{id:g,cx:.35,cy:.3,r:.8});for(const [o,c] of [[0,'#fff'],[.28,`var(--p${i})`],[1,'#5a1030']]){const q=mk('stop',{offset:o});q.style.stopColor=c;gr.append(q)}defs.append(gr)
+ const defs=mk('defs',{}),gr=mk('radialGradient',{id:g,cx:.35,cy:.3,r:.8});for(const [o,c] of [[0,'#fff'],[.28,`var(--p${i})`],[.75,`var(--p${i})`],[1,`color-mix(in srgb,var(--p${i}),#000 40%)`]]){const q=mk('stop',{offset:o});q.style.stopColor=c;gr.append(q)}defs.append(gr)
  svg.append(defs,mk('rect',{x:71,y:178,width:18,height:26,rx:3,fill:'#7a4a26'}))
  for(const [y,h,w,c] of [[112,72,76,'#0d5c40'],[66,74,60,'#11704e'],[20,72,42,'#17855d']])svg.append(mk('path',{d:`M80 ${y}Q${80+w*.45} ${y+h*.72} ${80+w} ${y+h}Q80 ${y+h+13} ${80-w} ${y+h}Q${80-w*.45} ${y+h*.72} 80 ${y}Z`,fill:c}))
  // Fill rows from top to bottom, more on the wider rows
  let R=1;while(R*(R+1)/2<n)R++
  const rows=Array.from({length:R},(_,k)=>k+1);for(let extra=R*(R+1)/2-n,k=R-1;extra>0;extra--,k--)rows[k]-- // never more than one per row
  let c=0;rows.forEach((m,k)=>{const y=52+(k+.5)/R*128,half=(y-30)*.37,gap=2*half/m,rad=Math.min(7.5,58/R,gap*.46)
-  for(let j=0;j<m;j++){const b=mk('g',{class:'ball'}),x=80-half+gap*(j+.5),yy=y+(j%2?2.5:-1.5);b.style.animationDelay=.3+c++*.045+'s';b.append(mk('rect',{x:x-rad*.28,y:yy-rad*1.22,width:rad*.56,height:rad*.4,fill:'#e0b040'}),mk('circle',{cx:x,cy:yy,r:rad,fill:`url(#${g})`}));svg.append(b)}})
+  for(let j=0;j<m;j++){const b=mk('g',{class:'ball'}),x=80-half+gap*(j+.5),yy=y+(j%2?2.5:-1.5);b.style.animationDelay=.3+c++*.045+'s';b.append(mk('rect',{x:x-rad*.28,y:yy-rad*1.22,width:rad*.56,height:rad*.4,fill:'#e0b040'}),mk('circle',{cx:x,cy:yy,r:rad,fill:`url(#${g})`,stroke:'#fff','stroke-width':rad*.14}));svg.append(b)}})
  if(top){let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?6:14;d+=(k?'L':'M')+(80+q*Math.cos(a)).toFixed(1)+' '+(18+q*Math.sin(a)).toFixed(1)}svg.append(mk('path',{d:d+'Z',fill:'#ffd35c',stroke:'#c99a2e'}))}
  return el('div',{className:'tree'+(top?' top':'')},svg,el('span',{},p.name),el('span',{},String(p.score)))
 }
@@ -262,7 +263,7 @@ function round(){
 function ask(){
  const q=deck[n],p=players[q.player];let pick=-1;globe.idle(q.round===1)
  const stakes=STAKES.map((s,i)=>el('button',{disabled:true,onclick:()=>lock(pick,s)},el('span',{className:'hang',ariaHidden:'true'},...Array.from({length:s.win/10},()=>bauble(q.player))),S.stakes[i],el('span',{},S.bet(s.win,s.lose))))
- const pair=el('div',{className:'pair'},...[q.a,q.b].map((c,i)=>el('button',{className:'city',onclick(){pick=i;play([i?587:523],0,.5);[...pair.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));pair.classList.add('chosen');stakes.forEach(b=>b.disabled=false)}},c.name,el('span',{},c.country))))
+ const pair=el('div',{className:'pair'},...[q.a,q.b].map((c,i)=>el('button',{className:'city',onclick(){pick=i;play([i?587:523],0,.5);[...pair.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));pair.classList.add('chosen');stakes.forEach(b=>b.disabled=false)}},el('i',{className:'ab',ariaHidden:'true'},'AB'[i]),c.name,el('span',{},c.country))))
  ;[...pair.children].forEach(b=>b.setAttribute('aria-pressed',false))
  const top=el('div',{},el('span',{className:'tag'},S.of(n+1,deck.length)));if(q.tricky)top.append(el('span',{className:'tag t'},'🎄 '+S.tricky))
  show(players.length>1?p.name+': '+S.qFor[q.round]:S.q[q.round],top,pair,el('fieldset',{},el('legend',{},S.sure),el('div',{className:'stakes'},...stakes)));board(q.player);document.body.classList.add('ask')
